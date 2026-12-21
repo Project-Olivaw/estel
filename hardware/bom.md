@@ -1,7 +1,7 @@
 # Bill of materials
 
-The robot has not been built. "Owned" and "in transit" come from the Olivaw hardware pool; the rest
-has to be bought. Every size marked `[measure]` in `params.toml` is a typical value for the part,
+The robot has not been built. "Owned" and "in transit" come from the Olivaw hardware pool
+(`roadmap/hardware-pool.md`, reconciled with the orders on 2026-12-20); the rest has to be bought. Every size marked `[measure]` in `params.toml` is a typical value for the part,
 to be replaced by a caliper reading when the part is on the bench.
 
 ## Owned
@@ -10,41 +10,51 @@ to be replaced by a caliper reading when the part is on the bench.
 | --- | --- | --- |
 | ESP32 DevKit V1 (ESP32-WROOM-32D, 30 pin) | 1 | The controller. Classic ESP32: Bluetooth LE, two cores, FPU |
 | GY-6500 module (MPU-6500) | 1 | Gyro and accelerometer over I2C, address 0x68 |
-| Prototype board, double sided, about 70 x 90 mm | 1 | Carries the ESP32, both drivers and the buck. `[measure]`: the kit has several sizes |
+| Prototype board, double sided, about 70 x 90 mm | 1 | From the ELEGOO kit of 32. Carries the ESP32, both drivers and the buck. `[measure]`: the kit has several sizes |
+| MP1584EN buck module, 5 V version | 1 | Of the five on the bench. Pack voltage down to 5 V for the ESP32. Check the output reads 5.0 V with the multimeter **before** connecting the ESP32 |
 | Pin headers, 2.54 mm, female | about 80 pins | So that no module is soldered down |
-| Hook-up wire, heat shrink, solder | | |
+| Hook-up wire, heat shrink 5:1 | | |
 | M3 x 8 screws | 16 | See "Fasteners" |
 | M3 x 10 screws | 14 | |
 | M3 heat-set inserts, about 5.7 mm long | 22 | `[measure]` the outer diameter: the holes are 4.0 mm |
 | M3 washers | 4 | |
 | M2 x 4 self-tapping screws | 2 | For the IMU. Double-sided tape works too |
-| Filament: PETG black, PLA+ orange, TPU 95A black | 182 g, 49 g, 75 g | Estimates from `CAD_REPORT.md` |
-| USB logic analyser | 1 | For the step pulse test, not for the robot |
+| Filament: orange ELEGOO PLA+, black PETG, black TPU 95A | 49 g, 65 g, 75 g | Estimates from `CAD_REPORT.md`; which part on which spool: "To print" |
+
+Tools on the bench, none of them part of the robot: the Fanttik T1 Max soldering iron and its
+silicone mat, lead-free solder Sn99.3Cu0.7 0.8 mm with flux core (it melts at 227 °C, not the 217 °C
+of the listing; run the iron at about 350 °C, and about 220 °C for the heat-set inserts), the
+AstroAI multimeter, the HiLetgo USB logic analyser (the step pulse test), the VCELINK wire stripper
+(14 to 24 AWG), the Creality Ender-3 V3 KE, and the B3 balance charger (2S to 3S, no storage mode).
 
 ## In transit
 
 | Part | Qty | Notes |
 | --- | --- | --- |
-| LiPo 3S 2200 mAh, XT60 (OVONIC, LiHV) | 1 | 13.05 V full, 11.4 V nominal. The tray is sized for 106 x 35 x 26 mm `[measure]` |
-| MP1584EN buck module | 1 | Pack voltage down to 5 V for the ESP32. Set it to 5.0 V with a multimeter **before** connecting the ESP32 |
+| LiPo 3S 2200 mAh 95C, XT60 (OVONIC, LiHV) | 1 of the 2 ordered | 13.05 V full, 11.4 V nominal. The tray is sized for 106 x 35 x 26 mm `[measure]`; the makerkit's model of this pack is 105 x 33 x 21 mm and 168 g. The car's 3S 3300 mAh (137 mm long) does not fit the tray |
+| White ELEGOO Rapid PETG, 2 x 2 kg | 116 g | The body: side plates, tray, deck. Arrives about 29 December |
 
 ## To print
 
 Nine parts, twelve prints. Print the `fit_hub` test piece first: it checks the D-bore on the real
 shaft before two wheels are printed. Orientation and estimated mass are in
-[`cad/CAD_REPORT.md`](cad/CAD_REPORT.md).
+[`cad/CAD_REPORT.md`](cad/CAD_REPORT.md). The colours follow the Olivaw brand: a white body, orange
+for the parts that show, black for what turns and what touches the ground.
 
-| Part | Qty | Material | Notes |
+| Part | Qty | Spool | Notes |
 | --- | --- | --- | --- |
-| `fit_hub` | 1 | PETG | Test piece for the shaft fit. Not part of the robot |
-| `side_plate` | 2 | PETG | Motor mount and frame side |
-| `battery_tray` | 1 | PETG | Lower cross member, flat on top so the pack slides out; the IMU screws under it |
-| `deck` | 1 | PETG | Middle cross member; carries the board |
-| `top_plate` | 1 | PLA+ | Top cross member, with the switch cut-out |
-| `board_clamp` | 2 | PLA+ | Hold the prototype board on the deck |
-| `bumper` | 2 | TPU | On the top plate, front and back: what the robot lands on |
-| `wheel` | 2 | PETG | D-bore hub and rim in one piece |
-| `tyre` | 2 | TPU | Printed 1 mm under size, stretched over the rim |
+| `fit_hub` | 1 | Black PETG (owned) | Test piece for the shaft fit. Not part of the robot |
+| `side_plate` | 2 | White ELEGOO Rapid PETG (in transit) | Motor mount and frame side |
+| `battery_tray` | 1 | White ELEGOO Rapid PETG (in transit) | Lower cross member, flat on top so the pack slides out; the IMU screws under it |
+| `deck` | 1 | White ELEGOO Rapid PETG (in transit) | Middle cross member; carries the board |
+| `top_plate` | 1 | Orange ELEGOO PLA+ (owned) | Top cross member, with the switch cut-out |
+| `board_clamp` | 2 | Orange ELEGOO PLA+ (owned) | Hold the prototype board on the deck |
+| `bumper` | 2 | Black TPU 95A (owned) | On the top plate, front and back: what the robot lands on |
+| `wheel` | 2 | Black PETG (owned) | D-bore hub and rim in one piece |
+| `tyre` | 2 | Black TPU 95A (owned) | Printed 1 mm under size, stretched over the rim |
+
+Black PETG works for the body too, if the white has not arrived: the brand's rule for that case is a
+black body with the orange parts unchanged.
 
 ## To buy
 
@@ -62,7 +72,7 @@ quoted because none was checked.
 | Hook-and-loop strap, 20 mm wide, about 250 mm | 2 | Hold the battery on the tray |
 | Resistors: 10 kOhm, 1 kOhm, 100 kOhm, 22 kOhm | 1 each | EN pull-up, UART series resistor, battery divider |
 | 3S LiPo cell alarm | 1 | A second, independent warning for a low cell |
-| LiPo-safe charging bag and a balance charger | 1 | If not already on the bench |
+| LiPo-safe charging bag | 1 | The B3 balance charger on the bench handles 3S; it has no storage mode, so leave an unused pack at about 11.4 V |
 
 Planned, not needed for the first build:
 

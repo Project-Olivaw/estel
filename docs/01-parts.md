@@ -42,7 +42,11 @@ if the motors can no longer give the torque the acceleration limit asks for.
 `hardware/cad/stl/` has each part in its print orientation. Materials, orientation and estimated
 mass: [`CAD_REPORT.md`](../hardware/cad/CAD_REPORT.md).
 
-1. **`fit_hub` first.** Ten minutes of PETG. Push it on a motor shaft: it must go on by hand with no
+Spools, by the brand's colours: the body (side plates, tray, deck) in white ELEGOO Rapid PETG, the
+top plate and the board clamps in orange PLA+, the wheels and `fit_hub` in black PETG, tyres and
+bumpers in black TPU 95A. The table is in the [BOM](../hardware/bom.md#to-print).
+
+1. **`fit_hub` first.** Ten minutes of black PETG. Push it on a motor shaft: it must go on by hand with no
    wobble. Too tight or too loose: change `wheel.bore_clearance_mm` and print it again.
 2. The two wheels and the two tyres. A tyre is printed 1 mm under the rim's diameter and stretched on.
 3. Side plates, tray, deck, top plate, clamps, bumpers.

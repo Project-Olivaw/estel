@@ -14,7 +14,7 @@ at compile time. **It was drawn from the design and has not been wired.**
 | Battery + | Switch, then fuse (5 A), then the VM rail | Nothing is connected before the fuse |
 | VM rail | VM of both TMC2209 | A 470 uF capacitor across VM and GND **at each driver** |
 | VM rail | MP1584EN IN+ | |
-| MP1584EN OUT+ (5.0 V) | ESP32 VIN | Set the output with a multimeter first |
+| MP1584EN OUT+ (5.0 V) | ESP32 VIN | The 5 V version: check the output with a multimeter first |
 | VM rail | 100 kOhm, then D34, then 22 kOhm to GND | The battery measurement: pack voltage / 5.5 |
 | ESP32 3V3 | VIO of both drivers, VCC of the IMU | The drivers' logic runs at 3.3 V |
 | D25, D26 | STEP, DIR of the left driver | |
@@ -38,7 +38,8 @@ a physical board.
    along the left edge with its USB port at the board's edge, drivers on the right, buck at the
    front (the positions are in `params.toml`, `[electronics]`, and in the manual's pictures).
 2. Ground and 3V3 wires.
-3. The buck alone: battery, switch, fuse, buck. **Set it to 5.0 V** before anything is plugged in.
+3. The buck alone: battery, switch, fuse, buck. **Check it reads 5.0 V** before anything is plugged in
+   (the bench's modules are the fixed 5 V version; an adjustable one is set with its trimmer here).
 4. The signal wires, the two resistors, the divider, the capacitors (mind their polarity).
 5. Leave the modules out of their headers until the checks below pass.
 
