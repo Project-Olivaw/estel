@@ -11,6 +11,7 @@ import cadquery as cq
 import bought
 import checks
 import frame
+import library
 import wheel
 from dims import HERE, P, PRINT, R_WHEEL, V, Y_WHEEL, mirror_x, mirror_y
 
@@ -84,9 +85,13 @@ def main():
         items.append((inst, solid, grams, "wheel" if part in ("wheel", "tyre") else "body"))
     hardware = bought.all_bought()
     for inst, solid, grams, group in hardware:
-        asm.add(solid, name=inst)
-        solids.append((inst, solid))
-        items.append((inst, solid, grams, group))
+        items.append((inst, solid, grams, group))          # the mass model: reference bodies, params.toml masses
+        if not library.replaced(inst):
+            asm.add(solid, name=inst)
+            solids.append((inst, solid))
+    for inst, part, at, _ in library.placed():           # the pictures and the clearances: the library's models
+        asm.add(part.assembly(inst, at))
+        solids.append((inst, part.compound(at)))
     names = [n for n, _ in solids]
     if len(set(names)) != len(names):
         problems.append("two components share a name")
@@ -144,6 +149,12 @@ def write_report(rows, printed_g, hardware, mp, n_pairs, n_solids, need, have, p
               f"- Every printed part fits a {PRINT['bed_mm']:.0f} x {PRINT['bed_mm']:.0f} mm bed in its print orientation.",
               "- The motors can give the torque the acceleration limit asks for, under the assumed derating."]
     r += ["", "Overlaps allowed on purpose:", ""] + [f"- {why}." for _, _, why in checks.ALLOWED]
+    r += ["", "## Bought parts", "",
+          "Motors, drivers, the ESP32, the buck, the IMU, the pack, the switch and the inserts are the makerkit's",
+          "detailed models (`olivaw_parts`, see `library.py`). The mass model still uses the reference bodies in",
+          "`bought.py` with the masses in `params.toml`, so `mass.toml` does not depend on the pictures.",
+          "Where a library part and this frame disagree, the frame was kept:", ""]
+    r += [f"- {m}." for m in library.MISMATCHES]
     (HERE / "CAD_REPORT.md").write_text("\n".join(r) + "\n")
 
 

@@ -41,7 +41,7 @@ The same numbers are in `mass.toml`, which the simulator reads.
 
 ## Checks
 
-- 93 named components; 153 pairs with touching bounding boxes intersected: none overlaps by more than 0.5 mm3.
+- 88 named components; 128 pairs with touching bounding boxes intersected: none overlaps by more than 0.5 mm3.
 - Every printed part fits a 200 x 200 mm bed in its print orientation.
 - The motors can give the torque the acceleration limit asks for, under the assumed derating.
 
@@ -51,3 +51,19 @@ Overlaps allowed on purpose:
 - a screw in the motor's thread.
 - a self-tapping screw in its pilot hole.
 - the strap is cloth: it follows whatever it touches.
+- a heat-set insert melted into its 4.0 mm hole.
+- a module's pins in its female headers.
+- the switch's snap clips pressed against the cut-out wall.
+
+## Bought parts
+
+Motors, drivers, the ESP32, the buck, the IMU, the pack, the switch and the inserts are the makerkit's
+detailed models (`olivaw_parts`, see `library.py`). The mass model still uses the reference bodies in
+`bought.py` with the masses in `params.toml`, so `mass.toml` does not depend on the pictures.
+Where a library part and this frame disagree, the frame was kept:
+
+- GY-6500: the library board has its two holes at (+-5, +5) mm along the long side; the tray's M2 pilots are at x = +10, y = +-5 (params.toml, the Lazaro numbers). Both are [measure]: the tray is kept; read the real board's holes before printing `battery_tray`, or hold the board with double-sided tape.
+- LiPo: the library's OVONIC 3S 2200 is 105 x 33 x 21 mm and 168 g; the tray and the straps are sized for 106 x 35 x 26 mm and the mass model uses 185 g (params.toml, [measure]). Kept: the straps tighten on a lower pack. The pack is drawn without its leads: they leave the right end 7 mm from the side plate and bend up there, which a straight library lead cannot show.
+- Rocker switch: the library's snap clips stand 0.4 to 1.2 mm proud of a 13 mm cut-out, made for a 1 to 2 mm panel; the top plate is 6 mm thick, so the clips press on the cut-out wall instead of catching under it. Kept: check the fit on the real switch; a drop of glue holds it if the clips do not.
+- ESP32 DevKit V1 and TMC2209: the library draws male headers with a 2.5 mm plastic spacer under the board; the project's 8.5 mm female headers are boxes under the same board, so pins and spacer sit inside them. The real stack is a little taller [measure].
+- M3 heat-set inserts: drawn at their 4.6 mm outer size in the project's 4.0 mm holes, as melted in.

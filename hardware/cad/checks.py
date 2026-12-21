@@ -12,6 +12,9 @@ ALLOWED = [
     (("scr8_motor",), ("ref_motor",), "a screw in the motor's thread"),
     (("m2_",), ("battery_tray", "pcb_imu"), "a self-tapping screw in its pilot hole"),
     (("ref_strap",), ("",), "the strap is cloth: it follows whatever it touches"),
+    (("ins_",), ("battery_tray", "deck", "top_plate", "wheel_"), "a heat-set insert melted into its 4.0 mm hole"),
+    (("pcb_esp32", "pcb_tmc_"), ("blk_esp32_hdr", "blk_tmc_"), "a module's pins in its female headers"),
+    (("ref_switch",), ("top_plate",), "the switch's snap clips pressed against the cut-out wall"),
 ]
 
 
