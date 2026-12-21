@@ -31,7 +31,7 @@ are drawn here at real size: hold a screw against the page.
 
 \section{Parts}
 
-Printed parts. The number is how many you need. Files, materials and print orientation: \href{https://github.com/Project-Olivaw/pendulo/blob/master/hardware/cad/CAD\_REPORT.md}{\code{hardware/cad/CAD\_\allowbreak REPORT.md}}.
+Printed parts. The number is how many you need. The body is white PETG, the top plate and the clamps orange PLA+, the wheels black PETG, tyres and bumpers black TPU. Files, spools and print orientation: \href{https://github.com/Project-Olivaw/pendulo/blob/master/hardware/bom.md}{\code{hardware/bom.md}} and \href{https://github.com/Project-Olivaw/pendulo/blob/master/hardware/cad/CAD\_REPORT.md}{\code{hardware/cad/CAD\_\allowbreak REPORT.md}}.
 
 \begin{center}
 \partcell{2}{part-side_plate}{side plate}\partcell{1}{part-battery_tray}{battery tray}\partcell{1}{part-deck}{deck}\partcell{1}{part-top_plate}{top plate}\par\vspace{4pt}
@@ -54,13 +54,13 @@ M3 washer & 4 & under the bumper screws \\
 M3 heat-set insert & 22 & see Inserts \\
 M2\,×\,4 self-tapping screw & 2 & IMU \\
 20 mm hook-and-loop strap & 2 & battery \\
-Tools &  & 2 mm hex key, soldering iron, calipers, small cross-head screwdriver \\
+Tools &  & 2 mm hex key, soldering iron, multimeter, calipers, small cross-head screwdriver \\
 \bottomrule
 \end{tabularx}}
 
 \section{T  Fit test}
 
-\buildstep{T1}{The hub on the shaft}{\code{fit\_\allowbreak hub}, PETG}{\need{1}{\thumb{part-motor}}{NEMA 17 motor}}{t1}{Print \code{fit\_\allowbreak hub} before anything else: ten minutes. Line up the flat in its bore with the flat on the motor shaft and push it on by hand.}{6.5cm}
+\buildstep{T1}{The hub on the shaft}{\code{fit\_\allowbreak hub}, black PETG}{\need{1}{\thumb{part-motor}}{NEMA 17 motor}}{t1}{Print \code{fit\_\allowbreak hub} before anything else: ten minutes. Line up the flat in its bore with the flat on the motor shaft and push it on by hand.}{6.5cm}
 
 \begin{goodbox}\textbf{Good:} it slides on with a light push, does not rock, and cannot turn on the shaft.\end{goodbox}
 
@@ -116,7 +116,7 @@ Iron at about 220 °C for PETG and 200 °C for PLA+. Set the insert on the hole,
 \need{1}{\thumb{part-imu}}{GY-6500 IMU}
 \need{2}{\thumb{part-m2}}{M2\,×\,4 screw}}{d2}{Turn the battery tray upside down. Solder four wires to the IMU first (VCC, GND, SCL, SDA), about 120 mm long. The board goes on the centre line with the chip facing \textbf{away} from the tray and its two holes towards the front. Two M2 screws into the pilot holes, gently: they cut their own thread in 2.4 mm of plastic.}{6.5cm}
 
-\begin{nota}The firmware assumes the chip's X arrow points to the front of the robot. If your module is printed differently, mount it as it fits and correct \code{imu.forward\_\allowbreak axis} and \code{imu.up\_\allowbreak axis} in \code{params.toml}. Step 2 of the bring-up checks the sign.\end{nota}
+\begin{nota}The firmware assumes the chip's X arrow points to the front of the robot. If your module is printed differently, mount it as it fits and correct \code{imu.forward\_\allowbreak axis} and \code{imu.up\_\allowbreak axis} in \code{params.toml}. Step 2 of the bring-up checks the sign. The pilot holes are typical values \code{[measure]}: if your board's holes do not line up, hold it with double-sided tape.\end{nota}
 
 \buildstep{D3}{Left side plate}{}{\need{6}{\screwpic{10}{Scr10}}{M3\,×\,10}}{d3}{Stand the top plate, the deck and the battery tray on their right-hand ends, in that order, all with their top faces the same way. The top plate's corner blocks point \textbf{down} into the robot, like the tray's; the deck's point up. Lower the left plate with its motor over them and put in six M3\,×\,10. Leave them one turn loose.}{8.5cm}
 
@@ -162,3 +162,19 @@ Tether & a string through the two large holes in the top plate, held slack in yo
 \begin{aviso}Never plug or unplug a motor while its driver has power: it destroys the driver. Charge the pack out of the robot, in a LiPo bag, on a balance charger.\end{aviso}
 
 Next: \href{https://github.com/Project-Olivaw/pendulo/blob/master/04-bring-up.md}{\code{docs/04-bring-up.md}}, from step 5.
+
+\section{How it works}
+
+Three pictures of what the robot does once it runs. They are drawn from the model and the design, not from a build; the live versions are in \code{docs/figures/}.
+
+\begin{center}\includegraphics[width=0.80\linewidth]{fig-balance}\end{center}
+
+\textbf{It stands by driving under its fall.} A push tips the body forward; the controller turns the wheels forward faster than the body falls, which leans it back, then brings it home. See \href{https://github.com/Project-Olivaw/pendulo/blob/master/derivations/01-model.md}{the model} and \href{https://github.com/Project-Olivaw/pendulo/blob/master/derivations/03-lqr.md}{the gains}.
+
+\begin{center}\includegraphics[width=0.80\linewidth]{fig-steps}\end{center}
+
+\textbf{The motors move one microstep per pulse.} The ESP32 sends a pulse on STEP for each microstep and holds DIR for the direction; the pack feeds the driver's VM pin with the 470 uF capacitor next to it. At 8 microsteps a turn is 1600 pulses. Bring-up step 6 checks this with a marked hub. See \href{https://github.com/Project-Olivaw/pendulo/blob/master/derivations/05-steps.md}{the step derivation}.
+
+\begin{center}\includegraphics[width=0.80\linewidth]{fig-tilt}\end{center}
+
+\textbf{It knows its tilt by mixing two sensors.} The gyro is fast but drifts; the accelerometer does not drift but jumps whenever the robot accelerates. The complementary filter takes the fast part of one and the slow part of the other. See \href{https://github.com/Project-Olivaw/pendulo/blob/master/derivations/04-tilt-filters.md}{the filter derivation}.

@@ -40,7 +40,7 @@ Yellow cylinders are heat-set inserts, light grey discs are washers.
 
 ## Parts
 
-Printed parts. The number is how many you need. Files, materials and print orientation: [`hardware/cad/CAD_REPORT.md`](../../hardware/cad/CAD_REPORT.md).
+Printed parts. The number is how many you need. The body is white PETG, the top plate and the clamps orange PLA+, the wheels black PETG, tyres and bumpers black TPU. Files, spools and print orientation: [`hardware/bom.md`](../../hardware/bom.md) and [`hardware/cad/CAD_REPORT.md`](../../hardware/cad/CAD_REPORT.md).
 
 | <img src="img/part-side_plate.png" width="150"> | <img src="img/part-battery_tray.png" width="150"> | <img src="img/part-deck.png" width="150"> | <img src="img/part-top_plate.png" width="150"> |
 | :---: | :---: | :---: | :---: |
@@ -70,11 +70,11 @@ Bought parts. The board is the prototype board with the ESP32, both TMC2209 driv
 | M3 heat-set insert | 22 | see Inserts |
 | M2 x 4 self-tapping screw | 2 | IMU |
 | 20 mm hook-and-loop strap | 2 | battery |
-| Tools |  | 2 mm hex key, soldering iron, calipers, small cross-head screwdriver |
+| Tools |  | 2 mm hex key, soldering iron, multimeter, calipers, small cross-head screwdriver |
 
 ## T  Fit test
 
-### T1  The hub on the shaft  (`fit_hub`, PETG)
+### T1  The hub on the shaft  (`fit_hub`, black PETG)
 
 **You need:** 1 x NEMA 17 motor
 
@@ -180,7 +180,7 @@ Stand a motor on its back, shaft up. Lower a side plate over it: the round boss 
 
 Turn the battery tray upside down. Solder four wires to the IMU first (VCC, GND, SCL, SDA), about 120 mm long. The board goes on the centre line with the chip facing **away** from the tray and its two holes towards the front. Two M2 screws into the pilot holes, gently: they cut their own thread in 2.4 mm of plastic.
 
-> The firmware assumes the chip's X arrow points to the front of the robot. If your module is printed differently, mount it as it fits and correct `imu.forward_axis` and `imu.up_axis` in `params.toml`. Step 2 of the bring-up checks the sign.
+> The firmware assumes the chip's X arrow points to the front of the robot. If your module is printed differently, mount it as it fits and correct `imu.forward_axis` and `imu.up_axis` in `params.toml`. Step 2 of the bring-up checks the sign. The pilot holes are typical values `[measure]`: if your board's holes do not line up, hold it with double-sided tape.
 
 ### D3  Left side plate
 
@@ -253,6 +253,22 @@ Connect the motors to the drivers, the IMU to the board and the switch and fuse 
 > **Warning.** Never plug or unplug a motor while its driver has power: it destroys the driver. Charge the pack out of the robot, in a LiPo bag, on a balance charger.
 
 Next: [`docs/04-bring-up.md`](../04-bring-up.md), from step 5.
+
+## How it works
+
+Three pictures of what the robot does once it runs. They are drawn from the model and the design, not from a build; the live versions are in `docs/figures/`.
+
+<p align="center"><img src="img/fig-balance.png" width="80%"></p>
+
+**It stands by driving under its fall.** A push tips the body forward; the controller turns the wheels forward faster than the body falls, which leans it back, then brings it home. See [the model](../derivations/01-model.md) and [the gains](../derivations/03-lqr.md).
+
+<p align="center"><img src="img/fig-steps.png" width="80%"></p>
+
+**The motors move one microstep per pulse.** The ESP32 sends a pulse on STEP for each microstep and holds DIR for the direction; the pack feeds the driver's VM pin with the 470 uF capacitor next to it. At 8 microsteps a turn is 1600 pulses. Bring-up step 6 checks this with a marked hub. See [the step derivation](../derivations/05-steps.md).
+
+<p align="center"><img src="img/fig-tilt.png" width="80%"></p>
+
+**It knows its tilt by mixing two sensors.** The gyro is fast but drifts; the accelerometer does not drift but jumps whenever the robot accelerates. The complementary filter takes the fast part of one and the slow part of the other. See [the filter derivation](../derivations/04-tilt-filters.md).
 
 ## About this manual
 

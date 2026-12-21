@@ -32,8 +32,9 @@ BLOCKS = [
           "there. A blue arrow shows the way a part goes on."),
     ("screws",),
     ("h", "Parts"),
-    ("p", "Printed parts. The number is how many you need. Files, materials and print orientation: "
-          "[`hardware/cad/CAD_REPORT.md`](../../hardware/cad/CAD_REPORT.md)."),
+    ("p", "Printed parts. The number is how many you need. The body is white PETG, the top plate and the clamps "
+          "orange PLA+, the wheels black PETG, tyres and bumpers black TPU. Files, spools and print orientation: "
+          "[`hardware/bom.md`](../../hardware/bom.md) and [`hardware/cad/CAD_REPORT.md`](../../hardware/cad/CAD_REPORT.md)."),
     ("parts", [(2, "side"), (1, "tray"), (1, "deck"), (1, "top"), (2, "clamp"), (2, "bumper"), (2, "wheel"), (2, "tyre")]),
     ("p", "Bought parts. The board is the prototype board with the ESP32, both TMC2209 drivers, the buck module and "
           "the two capacitors, wired and tested on the bench as in [`docs/02-wiring.md`](../02-wiring.md) and "
@@ -46,10 +47,10 @@ BLOCKS = [
         ["M3 heat-set insert", "22", "see Inserts"],
         ["M2 x 4 self-tapping screw", "2", "IMU"],
         ["20 mm hook-and-loop strap", "2", "battery"],
-        ["Tools", "", "2 mm hex key, soldering iron, calipers, small cross-head screwdriver"]]),
+        ["Tools", "", "2 mm hex key, soldering iron, multimeter, calipers, small cross-head screwdriver"]]),
 
     ("h", "T  Fit test"),
-    ("step", "T1", "The hub on the shaft", "`fit_hub`, PETG", [(1, "motor")], "t1",
+    ("step", "T1", "The hub on the shaft", "`fit_hub`, black PETG", [(1, "motor")], "t1",
      "Print `fit_hub` before anything else: ten minutes. Line up the flat in its bore with the flat on the motor "
      "shaft and push it on by hand.", 6.5),
     ("good", "**Good:** it slides on with a light push, does not rock, and cannot turn on the shaft."),

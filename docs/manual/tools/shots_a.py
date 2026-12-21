@@ -12,23 +12,23 @@ BENCH = [[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]      # robot o
 BENCH_R = [[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]]    # robot on its left side: right (-y) up
 FLIP = [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, 0], [0, 0, 0, 1]]      # upside down
 
-BOARD = "pcb_proto pcb_esp32 pcb_tmc_* pcb_buck blk_esp32_* blk_tmc_* blk_cap_*"
+BOARD = "pcb_proto pcb_esp32/* pcb_tmc_* pcb_buck/* blk_esp32_* blk_tmc_* blk_cap_*"
 CLAMPS = "board_clamp_* scr8_clamp_*"
 DECK = "deck_1 ins_deck_* ins_clamp_* " + BOARD + " " + CLAMPS
-IMU = "pcb_imu blk_imu_chip m2_imu_*"
+IMU = "pcb_imu/* m2_imu_*"
 TRAY = "battery_tray_1 ins_tray_* " + IMU
 TOP = "top_plate_1 ins_top_* ins_bumper_*"
 WHEELS = "wheel_* tyre_* scr10_wheel_* ins_wheel_*"
-BATTERY = "bat_lipo ref_strap_*"
+BATTERY = "bat_lipo/* ref_strap_*"
 
 THUMBS = {  # picture name -> (patterns, view, turn)
     "side_plate": ("side_plate_L", LEFT, None), "battery_tray": ("battery_tray_1", VIEW, None),
     "deck": ("deck_1", VIEW, None), "top_plate": ("top_plate_1", VIEW, None),
     "board_clamp": ("board_clamp_2", (1, 1.3, 0.8), None), "bumper": ("bumper_1", VIEW, None),
     "wheel": ("wheel_L", LEFT, None), "tyre": ("tyre_L", LEFT, None),
-    "motor": ("ref_motor_L", LEFT, None), "battery": ("bat_lipo", VIEW, None),
-    "board": (BOARD, VIEW, None), "imu": ("pcb_imu blk_imu_chip", VIEW, FLIP),
-    "switch": ("blk_switch", VIEW, None), "m2": ("m2_imu_1", (1, -1.3, 0.5), FLIP),
+    "motor": ("ref_motor_L/*", LEFT, None), "battery": ("bat_lipo/*", VIEW, None),
+    "board": (BOARD, VIEW, None), "imu": ("pcb_imu/*", VIEW, FLIP),
+    "switch": ("ref_switch/*", VIEW, None), "m2": ("m2_imu_1", (1, -1.3, 0.5), FLIP),
 }
 
 
@@ -41,12 +41,13 @@ def shot(*a, **k):
 def fit_parts(P, stl):
     """The test piece over a motor standing on its back, shaft up."""
     T = np.array(BENCH, float)
-    motor = P["ref_motor_L"].transform(T, inplace=False)
-    b = motor.bounds
+    motor = {"ref_motor_fit/" + n.split("/", 1)[1]: m.transform(T, inplace=False)
+             for n, m in P.items() if n.startswith("ref_motor_L/")}
+    b = pv.merge(list(motor.values())).bounds
     hub = pv.read(os.path.join(stl, "fit_hub.stl"))
     hub = hub.translate((-hub.center[0], -hub.center[1], -hub.bounds[4]), inplace=False)
     cx, cy = (b[0] + b[1]) / 2, (b[2] + b[3]) / 2
-    return {"ref_motor_fit": motor, "fit_hub_1": hub.translate((cx, cy, b[5] - 14.0), inplace=False)}
+    return {**motor, "fit_hub_1": hub.translate((cx, cy, b[5] - 14.0), inplace=False)}
 
 
 def render(P, out, root):
@@ -54,7 +55,7 @@ def render(P, out, root):
     shot(P, o("hero"), old="*", pale=False, view=VIEW, size=(1700, 1250))
     shot(P, o("hero-side"), old="*", pale=False, view=(0.02, 1, 0.1), size=(1500, 1150))
     frame = "side_plate_* ref_motor_* scr8_motor_* scr10_tray_* scr10_deck_* scr10_top_* bumper_* wsh_bumper_* " \
-            "scr8_bumper_* blk_switch " + TRAY + " " + TOP
+            "scr8_bumper_* ref_switch/* " + TRAY + " " + TOP
     shot(P, o("map"), pale=False, view=VIEW, size=(1700, 1500), new=[
         (frame, (0, 0, 0)), ("wheel_L tyre_L scr10_wheel_L ins_wheel_L", (0, 55, 0), (0, 0, 0), "none"),
         ("wheel_R tyre_R scr10_wheel_R ins_wheel_R", (0, -55, 0), (0, 0, 0), "none"),
@@ -66,7 +67,7 @@ def render(P, out, root):
 
     # T: the shaft fit
     F = fit_parts(P, os.path.join(root, "hardware", "cad", "stl"))
-    shot(F, o("t1"), old="ref_motor_fit", new=[("fit_hub_1", (0, 0, 30))], view=VIEW, size=(1100, 900),
+    shot(F, o("t1"), old="ref_motor_fit/*", new=[("fit_hub_1", (0, 0, 30))], view=VIEW, size=(1100, 900),
          labels=[("flat of the shaft", (2, -45, 84), (190, -20))])
 
     # A: inserts

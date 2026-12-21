@@ -26,13 +26,13 @@ FACTS = [("Pieces", "13 printed, 2 NEMA 17, 2 TMC2209, ESP32, IMU, 3S LiPo"),
 CONTENT_MODULES = ["content_a", "content_b"]
 SHOT_MODULES = ["shots_a", "shots_b"]
 
-# part-name prefix -> colour, first match wins. Screws, washers and inserts are coloured by the kit.
+# part-name prefix -> colour, first match wins. Printed parts take the brand's printed colours (body white,
+# the top plate and the board clamps orange, what turns and the test piece black, TPU black); bought parts
+# are the makerkit's library models and keep their real colours. Screws, washers and inserts: the kit.
 COLORS = [
-    ("side_plate", "#59636e"), ("battery_tray", "#7d8894"), ("deck", "#8d99a6"), ("top_plate", "#f28c28"),
-    ("board_clamp", "#f28c28"), ("bumper", "#2b3340"), ("wheel", "#6b7682"), ("tyre", "#2b3340"),
-    ("fit_hub", "#6b7682"),
-    ("ref_motor", "#4a8fe0"), ("ref_strap", "#3b4652"), ("bat_", "#e9cf6a"),
-    ("pcb_proto", "#3c8d5a"), ("pcb_esp32", "#2b3340"), ("pcb_tmc", "#b5343c"), ("pcb_buck", "#2f6fb5"),
-    ("pcb_imu", "#7a52c7"), ("blk_cap", "#3b4652"), ("blk_switch", "#d7263d"), ("blk_", "#aab3bb"),
+    ("side_plate", "print_white"), ("battery_tray", "print_white"), ("deck", "print_white"),
+    ("top_plate", "print_orange"), ("board_clamp", "print_orange"),
+    ("bumper", "tpu_black"), ("tyre", "tpu_black"), ("wheel", "print_black"), ("fit_hub", "print_black"),
+    ("ref_strap", "#3b4652"), ("pcb_proto", "#3c8d5a"), ("blk_cap", "#3b4652"), ("blk_", "#2b3340"),
     ("m2_", "#2e9e4f"),
 ]

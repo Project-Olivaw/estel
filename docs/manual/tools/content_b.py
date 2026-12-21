@@ -14,7 +14,8 @@ BLOCKS = [
      "front. Two M2 screws into the pilot holes, gently: they cut their own thread in 2.4 mm of plastic.", 6.5),
     ("note", "The firmware assumes the chip's X arrow points to the front of the robot. If your module is printed "
              "differently, mount it as it fits and correct `imu.forward_axis` and `imu.up_axis` in `params.toml`. "
-             "Step 2 of the bring-up checks the sign."),
+             "Step 2 of the bring-up checks the sign. The pilot holes are typical values `[measure]`: if your board's holes "
+             "do not line up, hold it with double-sided tape."),
     ("step", "D3", "Left side plate", "", [(6, "M3x10")], "d3",
      "Stand the top plate, the deck and the battery tray on their right-hand ends, in that order, all with their "
      "top faces the same way. The top plate's corner blocks point **down** into the robot, like the tray's; the "
@@ -58,4 +59,21 @@ BLOCKS = [
     ("warn", "Never plug or unplug a motor while its driver has power: it destroys the driver. Charge the pack "
              "out of the robot, in a LiPo bag, on a balance charger."),
     ("p", "Next: [`docs/04-bring-up.md`](../04-bring-up.md), from step 5."),
+
+    ("h", "How it works"),
+    ("p", "Three pictures of what the robot does once it runs. They are drawn from the model and the design, "
+          "not from a build; the live versions are in `docs/figures/`."),
+    ("img", "fig-balance", 0.8),
+    ("p", "**It stands by driving under its fall.** A push tips the body forward; the controller turns the wheels "
+          "forward faster than the body falls, which leans it back, then brings it home. See [the model]"
+          "(../derivations/01-model.md) and [the gains](../derivations/03-lqr.md)."),
+    ("img", "fig-steps", 0.8),
+    ("p", "**The motors move one microstep per pulse.** The ESP32 sends a pulse on STEP for each microstep and "
+          "holds DIR for the direction; the pack feeds the driver's VM pin with the 470 uF capacitor next to it. "
+          "At 8 microsteps a turn is 1600 pulses. Bring-up step 6 checks this with a marked hub. See "
+          "[the step derivation](../derivations/05-steps.md)."),
+    ("img", "fig-tilt", 0.8),
+    ("p", "**It knows its tilt by mixing two sensors.** The gyro is fast but drifts; the accelerometer does not "
+          "drift but jumps whenever the robot accelerates. The complementary filter takes the fast part of one "
+          "and the slow part of the other. See [the filter derivation](../derivations/04-tilt-filters.md)."),
 ]
