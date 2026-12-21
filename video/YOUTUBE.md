@@ -22,15 +22,15 @@ Parts: 2 NEMA 17 steppers, 2 TMC2209 drivers, ESP32 DevKit V1, GY-6500 (MPU-6500
 Chapters
 0:00 Intro
 0:17 How it works
-0:41 Parts
-1:03 Fit test
-1:13 Inserts
-1:37 Wheels
-1:51 Deck
-2:29 Frame
-3:23 Finish
-3:57 First balance
-4:23 PID vs LQR
+0:56 Parts
+1:18 Fit test
+1:28 Inserts
+1:52 Wheels
+2:06 Deck
+2:53 Frame
+3:47 Finish
+4:21 First balance
+4:47 PID vs LQR
 
 Juan Manuel Young Hoyos · Project Olivaw
 ```
