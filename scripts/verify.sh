@@ -38,8 +38,13 @@ if [ -z "${FAST:-}" ]; then
   "$ROOT/hardware/cad/cad.sh" | tail -4
   # A STEP file carries the time it was written. Put back the ones where nothing else changed,
   # and fail if the geometry did: then the committed CAD is stale.
+  # The assembly's bought parts are sub-assemblies, and the STEP writer lists their colours in a
+  # different order on every run: there, compare the geometry and the set of colours instead.
   for f in $(git -C "$ROOT" diff --name-only -- hardware/cad | grep '\.step$' || true); do
-    git -C "$ROOT" diff --quiet -I'^FILE_NAME' -- "$f" && git -C "$ROOT" checkout -q -- "$f"
+    if git -C "$ROOT" diff --quiet -I'^FILE_NAME' -- "$f" ||
+      git -C "$ROOT" show "HEAD:$f" | python3 "$ROOT/scripts/step_same.py" "$ROOT/$f"; then
+      git -C "$ROOT" checkout -q -- "$f"
+    fi
   done
   if ! git -C "$ROOT" diff --quiet -- hardware/cad; then
     echo "the CAD outputs changed: commit them"; git -C "$ROOT" diff --stat -- hardware/cad; exit 1
