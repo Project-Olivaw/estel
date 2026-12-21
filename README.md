@@ -1,3 +1,8 @@
+<a href="https://github.com/Project-Olivaw"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/olivaw-lockup-project-dark.png">
+  <img src="docs/brand/olivaw-lockup-project-light.png" alt="Project Olivaw" width="300">
+</picture></a>
+
 # Péndulo
 
 > A two-wheel robot that balances on stepper motors, with the control derived on paper before it
@@ -21,6 +26,7 @@ value waiting for a caliper.
 | [`docs/00-overview.md`](docs/00-overview.md) | Start here. The guide: [parts](docs/01-parts.md), [wiring](docs/02-wiring.md), [flash](docs/03-flash.md), [bring-up](docs/04-bring-up.md), [simulate](docs/05-simulate.md), [tune](docs/06-tune.md), [troubleshooting](docs/07-troubleshooting.md) |
 | [`docs/derivations/`](docs/derivations/README.md) | The maths, with worked numbers: [model](docs/derivations/01-model.md), [PID](docs/derivations/02-pid.md), [LQR](docs/derivations/03-lqr.md), [tilt filters](docs/derivations/04-tilt-filters.md), [steps](docs/derivations/05-steps.md), and the [numbers for this robot](docs/derivations/numbers.md) |
 | [`docs/manual/`](docs/manual/README.md) | Assembly manual, every step with a picture ([PDF](docs/manual/pendulo-assembly-manual.pdf)) |
+| [`docs/figures/`](docs/figures/figures.mjs) | Three live figures from the model: [the push](docs/manual/img/fig-balance.png), [step pulses](docs/manual/img/fig-steps.png), [the tilt filter](docs/manual/img/fig-tilt.png) |
 | [`docs/papers/`](docs/papers/README.md) | What to read next, grouped by question |
 | [`hardware/params.toml`](hardware/params.toml) | Every dimension, limit and tuning target: one source of truth |
 | [`hardware/bom.md`](hardware/bom.md) | Parts: owned, in transit, to print, to buy |
@@ -39,7 +45,7 @@ value waiting for a caliper.
 | Controller | ESP32 DevKit V1 (ESP32-WROOM-32D), control loop at 250 Hz |
 | Motors | 2 NEMA 17 steppers on TMC2209 drivers, configured over UART. **To buy** |
 | Sensor | GY-6500 (MPU-6500), under the battery tray |
-| Power | 3S LiPo, switch, 5 A fuse, MP1584EN buck for 5 V |
+| Power | 3S LiPo (in transit), switch and 5 A fuse (**to buy**), MP1584EN buck for 5 V (owned) |
 | Phone | [`olivaw-pilot`](https://github.com/Project-Olivaw/olivaw-pilot) over Bluetooth LE, unchanged |
 
 ## What the simulator predicts

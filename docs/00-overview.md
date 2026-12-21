@@ -24,6 +24,11 @@ About 195 mm wide, 155 mm tall, 90 mm wheels, 1.1 kg (from the CAD, not weighed)
 
 ## How it stays up
 
+![A push, and the wheels running under the fall](manual/img/fig-balance.png)
+
+*Drawn from the model (equation 8 of [the derivation](derivations/01-model.md)) and the LQR gains, not
+from a build. The live figure is built from [`figures/`](figures/).*
+
 The motors are steppers, so the firmware does not command a torque: it commands how fast the wheels
 turn. The control input is the wheel **acceleration**. 250 times a second:
 

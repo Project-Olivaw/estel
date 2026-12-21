@@ -60,6 +60,8 @@ working.
 
 ## 6. Step pulses (the roadmap's test)
 
+![One STEP pulse per microstep, the marked hub as the check](manual/img/fig-steps.png)
+
 Logic analyser on D25 and D32. The roadmap asks for pulse jitter under 5 us and no lost steps in ten
 minutes at full speed. This design plays each control period's pulses from the RMT peripheral; the
 pauses **between** periods depend on the control task waking on time, and have not been measured.

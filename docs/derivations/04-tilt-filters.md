@@ -26,6 +26,10 @@ The filters below use $g = 9.80665$ m/s².
 
 ## 1. Complementary filter
 
+![The filter, the gyro alone and the accelerometer on a tilt rig](../manual/img/fig-tilt.png)
+
+*The figure runs equation (4) with $\tau = 0.5$ s and the 0.03 rad/s bias of `params.toml`.*
+
 Trust the gyro for fast changes and the accelerometer for slow ones. In transfer functions: low-pass
 the accelerometer angle, high-pass the integrated gyro, with the same time constant $\tau$ so that
 the two add up to exactly one:
