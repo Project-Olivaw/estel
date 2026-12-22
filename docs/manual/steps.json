@@ -180,13 +180,13 @@
  },
  {
   "id": "F2",
-  "title": "Inserts: neck and head",
+  "title": "Inserts: neck and helmet",
   "tag": "",
   "need": [
    "7 x M3 insert"
   ],
   "img": "f2",
-  "text": "Three into the neck's flange, from above. Four into the head's corner bosses, from below (the head lies on its crown)."
+  "text": "Three into the neck's flange, from above. Four into the helmet's corner bosses, from below (the helmet lies on its crown)."
  },
  {
   "id": "F3",
@@ -212,70 +212,94 @@
  },
  {
   "id": "F5",
+  "title": "Dress the torso",
+  "tag": "",
+  "need": [
+   "1 x torso",
+   "1 x band, 3 pieces",
+   "2 x window bezel",
+   "2 x fender",
+   "4 x M2 x 6"
+  ],
+  "img": "f5",
+  "text": "On the bench. Glue the three orange band pieces into their place on the chest and hood, the crown and the back: they line up into one band, off centre on the robot's right. Glue an ice-blue bezel round each side window. Hold a fender against each side, its two brackets flat on the wall, and drive two M2 x 6 from inside the torso into the brackets' pilots."
+ },
+ {
+  "id": "F6",
   "title": "Torso",
   "tag": "",
   "need": [
    "1 x torso"
   ],
-  "img": "f5",
+  "img": "f6",
   "text": "Lower the torso over the neck until it rests on the frame. The pedestal comes through the hole in its crown, the shoulder bosses sit behind the two round holes in its sides. Nothing screws the torso on: the arms hold it."
  },
  {
-  "id": "F6",
+  "id": "F7",
   "title": "Arms",
   "tag": "x 2",
   "need": [
    "1 x arm",
    "1 x hand pad",
+   "1 x forearm plate",
+   "1 x elbow joint",
    "1 x elbow cap",
-   "1 x shoulder cap",
-   "2 x M3 x 10"
+   "1 x pauldron",
+   "2 x M3 x 10",
+   "10 x M2 x 6"
   ],
-  "img": "f6",
-  "text": "Stretch a hand pad over the hand, its open side towards the elbow, and glue an elbow cap into the elbow. Push the arm's hub through the torso's hole until the square tenon drops into the pocket of the shoulder boss and the flange presses the torso. Two M3 x 10 through the arm into the boss's inserts. Press the shoulder cap in: its two pegs go into the screw counterbores."
+  "img": "f7",
+  "text": "Stretch a hand pad over the hand, its open side towards the elbow, and glue the ribbed forearm plate on the forearm's outer face. Push the arm's hub through the torso's hole until the square tenon drops into the pocket of the shoulder boss and the flange presses the torso; two M3 x 10 through the arm into the boss's inserts. The pauldron goes over them with six M2 x 6 into the hub; the elbow joint disc with four M2 x 6, and the ice-blue cap glued in its middle."
  },
  {
-  "id": "F7",
+  "id": "F8",
   "title": "Battery door and backpack",
   "tag": "",
   "need": [
    "1 x battery door",
+   "1 x belly armour, band",
+   "1 x hazard stripe",
    "2 x M3 x 8",
    "1 x backpack",
    "1 x skid",
+   "1 x stencil P1",
    "2 x M3 x 10"
   ],
-  "img": "f7",
-  "text": "Put the battery back. The battery door goes on the front: its two lips hook under the deck's front edge, two M3 x 8 into the front bosses. Push the skid's three pegs into the backpack, then screw the backpack to the back bosses with two M3 x 10 down its two tubes."
- },
- {
-  "id": "F8",
-  "title": "Eyes",
-  "tag": "",
-  "need": [
-   "1 x face",
-   "2 x SSD1306 0.96 inch OLED",
-   "8 x M2 x 4 screw",
-   "2 x eye frame"
-  ],
   "img": "f8",
-  "text": "On one OLED module, move the address resistor on the back from 0x78 to 0x7A (the module then answers at 0x3D instead of 0x3C): that one is the right eye. Solder four wires to each module, the two in parallel. Screw them onto the four posts behind each eye window, header up, with M2 x 4. Glue the orange eye frames into their recesses on the front."
+  "text": "Glue the belly armour on the battery door, its orange band piece over the slots and the hazard stripe above the grille. Put the battery back. The door goes on the front: its two lips hook under the deck's front edge, two M3 x 8 through the armour's two holes into the front bosses. Push the skid's pegs into the backpack, glue the P1 stencil on its back face, then screw the backpack to the back bosses with two M3 x 10 down its two tubes."
  },
  {
   "id": "F9",
-  "title": "Face and head",
+  "title": "Eyes",
   "tag": "",
   "need": [
-   "3 x M3 x 8",
-   "1 x head",
-   "2 x ear",
-   "4 x M3 x 8"
+   "1 x visor",
+   "2 x SSD1306 0.96 inch OLED",
+   "8 x M2 x 4 screw",
+   "2 x lens hood"
   ],
   "img": "f9",
-  "text": "Feed the eye wires down the neck and out through the switch cut-out to the board (VCC, GND, SDA to GPIO 18, SCL to GPIO 19). Set the face's chin on the neck's flange, three M3 x 8 from above. Lower the head over the face and screw it from under the chin with four M3 x 8: use the short end of the 2 mm key. Press the two ears into the sides."
+  "text": "On one OLED module, move the address resistor on the back from 0x78 to 0x7A (the module then answers at 0x3D instead of 0x3C): that one is the right eye. Solder four wires to each module, the two in parallel. Screw them onto the four posts behind each eye window, header up, with M2 x 4. Glue the two ice-blue lens hoods round the windows on the front."
  },
  {
   "id": "F10",
+  "title": "Helmet",
+  "tag": "",
+  "need": [
+   "3 x M3 x 8",
+   "1 x helmet",
+   "1 x head band",
+   "1 x lens pod and ring",
+   "1 x antenna, socket, tip",
+   "1 x stencil E-01",
+   "1 x split loom, 8 mm",
+   "4 x M3 x 8"
+  ],
+  "img": "f10",
+  "text": "Glue the orange band on the helmet's crown, the lens pod with its ice-blue ring on the left side, the E-01 stencil under it, the antenna socket at the back left; push the TPU whip into the socket and glue the red tip on it. Run the eye wires through the split loom: from the back of the helmet, into the hole at the back left of the torso's crown and on to the board (VCC, GND, SDA to GPIO 18, SCL to GPIO 19). Set the visor's chin on the neck's flange, three M3 x 8 from above. Lower the helmet over the visor and screw it from under the chin with four M3 x 8: use the short end of the 2 mm key."
+ },
+ {
+  "id": "F11",
   "title": "Wheel covers and plates",
   "tag": "",
   "need": [
@@ -284,7 +308,7 @@
    "1 x name plate",
    "1 x model plate"
   ],
-  "img": "f10",
+  "img": "f11",
   "text": "A cover into each wheel, three countersunk M2 into the pilots in the hub's end. To reach the wheel's set screw later, take the cover off. Glue the E.S.T.E.L. plate into the recess on the chest and the PROJECT OLIVAW plate into the one on the back."
  }
 ]
