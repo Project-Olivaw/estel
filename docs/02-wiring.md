@@ -23,11 +23,44 @@ at compile time. **It was drawn from the design and has not been wired.**
 | TX2 (D17) | 1 kOhm, then PDN_UART of both drivers | One wire for both |
 | RX2 (D16) | PDN_UART of both drivers | Directly |
 | D21, D22 | SDA, SCL of the IMU | The module has its own pull-ups |
-| D18, D19 | SDA, SCL of the two OLED eyes | Lantern shell only (manual chapter F). The ESP32's second I2C controller, so the face never delays an IMU read. Right eye at 0x3D, left at 0x3C. No firmware yet; not in the diagram |
+| D18, D19 | SDA, SCL of the two OLED eyes | Lantern shell only (manual chapter F). The ESP32's second I2C controller, so the face never delays an IMU read. Right eye at 0x3D, left at 0x3C. Both modules in parallel, VCC to 3V3, their own pull-ups. Firmware feature `eyes` ([08 Voice and eyes](08-voice-and-eyes.md)); not in the diagram |
+| D4 | 1 kOhm, then the base of the buzzer's NPN transistor | Lantern shell, feature `voice`. The buzzer stage below; not in the diagram |
 | Left driver MS1, MS2 | GND, GND | UART address 0 |
 | Right driver MS1, MS2 | 3V3, GND | UART address 1 |
 | Each driver A1, A2 / B1, B2 | One motor coil each | Find the pairs with a multimeter: a coil reads a few ohms |
 | Every GND | Together | Battery -, buck IN- and OUT-, ESP32, drivers, IMU |
+
+## The buzzer stage (feature `voice`)
+
+From olivaw-voice ([02 Buzzer](https://github.com/Project-Olivaw/olivaw-voice/blob/master/docs/02-buzzer.md),
+parts in its [BOM](https://github.com/Project-Olivaw/olivaw-voice/blob/master/docs/bom.md)). A
+passive buzzer never hangs on a GPIO directly: a 16 ohm coil would ask the pin for 200 mA.
+
+```text
+ 5 V ──── 33 ohm ────┬───────────────┐
+                     │               │
+                buzzer +         1N4148 cathode
+                buzzer -         1N4148 anode
+                     │               │
+                     ├───────────────┘
+                     │
+                 C  NPN (2N2222, S8050 or BC337)
+ D4 ── 1 kOhm ── B
+          │      E ──── GND
+       10 kOhm
+          │
+         GND
+```
+
+- 5 V from the buck's output (the ESP32's VIN rail), never from the battery rail. About 0.1 A more
+  for the buck, well inside its rating.
+- The 10 kOhm holds the transistor off while the ESP32 boots. The diode catches the coil's kick:
+  needed for a magnetic element (10 to 50 ohm across its pins). A piezo (open across its pins)
+  takes 1 kOhm across it instead of the diode, and the 33 ohm can go.
+- The buzzer's current returns to the ESP32's ground, not through the motor wiring; 10 uF across
+  5 V and GND near the stage.
+- GPIO4 has no strapping role and is not input-only; it is checked at compile time against every
+  pin in `params.toml`.
 
 Pin names on TMC2209 modules differ between makers (PDN, UART, PDN_UART; A1/A2 or OA1/OA2). Match
 the function, and check the maker's pin drawing for your module: this table was not checked against
