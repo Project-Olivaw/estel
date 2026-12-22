@@ -61,7 +61,7 @@ const builds = stepSegments(stepsJson as Step[], {
 
 export const TIMELINE: Seg[] = [
   slot({ id: "hook", chapter: "Intro", secs: 12, film: "The finished robot standing on its own. A hand pushes it, it rolls back and recovers. Low angle, side on", say: "This robot is always falling. It stays up because it does the maths in time. Here is the maths, and the build." }),
-  card("title", "Intro", "title", "Péndulo", "Full build guide", 5),
+  card("title", "Intro", "title", "E.S.T.E.L.", "Full build guide", 5),
   card("how", "How it works", "how", "How it balances", "", 24, "Leave it alone and it is on the floor in under a second. So the wheels drive under the fall, two hundred and fifty times a second. I wrote two controllers for it, a PID cascade and an LQR, and derived both on paper before any code."),
   card("push-fig", "How it works", "figure", "Wheels under the fall", "", 6, "A push tips it forward. The wheels run under the fall, lean it back, and bring it home. This is the model, not a recording.", { figure: "balance" }),
   card("tilt-fig", "How it works", "figure", "Gyro for the fast, gravity for the slow", "", 9, "To know its tilt it mixes two sensors. The gyro is quick but drifts. The accelerometer never drifts but jumps every time the robot speeds up. The filter keeps the good half of each.", { figure: "tilt" }),

@@ -1,4 +1,4 @@
-# Storyboard: Péndulo, full build
+# Storyboard: E.S.T.E.L., full build
 
 One 16:9 YouTube video, 1920 x 1080 at 30 fps, about 5 to 7 minutes once the footage is in.
 The data is `src/timeline.ts`; this page is the idea behind it.

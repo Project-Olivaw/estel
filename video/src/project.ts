@@ -3,8 +3,8 @@ import { Project } from "./kit/types";
 
 export const PROJECT: Project = {
   slug: "estel",
-  name: "Péndulo",
-  titleLines: ["Péndulo"],
+  name: "E.S.T.E.L.",
+  titleLines: ["E.S.T.E.L."],
   kicker: "Full build guide",
   author: "Juan Manuel Young Hoyos",
   handle: "@Youngermaster",

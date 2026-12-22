@@ -1,7 +1,7 @@
 {
   "name": "estel-video",
   "version": "1.0.0",
-  "description": "The 16:9 YouTube tutorial for Péndulo (see README.md)",
+  "description": "The 16:9 YouTube tutorial for ESTEL (see README.md)",
   "private": true,
   "license": "UNLICENSED",
   "dependencies": {
