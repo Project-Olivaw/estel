@@ -1,5 +1,6 @@
 """Builds the shell variant: exports its parts (step/shell, stl/shell, in print orientation), writes the
 shell assembly STEP, checks it, and computes its mass model. build.py calls run() after the bare frame."""
+import json
 import math
 
 import cadquery as cq
@@ -19,7 +20,7 @@ def grams(spec, flat=True):
 
 
 def export(P_):
-    rows, by_spool = [], {}
+    rows, by_spool, index = [], {}, []
     for d in ("step/shell", "stl/shell"):
         (HERE / d).mkdir(parents=True, exist_ok=True)
     problems = []
@@ -42,6 +43,10 @@ def export(P_):
             by_spool[sp["spool"]] = by_spool.get(sp["spool"], 0.0) + g * sp["qty"]
         opt = " (optional, not in the mass model)" if sp["optional"] else ""
         rows.append(f"| {name} | {sp['qty']} | {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} | {g:.1f} | {sp['spool']} | {sp['how']}{opt} |")
+        index.append(dict(part=name, qty=sp["qty"], colour=sp["color"], spool=sp["spool"], material=sp["material"],
+                          how=sp["how"], grams=round(g, 1), swap_mm=sp["swap"], optional=sp["optional"],
+                          size_mm=[round(bb.xlen, 1), round(bb.ylen, 1), round(bb.zlen, 1)]))
+    (HERE / "stl" / "shell" / "print.json").write_text(json.dumps(index, indent=1) + "\n")   # read by ../print/make.py
     return rows, by_spool, problems
 
 
