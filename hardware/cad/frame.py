@@ -47,7 +47,7 @@ def imu_holes():
 
 
 def battery_tray():
-    """Floor, four corner blocks with inserts, four strap slots. The blocks hang below the floor, beside the
+    """Floor, four corner blocks with inserts, four strap slots, four door bosses. The blocks hang below the floor, beside the
     motors, and the top is flat, so the pack slides out to the front or the back without taking the frame
     apart. Optional ribs locate the pack; without them the straps do, and the tray prints top face down."""
     rib, rh = FRAME["rib_mm"], FRAME["battery_rib_height_mm"]
@@ -62,7 +62,26 @@ def battery_tray():
     sl, sw = FRAME["strap_slot_length_mm"] / 2, FRAME["strap_slot_width_mm"]
     s = box(x_slot, x_slot + sw, FRAME["strap_y_mm"] - sl, FRAME["strap_y_mm"] + sl, Z_TRAY - EPS, Z_TRAY_TOP + EPS)
     pilots = [cyl((x, y, Z_TRAY - EPS), (0, 0, 1), FAST["m2_pilot_mm"], T - SKIN + EPS) for x, y in imu_holes()]
-    return cut(body, *four(s), *_notches(Z_TRAY, Z_TRAY_TOP), *_cross_insert_holes(CROSS_SCREWS["tray"]), *pilots)
+    bx, by, y0 = FRAME["door_boss_x_mm"], FRAME["door_boss_y_mm"], FRAME["door_boss_y0_mm"]
+    boss = box(X_H - bx, X_H, y0, y0 + by, Z_TRAY - FRAME["door_boss_z_mm"], Z_TRAY + EPS)
+    body = union(body, *four(boss))
+    holes = [insert_hole_x(sx * X_H, y, door_boss_z(), sx) for sx in (-1, 1) for y in (door_boss_y(), -door_boss_y())]
+    return cut(body, *four(s), *_notches(Z_TRAY, Z_TRAY_TOP), *_cross_insert_holes(CROSS_SCREWS["tray"]), *pilots, *holes)
+
+
+def door_boss_y():
+    """y of the inserts in the tray's door bosses (the shell's battery door and backpack screw into them)."""
+    return FRAME["door_boss_y0_mm"] + FRAME["door_boss_y_mm"] / 2
+
+
+def door_boss_z():
+    return Z_TRAY - FRAME["door_boss_z_mm"] / 2
+
+
+def insert_hole_x(x_face, y, z, side=1):
+    """Hole for a heat-set insert in a face at x_face, axis along x, going into the part."""
+    d = FAST["m3_insert_depth_mm"]
+    return cyl((x_face + side * EPS, y, z), (-side, 0, 0), FAST["m3_insert_hole_mm"], d + EPS)
 
 
 def strap_slot_x():

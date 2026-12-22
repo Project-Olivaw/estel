@@ -64,6 +64,8 @@ grub_from_inner_face_mm = 10.5  # set screw position along the hub
 web_hole_diameter_mm = 14.0
 web_hole_count = 5
 web_hole_radius_mm = 25.0
+cover_pilot_radius_mm = 8.0     # three M2 pilots in the hub's outer end, for the shell's wheel cover;
+cover_pilot_depth_mm = 5.0      # at 60, 180 and 300 degrees, away from the set screw at 0
 
 [frame]
 inner_width_mm = 130.0          # between the side plates: the pack's length plus 12 mm at each end for its leads
@@ -100,6 +102,10 @@ switch_cutout_y_mm = 20.0       # [measure]
 switch_depth_mm = 20.0          # [measure] body below the panel, without the terminals
 tether_hole_mm = 8.0
 tether_hole_y_mm = 38.0
+door_boss_x_mm = 10.0           # four bosses, two under the front and two under the back edge of the tray, with an
+door_boss_y_mm = 12.0           # insert along x each: the shell's battery door and backpack screw into them.
+door_boss_z_mm = 11.0           # Harmless on the bare frame
+door_boss_y0_mm = 16.0          # inner edge, from the centre line (the cable notch is 10)
 corner_radius_mm = 6.0
 
 [bumper]
@@ -153,7 +159,8 @@ switch_mass_g = 6.0             # [measure]
 wiring_mass_g = 30.0            # [measure] motor leads, XT60 pigtail, fuse holder, jumpers
 # Layout on the prototype board, from the board centre (x forward, y left). A suggestion: the
 # CAD only needs it for the pictures, the clearances and the mass estimate.
-esp32_x0_mm = -33.5             # rear half; the USB socket looks out of the left side window
+esp32_x0_mm = -25.5             # the USB socket looks out of the left side window; at -33.5 the window's
+                                # rounded end rubbed a straight plug (redesign stage A), 8 mm forward clears it
 esp32_y1_mm = 43.5
 tmc_x0_mm = 14.0
 tmc_y0_mm = 12.0                # left driver from here to +y; the right one is its mirror image
@@ -228,6 +235,8 @@ tmc_uart_rx_gpio = 16
 battery_adc_gpio = 34           # divider 100 kOhm / 22 kOhm
 led_gpio = 2                    # on-board LED
 button_gpio = 0                 # BOOT button: arm / disarm
+face_sda_gpio = 18              # the shell's two OLED eyes, on the second I2C controller (no firmware yet)
+face_scl_gpio = 19
 
 [control]
 control_hz = 250
@@ -275,3 +284,120 @@ outer_damping = 1.0
 
 [ble]
 name = "PENDULO"                # set the same name in olivaw-pilot: Settings, Device name
+
+[shell]
+# The Companion shell (docs/design/2026-12-redesign.md): torso, head with two OLED eyes, arms that
+# are the forward parking stand, a backpack that is the backward one. It bolts on the bare frame.
+# fitted = false: build.py writes mass.toml for the bare frame (the default, roadmap rule 7: build
+# bare, bring up, identify). true: for the frame with the shell on. Every part is drawn either way.
+# After changing it: hardware/cad/cad.sh && cd sim && uv run pendulo codegen && uv run pendulo report --write
+fitted = false
+wall_mm = 1.6                   # torso and head walls (PLA+), printed as solid perimeters
+load_wall_mm = 2.4              # backpack and the parts that take a fall (PETG)
+chamfer_mm = 7.0                # 45-degree chamfer round the crown: it prints without support
+panel_gap_mm = 0.4              # visible seam between two parts that meet
+fill_factor_thick = 0.8         # [measure] printed / solid mass of the arms, the neck and the shoulder plates
+# Torso: a hood over the top of the frame, open at the bottom, printed crown down
+torso_x_mm = 82.0
+torso_y_mm = 158.0
+torso_z0_mm = 110.0
+torso_z1_mm = 178.0
+torso_r_mm = 8.0                # vertical edges
+torso_window_x0_mm = -28.0      # side windows: the USB plug on the left, air for the drivers on both
+torso_window_x1_mm = 18.0
+torso_window_z0_mm = 114.0
+torso_window_z1_mm = 132.0
+vent_slots = 4                  # slots in the crown over each driver
+vent_slot_mm = 3.0
+vent_slot_length_mm = 16.0
+# Shoulders: a black PETG frame on each side plate, round its window, on the deck and top cross-member screws
+shoulder_x_mm = 0.0
+shoulder_z_mm = 152.0
+shoulder_plate_mm = 3.0
+shoulder_boss_mm = 7.0          # side plate face to boss face; the torso wall rests just outside it
+shoulder_boss_d_mm = 34.0
+shoulder_screw_boss_d_mm = 9.2
+key_x_mm = 12.0                 # the arm's tenon in the boss's pocket: it carries the fall's torque
+key_z_mm = 22.0
+key_depth_mm = 4.0
+arm_screw_x_mm = 10.5           # two M3 from the arm's outer face into inserts in the boss
+# Arm (white PETG), fixed; the hand is the forward parking stand
+arm_y0_mm = 100.5               # inner face: 3.5 mm outside the wheel
+arm_mm = 10.0
+hub_d_mm = 32.0
+flange_d_mm = 38.0
+flange_mm = 2.0
+elbow_x_mm = 16.0
+elbow_z_mm = 106.0
+hand_x_mm = 54.0
+hand_z_mm = 70.0
+arm_w_root_mm = 20.0
+arm_w_hand_mm = 14.0
+hand_d_mm = 22.0
+pad_mm = 2.5                    # TPU ring round the hand, printed this much under size and stretched on
+pad_stretch_mm = 0.6
+counterbore_mm = 6.5
+screw_floor_mm = 4.0
+cap_mm = 2.4                    # ice-blue caps over the shoulder screws and on the elbow
+# Neck pedestal (black PETG) on the four bumper inserts, with the kill switch on top
+pedestal_x0_mm = -28.4
+pedestal_x1_mm = 14.4
+pedestal_y_mm = 26.8
+pedestal_rise_mm = 4.0          # above the torso crown
+pedestal_wall_mm = 1.6
+pedestal_roof_mm = 2.0          # the switch's clips catch under it (the library switch is made for a 1 to 2 mm panel)
+foot_mm = 2.4
+foot_bar_mm = 9.0
+foot_y_mm = 80.0
+switch_x_mm = 4.0
+neck_x_mm = -14.5
+neck_d_mm = 20.0
+neck_bore_mm = 12.0             # four OLED wires and their connector go down it
+neck_flange_d_mm = 30.0
+neck_flange_mm = 4.4
+neck_screw_r_mm = 9.5
+# Head: white PLA+ shell on a black chin-and-face part
+head_x0_mm = -30.0
+head_x1_mm = 26.0
+head_y_mm = 80.0
+head_z0_mm = 204.0
+head_z1_mm = 244.0
+head_r_mm = 8.0
+chin_mm = 2.4
+face_y_mm = 62.0
+face_z1_mm = 237.0
+face_mm = 2.0
+eye_y_mm = 16.0
+eye_z_mm = 223.0
+eye_w_mm = 24.0                 # window over the OLED's 21.7 x 10.9 mm active area
+eye_h_mm = 13.0
+eye_frame_w_mm = 30.0
+eye_frame_h_mm = 21.0
+eye_frame_mm = 1.6
+oled_standoff_mm = 1.6          # face to the OLED board: the glass sits in between
+oled_addr_left = 0x3C           # the module's default; the right eye moves its address resistor to 0x3D
+oled_addr_right = 0x3D
+ear_d_mm = 18.0
+ear_mm = 3.0
+peg_d_mm = 6.0
+# Battery door (black PLA+) between the wheels at the front
+hip_mm = 1.6
+hip_y_mm = 138.0
+hip_z0_mm = 52.0
+hook_mm = 3.0                   # lip under the deck's edge
+hip_slots = 6
+# Backpack (white PETG): the backward parking stand, on the tray's back bosses (it is the back panel too)
+pack_x0_mm = -66.0
+pack_y_mm = 72.0
+pack_z0_mm = 58.0
+pack_z1_mm = 104.0
+pack_r_mm = 10.0
+skid_r_mm = 5.0
+tube_d_mm = 10.0
+# Wheel covers (orange PLA+): turn with the wheel, three M2 into the hub
+cover_mm = 1.6
+# The family mark: raised 0.6 mm on plates printed face up; change to orange at the letters
+mark_mm = 0.6
+plate_mm = 1.6
+name_em_mm = 12.0               # PÉNDULO, capitals 8.4 mm, 62 mm long
+model_em_mm = 8.7               # PROJECT OLIVAW · P1, capitals 6.1 mm, 102 mm long

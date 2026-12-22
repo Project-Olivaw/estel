@@ -3,4 +3,4 @@
 # part, and CAD_REPORT.md. Needs uv.
 set -euo pipefail
 cd "$(dirname "$0")"
-uv run --python 3.12 --with cadquery python build.py
+uv run --python 3.12 --with cadquery --with fonttools --with shapely python build.py

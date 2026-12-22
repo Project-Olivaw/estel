@@ -41,7 +41,19 @@ def wheel_local():
     for i in range(n):
         h = cyl((WHEEL["web_hole_radius_mm"], 0, -EPS), Z, WHEEL["web_hole_diameter_mm"], WHEEL["web_mm"] + 2 * EPS)
         holes.append(h.rotate(V(0, 0, 0), V(0, 0, 1), (i + 0.5) * 360 / n))
+    holes += cover_pilots()
     return cut(body, *holes)
+
+
+def cover_pilots():
+    """Three M2 pilots in the hub's outer end for the shell's wheel cover, at 60, 180 and 300 degrees:
+    the set screw and its insert are at 0."""
+    r, d, h = WHEEL["cover_pilot_radius_mm"], WHEEL["cover_pilot_depth_mm"], WHEEL["hub_length_mm"]
+    out = []
+    for a in (60, 180, 300):
+        p = cyl((r, 0, h - d), Z, FAST["m2_pilot_mm"], d + EPS)
+        out.append(p.rotate(V(0, 0, 0), V(0, 0, 1), a))
+    return out
 
 
 def tyre_local(printed=False):

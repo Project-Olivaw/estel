@@ -14,7 +14,11 @@ ALLOWED = [
     (("ref_strap",), ("",), "the strap is cloth: it follows whatever it touches"),
     (("ins_",), ("battery_tray", "deck", "top_plate", "wheel_"), "a heat-set insert melted into its 4.0 mm hole"),
     (("pcb_esp32", "pcb_tmc_"), ("blk_esp32_hdr", "blk_tmc_"), "a module's pins in its female headers"),
-    (("ref_switch",), ("top_plate",), "the switch's snap clips pressed against the cut-out wall"),
+    (("ref_switch",), ("top_plate", "sh_neck"), "the switch's snap clips pressed against the cut-out wall"),
+    (("ins_",), ("sh_",), "a heat-set insert melted into a shell part"),
+    (("m2_",), ("sh_face", "pcb_oled", "wheel_"), "an M2 screw in its pilot hole or through a board"),
+    (("sh_arm",), ("sh_torso",), "the arm's flange presses the torso wall 0.1 mm on to the shoulder boss"),
+    (("sh_shoulder_cap",), ("sh_arm",), "the cap's pegs are a press fit in the arm's counterbores"),
 ]
 
 

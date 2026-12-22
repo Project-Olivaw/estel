@@ -10,7 +10,7 @@ times the filament density times a fill factor, plus the `[measure]` masses of t
 | Part | Qty | Size as printed (mm) | Volume (cm3) | Mass each (g) | Material | Orientation |
 | --- | --- | --- | --- | --- | --- | --- |
 | side_plate | 2 | 76.0 x 130.0 x 5.0 | 43.9 | 33 | PETG | flat, outer face down |
-| battery_tray | 1 | 76.0 x 129.6 x 12.0 | 30.8 | 23 | PETG | upside down, top face on the bed |
+| battery_tray | 1 | 76.0 x 129.6 x 14.0 | 35.7 | 27 | PETG | upside down, top face on the bed |
 | deck | 1 | 76.0 x 129.6 x 12.0 | 35.1 | 27 | PETG | floor down |
 | top_plate | 1 | 76.0 x 129.6 x 12.0 | 58.6 | 44 | PLA | upside down, top face on the bed |
 | board_clamp | 2 | 40.0 x 23.6 x 4.0 | 3.4 | 2 | PLA | upside down, lip up |
@@ -19,19 +19,19 @@ times the filament density times a fill factor, plus the `[measure]` masses of t
 | tyre | 2 | 89.0 x 89.0 x 20.0 | 21.4 | 23 | TPU | on its side; printed 1 mm under size |
 | fit_hub | 1 | 22.0 x 22.0 x 10.5 | 3.7 | 3 | PETG | test piece, print first |
 
-Filament: 182 g PETG, 49 g PLA, 75 g TPU.
+Filament: 186 g PETG, 49 g PLA, 75 g TPU.
 
 ## Mass and the pendulum model
 
 | Quantity | Value |
 | --- | --- |
-| Printed parts | 306 g |
+| Printed parts | 309 g |
 | Bought parts and wiring | 861 g |
-| Body (everything that tilts) | 1052 g |
+| Body (everything that tilts) | 1056 g |
 | Wheels with tyres and set screws | 111 g |
 | Centre of mass above the axle, l | 26.8 mm |
-| Centre of mass ahead of the axle | 0.08 mm (static lean -0.17 degrees) |
-| Body inertia about the axle, J | 2.378e-03 kg m2 |
+| Centre of mass ahead of the axle | 0.15 mm (static lean -0.33 degrees) |
+| Body inertia about the axle, J | 2.381e-03 kg m2 |
 | Wheel and rotor inertia, both sides | 1.652e-04 kg m2 |
 | Track, wheel centre to wheel centre | 170 mm |
 | Torque per motor at 5.0 m/s2 | 0.140 N m needed, 0.189 N m assumed available |
@@ -54,6 +54,10 @@ Overlaps allowed on purpose:
 - a heat-set insert melted into its 4.0 mm hole.
 - a module's pins in its female headers.
 - the switch's snap clips pressed against the cut-out wall.
+- a heat-set insert melted into a shell part.
+- an M2 screw in its pilot hole or through a board.
+- the arm's flange presses the torso wall 0.1 mm on to the shoulder boss.
+- the cap's pegs are a press fit in the arm's counterbores.
 
 ## Bought parts
 
@@ -67,3 +71,80 @@ Where a library part and this frame disagree, the frame was kept:
 - Rocker switch: the library's snap clips stand 0.4 to 1.2 mm proud of a 13 mm cut-out, made for a 1 to 2 mm panel; the top plate is 6 mm thick, so the clips press on the cut-out wall instead of catching under it. Kept: check the fit on the real switch; a drop of glue holds it if the clips do not.
 - ESP32 DevKit V1 and TMC2209: the library draws male headers with a 2.5 mm plastic spacer under the board; the project's 8.5 mm female headers are boxes under the same board, so pins and spacer sit inside them. The real stack is a little taller [measure].
 - M3 heat-set inserts: drawn at their 4.6 mm outer size in the project's 4.0 mm holes, as melted in.
+
+## The shell (Companion)
+
+`[shell] fitted = false` in `params.toml`: `mass.toml` describes the bare frame. The shell's parts are in `step/shell/` and `stl/shell/`, the robot with the shell in `pendulo-shell-assembly.step`. Build bare first, bring it up and identify it; then fit the shell, set `fitted = true`, regenerate, and identify again (`docs/design/2026-12-redesign.md`).
+
+| Part | Qty | Size as printed (mm) | Mass each (g) | Spool | Orientation |
+| --- | --- | --- | --- | --- | --- |
+| torso | 1 | 82.0 x 158.0 x 68.0 | 71 | white PLA+ | crown down; the side windows bridge 46 mm, the shoulder holes print as arches; no support |
+| battery_door | 1 | 57.6 x 138.0 x 9.8 | 15 | black PLA+ | outer face down, lips up |
+| backpack | 1 | 46.0 x 72.0 x 27.8 | 26 | white PETG | back face down, open side up |
+| skid | 1 | 9.0 x 52.0 x 8.0 | 2 | black TPU 95A | flat, pegs up |
+| shoulder_plate | 2 | 76.0 x 64.0 x 7.0 | 12 | black PETG | plate face down, bosses up |
+| arm | 2 | 85.0 x 113.0 x 37.1 | 28 | white PETG | outer face down, tenon up; the flange overhangs 3 mm; no support |
+| hand_pad | 2 | 26.1 x 26.3 x 7.6 | 1 | black TPU 95A | on its side; 0.6 mm under size |
+| shoulder_cap | 2 | 27.6 x 26.0 x 5.4 | 2 | ice blue PLA | cap face down, pegs up |
+| elbow_cap | 2 | 14.0 x 14.0 x 2.4 | 0 | ice blue PLA | flat |
+| wheel_cover | 2 | 74.2 x 74.2 x 7.0 | 10 | orange PLA+ | outer face down; turns with the wheel |
+| neck | 1 | 71.0 x 80.0 x 49.6 | 17 | black PETG | foot down; the pedestal's roof bridges 23 mm |
+| head | 1 | 56.0 x 80.0 x 40.0 | 24 | white PLA+ | crown down; 45 degree chamfers, no support |
+| face | 1 | 35.4 x 80.0 x 56.0 | 12 | black PLA+ | face down, chin standing up |
+| eye_frame | 2 | 21.0 x 30.0 x 1.6 | 1 | orange PLA+ | flat |
+| ear | 2 | 18.0 x 18.0 x 6.0 | 1 | ice blue PLA | cap face down, peg up |
+| name_plate | 1 | 71.7 x 17.9 x 2.2 | 3 | black PLA+, orange from 1.6 mm | face up; pause at 1.6 mm, orange for the letters |
+| model_plate | 1 | 111.7 x 13.1 x 2.2 | 3 | black PLA+, orange from 1.6 mm | face up; pause at 1.6 mm, orange for the letters |
+
+Filament: 95 g white PLA+, 27 g black PLA+, 81 g white PETG, 4 g black TPU 95A, 41 g black PETG, 7 g ice blue PLA, 21 g orange PLA+, 6 g black PLA+, orange from 1.6 mm.
+
+| Quantity | Bare frame | With the shell |
+| --- | --- | --- |
+| Body (everything that tilts) | 1056 g | 1319 g |
+| Wheels with what turns with them | 111 g | 133 g |
+| Centre of mass above the axle, l | 26.8 mm | 41.8 mm |
+| Static lean | -0.33 degrees | 0.15 degrees |
+| Body inertia about the axle, J | 2.381e-03 kg m2 | 6.099e-03 kg m2 |
+| Torque per motor at 5.0 m/s2 | | 0.173 of 0.189 N m (92 %) |
+| Shell hardware in the mass model (screws, inserts, OLEDs, switch, wires) | | 48 g |
+
+Budget (`docs/design/2026-12-redesign.md`): body at most 1320 g, centre of mass at most 42 mm above the axle: met.
+
+### Falls and the parking stands
+
+| | Forward (hands) | Backward (backpack skid) |
+| --- | --- | --- |
+| Rest angle (motors cut at 45.0 degrees) | 56.8 degrees | 53.7 degrees |
+| The stand's own part (arm, backpack) would touch at | 58.6 degrees | 57.6 degrees |
+| Next other part that would touch | 91.4 degrees | 91.4 degrees |
+| Stand above the floor at 15 degrees of tilt | 41.7 mm | 39.7 mm |
+| Stays parked (ratio, under the limit) | 0.7 of 1.1 | 0.64 of 1.1 |
+| Energy of the fall from upright | 0.245 J | 0.221 J |
+
+Standing up again from the stand would need 0.436 N m of gravity moment: not designed.
+
+### The arm root under a forward fall (simple beam estimate)
+
+All the fall's energy goes into the two arms bending as curved cantilevers from the hub, loaded at the pad by the floor's push, with the TPU pad as a spring in series (26 MPa over a 6 mm footprint, `[measure]`); the frame is taken as rigid. `shell_checks.arm_root`.
+
+| | White PETG (chosen) | Orange PLA+ |
+| --- | --- | --- |
+| Peak force per hand | 259 N | 279 N |
+| Upper bound, pad rigid too: force, highest stress | 397 N, 25.1 MPa | 486 N, 30.7 MPa |
+| Hand deflection along the force | 0.4 mm | 0.29 mm |
+| Root (hub edge): lever, moment, stress | 29.3 mm, 7.57 N m, 16.3 MPa | 29.3 mm, 8.17 N m, 17.6 MPa |
+| Highest stress (at x, z = (5.3, 136.9), lever 29.3 mm) | 16.3 MPa | 17.6 MPa |
+| Assumed strength of a print, layer plane `[measure]` | 35.0 MPa | 40.0 MPa |
+| Safety factor | 2.1 | 2.3 |
+| Tenon bearing pressure in the shoulder boss | 13.0 MPa | 14.1 MPa |
+| Floor friction 0.6 `[measure]`, worse direction: force, lever, stress | 115 N, 71.9 mm, 17.9 MPa | 137 N, 71.9 mm, 21.3 MPa |
+| Safety factor with that friction | 2.0 | 1.9 |
+
+### Shell checks
+
+- 84 more components; 185 close pairs with them intersected: none overlaps by more than 0.5 mm3, apart from the allowed overlaps above.
+- Every shell part fits the bed in its print orientation, at most 220 mm tall.
+- A straight micro-USB plug leaves the ESP32 through the side plate, the shoulder plate, the torso and past the arm.
+- The pack slides out to the front once the battery door is off; nothing else is in its way.
+- No body part comes within 3 mm of the wheels' swept volume.
+- The stands stop both falls after the motors are cut and before anything else touches; the robot stays on them.

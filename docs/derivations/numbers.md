@@ -10,30 +10,30 @@ predicts for that guess. The roadmap's evidence comes from the robot, not from t
 
 | Quantity | Symbol | Value |
 | --- | --- | --- |
-| Body mass | $m_b$ | 1.052 kg |
+| Body mass | $m_b$ | 1.056 kg |
 | Centre of mass above the axle | $l$ | 26.8 mm |
-| Body inertia about the axle | $J$ | 2.378e-03 kg m² |
+| Body inertia about the axle | $J$ | 2.381e-03 kg m² |
 | Wheels | $m_w$ | 0.111 kg |
 | Wheels and rotors | $I_w$ | 1.652e-04 kg m² |
-| Everything along x, as one mass | $M$ | 1.245 kg |
-|  | $\alpha$ | 37.154 1/s² |
-|  | $\beta$ | 11.324 1/m |
+| Everything along x, as one mass | $M$ | 1.249 kg |
+|  | $\alpha$ | 37.170 1/s² |
+|  | $\beta$ | 11.330 1/m |
 | Unstable pole | $p = \sqrt\alpha$ | 6.10 rad/s: tilt grows e-fold every 164 ms |
 | Acceleration per radian of held lean | $\kappa$ | 3.28 m/s² per rad |
-| Right-half-plane zero |  | 8.70 rad/s |
+| Right-half-plane zero |  | 8.71 rad/s |
 | Torque per motor at the acceleration limit | $rMa/2$ | 0.140 N m |
 
 ## Gains
 
 |  | $k_\theta$ | $k_{\dot\theta}$ | $k_x$ | $k_{\dot x}$ |
 | --- | --- | --- | --- | --- |
-| LQR, discrete (firmware) | -36.260 | -4.346 | -23.042 | -22.011 |
-| LQR, continuous | -38.901 | -4.634 | -25.000 | -23.829 |
-| PID cascade, as a state feedback | -17.225 | -1.997 | -5.758 | -10.996 |
+| LQR, discrete (firmware) | -36.256 | -4.344 | -23.041 | -22.010 |
+| LQR, continuous | -38.897 | -4.633 | -25.000 | -23.829 |
+| PID cascade, as a state feedback | -17.218 | -1.996 | -5.755 | -10.992 |
 
-PID: $k_p$ = 17.225, $k_d$ = 1.9974, $k_{pv}$ = 0.6384, $k_{iv}$ = 0.3342.
+PID: $k_p$ = 17.218, $k_d$ = 1.9964, $k_{pv}$ = 0.6384, $k_{iv}$ = 0.3343.
 
-Closed-loop poles, LQR: -27.83, -10.29, -1.33 - 1.21j, -1.33 + 1.21j rad/s. PID cascade: -6.77 - 7.57j, -6.77 + 7.57j, -3.00, -0.69 rad/s.
+Closed-loop poles, LQR: -27.84, -10.29, -1.33 - 1.21j, -1.33 + 1.21j rad/s. PID cascade: -6.77 - 7.56j, -6.77 + 7.56j, -3.00, -0.69 rad/s.
 
 Delay margin of the LQR loop: 7 extra control periods (28 ms).
 
@@ -55,9 +55,9 @@ full bias, as if the boot calibration had not run:
 
 | Filter | Standing, RMS error (deg) | Driving and braking, RMS error (deg) | Gyro bias found after 5 s |
 | --- | --- | --- | --- |
-| complementary | 0.828 | 1.534 | no bias state |
+| complementary | 0.828 | 1.533 | no bias state |
 | kalman | 0.265 | 1.670 | 0.0308 of 0.0300 rad/s |
-| ekf | 0.315 | 0.275 | 0.0314 of 0.0300 rad/s |
+| ekf | 0.315 | 0.276 | 0.0314 of 0.0300 rad/s |
 
 The roadmap asks for under 0.5 degrees RMS against a physical reference, and the bias found in under 5 s.
 On the robot the reference is the camera or the pivot rig of
