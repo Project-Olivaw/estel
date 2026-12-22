@@ -8,7 +8,7 @@ PDF version: [pendulo-assembly-manual.pdf](pendulo-assembly-manual.pdf)
 
 <p align="center"><img src="img/hero.png" width="640"></p>
 
-Two NEMA 17 steppers, two TMC2209 drivers, an IMU and an ESP32 in a printed frame that stands on two wheels. 13 printed pieces and one test piece, 30 M3 screws, 22 heat-set inserts. The robot in these pictures has not been built yet: the manual is drawn from the CAD so the build finds its mistakes on paper first.
+Two NEMA 17 steppers, two TMC2209 drivers, an IMU and an ESP32 in a printed frame that stands on two wheels. 13 printed pieces and one test piece, 30 M3 screws, 22 heat-set inserts; chapter F adds the Companion shell, 25 more printed pieces. The robot in these pictures has not been built yet: the manual is drawn from the CAD so the build finds its mistakes on paper first.
 
 > **Warning.** **This robot has not been built.** Every picture is drawn from the CAD, and every step is the plan, not a record. The motors and drivers are not bought yet and their sizes are typical values. Measure your parts first ([`docs/01-parts.md`](../01-parts.md)), and expect to correct this manual.
 
@@ -35,6 +35,7 @@ Screws are colour-coded by length in the pictures (real ones are all the same co
 | --- | --- |
 | M3 x 8 | blue |
 | M3 x 10 | purple |
+| M3 x 16 | yellow |
 
 Yellow cylinders are heat-set inserts, light grey discs are washers.
 
@@ -270,6 +271,139 @@ Three pictures of what the robot does once it runs. They are drawn from the mode
 
 **It knows its tilt by mixing two sensors.** The gyro is fast but drifts; the accelerometer does not drift but jumps whenever the robot accelerates. The complementary filter takes the fast part of one and the slow part of the other. See [the filter derivation](../derivations/04-tilt-filters.md).
 
+## F  Companion shell
+
+<p align="center"><img src="img/hero-shell.png" width="62%"></p>
+
+A head with two OLED eyes on a neck, a white torso, arms that hang outside the wheels and a backpack. It is a variant: every part bolts on, nothing of the frame is reprinted, and the robot of chapters A to E stays a working robot without it. **Build the bare robot first**, bring it up and let it balance ([`docs/04-bring-up.md`](../04-bring-up.md)), and measure its model ([`docs/06-tune.md`](../06-tune.md)). Then fit the shell, regenerate the gains and measure again.
+
+The shell does a job besides the looks: the arms are the forward parking stand and the backpack the backward one. The firmware cuts the motors at 45 degrees; the CAD says the robot then comes to rest on the hand pads at about 57 degrees forward and on the backpack's skid at about 54 degrees backward, and stays there.
+
+> **Warning.** The shell adds about 260 g and lifts the centre of mass about 15 mm. The gains of the bare robot are not the gains of this one. Set `fitted = true` under `[shell]` in `hardware/params.toml`, run `hardware/cad/cad.sh`, then `uv run pendulo codegen` and `uv run pendulo report --write` in `sim/`, and flash again. Measured `[identified]` values belong to the robot they were measured on: measure them again with the shell on.
+
+## Shell parts
+
+White PLA+ for the torso and the head, white PETG for the arms and the backpack, black PETG for the parts that carry load next to the frame, black PLA+ for the face and the battery door, orange PLA+ for the eye frames and the wheel covers, ice blue PLA for the caps and the ears, black TPU where it meets the floor. Orientation and mass of each part: [`hardware/cad/CAD_REPORT.md`](../../hardware/cad/CAD_REPORT.md).
+
+| <img src="img/part-sh_torso.png" width="150"> | <img src="img/part-sh_battery_door.png" width="150"> | <img src="img/part-sh_backpack.png" width="150"> | <img src="img/part-sh_skid.png" width="150"> |
+| :---: | :---: | :---: | :---: |
+| **1 x** torso | **1 x** battery door | **1 x** backpack | **1 x** skid |
+
+| <img src="img/part-sh_shoulder_plate.png" width="150"> | <img src="img/part-sh_arm.png" width="150"> | <img src="img/part-sh_hand_pad.png" width="150"> | <img src="img/part-sh_shoulder_cap.png" width="150"> |
+| :---: | :---: | :---: | :---: |
+| **2 x** shoulder plate | **2 x** arm | **2 x** hand pad | **2 x** shoulder cap |
+
+| <img src="img/part-sh_elbow_cap.png" width="150"> | <img src="img/part-sh_wheel_cover.png" width="150"> | <img src="img/part-sh_neck.png" width="150"> | <img src="img/part-sh_head.png" width="150"> |
+| :---: | :---: | :---: | :---: |
+| **2 x** elbow cap | **2 x** wheel cover | **1 x** neck | **1 x** head |
+
+| <img src="img/part-sh_face.png" width="150"> | <img src="img/part-sh_eye_frame.png" width="150"> | <img src="img/part-sh_ear.png" width="150"> | <img src="img/part-sh_name_plate.png" width="150"> |
+| :---: | :---: | :---: | :---: |
+| **1 x** face | **2 x** eye frame | **2 x** ear | **1 x** name plate |
+
+| <img src="img/part-sh_model_plate.png" width="150"> | <img src="img/part-sh_oled.png" width="150"> |
+| :---: | :---: |
+| **1 x** model plate | **2 x** SSD1306 0.96 inch OLED |
+
+
+> **The two plates are two colours from one nozzle.** Print them black, face up, and pause the print at 1.6 mm (with 0.2 mm layers: after layer 8, before layer 9). Change to orange and resume: the raised letters come out orange on a black plate.
+
+Hardware for the shell: 8 M3 x 16, 6 M3 x 10, 13 M3 x 8, 15 heat-set inserts, 8 M2 x 4 for the eyes, 6 M2 countersunk for the wheel covers, about 250 mm of four-wire lead for the eyes, and glue for the plates and the elbow caps.
+
+### F1  Inserts: shoulder plates and battery tray
+
+**You need:** 8 x M3 insert
+
+<p align="center"><img src="img/f1.png" width="640"></p>
+
+Two inserts into each shoulder plate's round boss, from the outside. Four into the bosses under the battery tray, two at the front and two at the back, pressed in horizontally: take the battery out and lay the robot on its back, then on its front.
+
+### F2  Inserts: neck and head
+
+**You need:** 7 x M3 insert
+
+<p align="center"><img src="img/f2.png" width="640"></p>
+
+Three into the neck's flange, from above. Four into the head's corner bosses, from below (the head lies on its crown).
+
+### F3  Neck and switch
+
+**You need:** 1 x neck, 4 x M3 x 8 (blue)
+
+<p align="center"><img src="img/f3.png" width="640"></p>
+
+Take off the two bumpers (four M3 x 8 and their washers) and push the switch out of the top plate. Set the neck on the top plate, its foot over the four bumper inserts, and put in four M3 x 8 without washers. Thread the switch wires up through the hollow pedestal and click the switch into the pedestal's roof.
+
+> The switch moves up about 30 mm: lengthen its wires if they are tight.
+
+### F4  Shoulder plates  (x 2)
+
+**You need:** 1 x shoulder plate, 4 x M3 x 16 (yellow)
+
+<p align="center"><img src="img/f4.png" width="640"></p>
+
+On one side, take out the four M3 x 10 of the deck and the top plate, two at a time so the frame keeps its shape. Lay the shoulder plate on the side plate, its round boss outwards and up, and screw it on with four M3 x 16 through its bosses into the same inserts. Keep the M3 x 10: the bare robot needs them again.
+
+### F5  Torso
+
+**You need:** 1 x torso
+
+<p align="center"><img src="img/f5.png" width="640"></p>
+
+Lower the torso over the neck until it rests on the frame. The pedestal comes through the hole in its crown, the shoulder bosses sit behind the two round holes in its sides. Nothing screws the torso on: the arms hold it.
+
+### F6  Arms  (x 2)
+
+**You need:** 1 x arm, 1 x hand pad, 1 x elbow cap, 1 x shoulder cap, 2 x M3 x 10 (purple)
+
+<p align="center"><img src="img/f6.png" width="640"></p>
+
+Stretch a hand pad over the hand, its open side towards the elbow, and glue an elbow cap into the elbow. Push the arm's hub through the torso's hole until the square tenon drops into the pocket of the shoulder boss and the flange presses the torso. Two M3 x 10 through the arm into the boss's inserts. Press the shoulder cap in: its two pegs go into the screw counterbores.
+
+### F7  Battery door and backpack
+
+**You need:** 1 x battery door, 2 x M3 x 8 (blue), 1 x backpack, 1 x skid, 2 x M3 x 10 (purple)
+
+<p align="center"><img src="img/f7.png" width="640"></p>
+
+Put the battery back. The battery door goes on the front: its two lips hook under the deck's front edge, two M3 x 8 into the front bosses. Push the skid's three pegs into the backpack, then screw the backpack to the back bosses with two M3 x 10 down its two tubes.
+
+> The battery comes out to the front as before: two screws and the door.
+
+### F8  Eyes
+
+**You need:** 1 x face, 2 x SSD1306 0.96 inch OLED, 8 x M2 x 4 screw, 2 x eye frame
+
+<p align="center"><img src="img/f8.png" width="640"></p>
+
+On one OLED module, move the address resistor on the back from 0x78 to 0x7A (the module then answers at 0x3D instead of 0x3C): that one is the right eye. Solder four wires to each module, the two in parallel. Screw them onto the four posts behind each eye window, header up, with M2 x 4. Glue the orange eye frames into their recesses on the front.
+
+> Check your module before moving anything: some boards mark the address differently, some have no resistor to move. Two modules on one bus need two addresses.
+
+### F9  Face and head
+
+**You need:** 3 x M3 x 8 (blue), 1 x head, 2 x ear, 4 x M3 x 8 (blue)
+
+<p align="center"><img src="img/f9.png" width="640"></p>
+
+Feed the eye wires down the neck and out through the switch cut-out to the board (VCC, GND, SDA to GPIO 18, SCL to GPIO 19). Set the face's chin on the neck's flange, three M3 x 8 from above. Lower the head over the face and screw it from under the chin with four M3 x 8: use the short end of the 2 mm key. Press the two ears into the sides.
+
+### F10  Wheel covers and plates
+
+**You need:** 2 x wheel cover, 6 x M2 x 10 countersunk, 1 x name plate, 1 x model plate
+
+<p align="center"><img src="img/f10.png" width="640"></p>
+
+A cover into each wheel, three countersunk M2 into the pilots in the hub's end. To reach the wheel's set screw later, take the cover off. Glue the PÉNDULO plate into the recess on the chest and the PROJECT OLIVAW plate into the one on the back.
+
+> The M2 countersunk screws are 10 mm in the CAD: 7 mm through the cover and 3 of the hub's 5 mm pilot. Shorter than 9 mm holds too little and 12 mm bottoms out: check the lengths in your kit.
+
+> **Good:** the wheels turn freely and touch nothing; tilted by hand, the robot rests on the two hand pads forward and on the skid backward, and stays there with the motors off; the switch and the ESP32's USB socket can be reached.
+
+<p align="center"><img src="img/s-back.png" width="50%"></p>
+
+Then regenerate and flash as in the warning at the start of this chapter, and repeat [`docs/04-bring-up.md`](../04-bring-up.md) step 7, the tether through the two holes in the torso's crown. The eyes need firmware that is not written yet: the wiring above leaves them dark.
+
 ## About this manual
 
-The pictures are drawn from `hardware/cad/pendulo-assembly.step` by the scripts in [`tools/`](tools/); the text lives in `tools/content_a.py` and `tools/content_b.py`. To rebuild everything after a CAD change, run `./build.sh` in this folder.
+The pictures are drawn from `hardware/cad/pendulo-assembly.step` by the scripts in [`tools/`](tools/); the text lives in `tools/content_a.py` and `tools/content_b.py` and `tools/content_s.py`. To rebuild everything after a CAD change, run `./build.sh` in this folder.

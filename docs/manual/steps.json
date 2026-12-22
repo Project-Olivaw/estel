@@ -167,5 +167,124 @@
   ],
   "img": "e3",
   "text": "Push a wheel on each shaft, flat to flat, until the hub is 3 mm from the side plate (a 3 mm hex key laid against the plate is the gauge). Tighten the M3 x 10 set screw onto the flat of the shaft."
+ },
+ {
+  "id": "F1",
+  "title": "Inserts: shoulder plates and battery tray",
+  "tag": "",
+  "need": [
+   "8 x M3 insert"
+  ],
+  "img": "f1",
+  "text": "Two inserts into each shoulder plate's round boss, from the outside. Four into the bosses under the battery tray, two at the front and two at the back, pressed in horizontally: take the battery out and lay the robot on its back, then on its front."
+ },
+ {
+  "id": "F2",
+  "title": "Inserts: neck and head",
+  "tag": "",
+  "need": [
+   "7 x M3 insert"
+  ],
+  "img": "f2",
+  "text": "Three into the neck's flange, from above. Four into the head's corner bosses, from below (the head lies on its crown)."
+ },
+ {
+  "id": "F3",
+  "title": "Neck and switch",
+  "tag": "",
+  "need": [
+   "1 x neck",
+   "4 x M3 x 8"
+  ],
+  "img": "f3",
+  "text": "Take off the two bumpers (four M3 x 8 and their washers) and push the switch out of the top plate. Set the neck on the top plate, its foot over the four bumper inserts, and put in four M3 x 8 without washers. Thread the switch wires up through the hollow pedestal and click the switch into the pedestal's roof."
+ },
+ {
+  "id": "F4",
+  "title": "Shoulder plates",
+  "tag": "x 2",
+  "need": [
+   "1 x shoulder plate",
+   "4 x M3 x 16"
+  ],
+  "img": "f4",
+  "text": "On one side, take out the four M3 x 10 of the deck and the top plate, two at a time so the frame keeps its shape. Lay the shoulder plate on the side plate, its round boss outwards and up, and screw it on with four M3 x 16 through its bosses into the same inserts. Keep the M3 x 10: the bare robot needs them again."
+ },
+ {
+  "id": "F5",
+  "title": "Torso",
+  "tag": "",
+  "need": [
+   "1 x torso"
+  ],
+  "img": "f5",
+  "text": "Lower the torso over the neck until it rests on the frame. The pedestal comes through the hole in its crown, the shoulder bosses sit behind the two round holes in its sides. Nothing screws the torso on: the arms hold it."
+ },
+ {
+  "id": "F6",
+  "title": "Arms",
+  "tag": "x 2",
+  "need": [
+   "1 x arm",
+   "1 x hand pad",
+   "1 x elbow cap",
+   "1 x shoulder cap",
+   "2 x M3 x 10"
+  ],
+  "img": "f6",
+  "text": "Stretch a hand pad over the hand, its open side towards the elbow, and glue an elbow cap into the elbow. Push the arm's hub through the torso's hole until the square tenon drops into the pocket of the shoulder boss and the flange presses the torso. Two M3 x 10 through the arm into the boss's inserts. Press the shoulder cap in: its two pegs go into the screw counterbores."
+ },
+ {
+  "id": "F7",
+  "title": "Battery door and backpack",
+  "tag": "",
+  "need": [
+   "1 x battery door",
+   "2 x M3 x 8",
+   "1 x backpack",
+   "1 x skid",
+   "2 x M3 x 10"
+  ],
+  "img": "f7",
+  "text": "Put the battery back. The battery door goes on the front: its two lips hook under the deck's front edge, two M3 x 8 into the front bosses. Push the skid's three pegs into the backpack, then screw the backpack to the back bosses with two M3 x 10 down its two tubes."
+ },
+ {
+  "id": "F8",
+  "title": "Eyes",
+  "tag": "",
+  "need": [
+   "1 x face",
+   "2 x SSD1306 0.96 inch OLED",
+   "8 x M2 x 4 screw",
+   "2 x eye frame"
+  ],
+  "img": "f8",
+  "text": "On one OLED module, move the address resistor on the back from 0x78 to 0x7A (the module then answers at 0x3D instead of 0x3C): that one is the right eye. Solder four wires to each module, the two in parallel. Screw them onto the four posts behind each eye window, header up, with M2 x 4. Glue the orange eye frames into their recesses on the front."
+ },
+ {
+  "id": "F9",
+  "title": "Face and head",
+  "tag": "",
+  "need": [
+   "3 x M3 x 8",
+   "1 x head",
+   "2 x ear",
+   "4 x M3 x 8"
+  ],
+  "img": "f9",
+  "text": "Feed the eye wires down the neck and out through the switch cut-out to the board (VCC, GND, SDA to GPIO 18, SCL to GPIO 19). Set the face's chin on the neck's flange, three M3 x 8 from above. Lower the head over the face and screw it from under the chin with four M3 x 8: use the short end of the 2 mm key. Press the two ears into the sides."
+ },
+ {
+  "id": "F10",
+  "title": "Wheel covers and plates",
+  "tag": "",
+  "need": [
+   "2 x wheel cover",
+   "6 x M2 x 10 countersunk",
+   "1 x name plate",
+   "1 x model plate"
+  ],
+  "img": "f10",
+  "text": "A cover into each wheel, three countersunk M2 into the pilots in the hub's end. To reach the wheel's set screw later, take the cover off. Glue the P\u00c9NDULO plate into the recess on the chest and the PROJECT OLIVAW plate into the one on the back."
  }
 ]
