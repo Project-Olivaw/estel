@@ -20,7 +20,9 @@ a number is a prediction it says so.
 | Frame | Printed: two side plates, three cross members, two wheels with TPU tyres, two bumpers |
 | Phone | The `olivaw-pilot` app over Bluetooth LE, unchanged |
 
-About 195 mm wide, 155 mm tall, 90 mm wheels, 1.1 kg (from the CAD, not weighed).
+About 195 mm wide, 155 mm tall, 90 mm wheels, 1.1 kg (from the CAD, not weighed). The Companion
+shell, fitted once the bare robot balances ([manual](manual/README.md) chapter F,
+[design](design/2026-12-redesign.md)), makes it 224 mm wide, 244 mm tall and about 1.45 kg.
 
 ## How it stays up
 

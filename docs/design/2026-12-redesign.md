@@ -3,6 +3,11 @@
 December 2026. **Designed and simulated, not built.** Every mass below is a CAD estimate and every
 behaviour a simulator prediction; nothing was printed or weighed.
 
+**Decision (stage B): A, Companion**, detailed as printable parts in `hardware/cad/shell*.py`, a
+variant switched by `[shell] fitted` in `hardware/params.toml`. Body 1319 g, centre of mass 41.8 mm:
+inside the budget agreed below. What was built and what changed from the concept:
+[2026-12-redesign-b.md](2026-12-redesign-b.md). The rest of this page is stage A as it was written.
+
 The owner's brief: the current Péndulo looks like every self-balancing tutorial robot, a brick on two
 wheels. Make it more interesting: two wheels and a somewhat taller robot. Two references:
 
@@ -273,6 +278,14 @@ front and needs a section check on the spine.
    an access hole?
 6. The USB window fix in the side plate (it is needed whichever concept wins).
 7. Is 225 mm wide acceptable? The arms and guards sit outside the wheels.
+
+## The owner's answers (stage B)
+
+1. A, Companion. 2. Two OLED eyes, 0x3C and 0x3D, on the ESP32's second I2C controller (GPIO 18 and
+19); no face firmware yet. 3. Budget accepted (1.32 kg, 42 mm), `max_accel_m_s2` stays 5.0, the
+model is identified again with the shell. 4. The bare frame first, then the shell. 5. The switch
+moves to the neck pedestal. 6. Fixed by moving the ESP32 8 mm forward (6 mm was not enough). 7. 225 mm
+wide is fine (the detailed robot is 224 mm).
 
 ## Files
 

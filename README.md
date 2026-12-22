@@ -9,7 +9,13 @@
 > was written: a PID cascade and an LQR on the same robot, and three tilt filters compared on one
 > recording.
 
-![Péndulo, drawn from the CAD](docs/manual/img/hero.png)
+![Péndulo with its Companion shell, drawn from the CAD](docs/manual/img/hero-shell.png)
+
+The robot is built twice: first the bare frame ([picture](docs/manual/img/hero.png)), which is brought
+up, balanced and measured, then the Companion shell bolted on top: a head with two OLED eyes, arms
+that are the forward parking stand, a backpack that is the backward one
+([design](docs/design/2026-12-redesign.md), manual chapter F). One value in `hardware/params.toml`
+(`[shell] fitted`) says which of the two the gains are computed for.
 
 Part of [Project Olivaw](https://github.com/Project-Olivaw) (roadmap project P1).
 
@@ -41,7 +47,7 @@ value waiting for a caliper.
 
 | | |
 | --- | --- |
-| Size | about 195 mm wide, 155 mm tall, 90 mm wheels, 1.1 kg (from the CAD) |
+| Size | bare frame: about 195 mm wide, 155 mm tall, 1.17 kg; with the shell: 224 mm wide, 244 mm tall, 1.45 kg; 90 mm wheels (from the CAD) |
 | Controller | ESP32 DevKit V1 (ESP32-WROOM-32D), control loop at 250 Hz |
 | Motors | 2 NEMA 17 steppers on TMC2209 drivers, configured over UART. **To buy** |
 | Sensor | GY-6500 (MPU-6500), under the battery tray |
@@ -56,7 +62,8 @@ These are the claims the build will be measured against.
 ![A push, PID and LQR](docs/images/sim-push.png)
 
 - Both controllers recover from a 0.1 rad lean.
-- Both take a push of about 0.33 N s before the motors run out of torque.
+- Both take a push of about 0.33 N s before the motors run out of torque (the bare frame; with the
+  shell, heavier and taller, the simulator says about 0.59 N s).
 - With an uncorrected gyro bias, only the extended Kalman filter stays under the roadmap's
   0.5 degrees of tilt error while driving; standing still, both Kalman filters do and the
   complementary filter does not.
