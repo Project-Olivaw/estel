@@ -28,7 +28,7 @@ BLOCKS = [
           "stays there."),
     ("warn", "The shell adds about 260 g and lifts the centre of mass about 15 mm. The gains of the bare robot are "
              "not the gains of this one. Set `fitted = true` under `[shell]` in `hardware/params.toml`, run "
-             "`hardware/cad/cad.sh`, then `uv run pendulo codegen` and `uv run pendulo report --write` in `sim/`, "
+             "`hardware/cad/cad.sh`, then `uv run estel codegen` and `uv run estel report --write` in `sim/`, "
              "and flash again. Measured `[identified]` values belong to the robot they were measured on: measure "
              "them again with the shell on."),
     ("h", "Shell parts"),

@@ -1,4 +1,4 @@
-"""Péndulo's CAD, in code. Reads ../params.toml and writes the assembly STEP, one STEP and one STL
+"""ESTEL's CAD, in code. Reads ../params.toml and writes the assembly STEP, one STEP and one STL
 per printed part, mass.toml and CAD_REPORT.md. Run ./cad.sh. It exits with an error if two parts
 collide or a part does not fit the bed.
 

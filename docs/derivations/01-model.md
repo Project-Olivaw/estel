@@ -68,7 +68,7 @@ $$D(\theta) = J + 2 m_b l r\cos\theta + M r^2 \tag{7}$$
 $$\boxed{\;\ddot\theta = \frac{m_b g l\sin\theta + m_b l r\,\dot\theta^2\sin\theta
       - (Mr + m_b l\cos\theta)\,u}{D(\theta)}\;}, \qquad \ddot x = u + r\ddot\theta \tag{8}$$
 
-This is the whole nonlinear model: `theta_ddot` in `sim/src/pendulo_sim/model.py`. The torque the
+This is the whole nonlinear model: `theta_ddot` in `sim/src/estel_sim/model.py`. The torque the
 motors must give comes back out of (4): $\tau = r\,(M\ddot x + m_b l\cos\theta\,\ddot\theta - m_b l\sin\theta\,\dot\theta^2)$.
 
 **Worked number.** Example robot, $\theta = 0.2$, $\dot\theta = 0.5$, $u = 1.0$:

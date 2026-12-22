@@ -126,7 +126,7 @@ A gain from a solver is a claim. The checks, all in `sim/tests/`:
 5. **Wrong model**: the nonlinear simulator with the body 20 % heavier and its centre of mass 50 %
    higher than the model the gain was computed from still balances.
 6. **The firmware has the same numbers**: the gain is written to
-   `firmware/pendulo-params/src/generated.rs` by `pendulo codegen`, never typed, and
+   `firmware/estel-params/src/generated.rs` by `estel codegen`, never typed, and
    `scripts/verify.sh` fails if that file is stale.
 
 What is left for the robot: the roadmap's test (largest push recovered, standing-still tilt RMS,

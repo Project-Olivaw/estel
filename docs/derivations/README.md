@@ -6,12 +6,12 @@ code against a number worked out on that page.
 
 | Page | What it derives | Code | Test that checks the page's numbers |
 | --- | --- | --- | --- |
-| [01 The model](01-model.md) | Wheeled inverted pendulum with wheel acceleration as input, linearisation, the unstable pole | `sim/src/pendulo_sim/model.py` | `sim/tests/test_model.py`, `firmware/pendulo-core/tests/closed_loop.rs` |
+| [01 The model](01-model.md) | Wheeled inverted pendulum with wheel acceleration as input, linearisation, the unstable pole | `sim/src/estel_sim/model.py` | `sim/tests/test_model.py`, `firmware/estel-core/tests/closed_loop.rs` |
 | [02 PID](02-pid.md) | Cascade PID by pole placement, and why the two loops must be far apart | `sim/.../pid.py`, `firmware/olivaw-control/src/pid.rs` | `sim/tests/test_pid.py`, `firmware/olivaw-control/tests/worked.rs` |
 | [03 LQR](03-lqr.md) | Q and R by Bryson's rule, the Riccati equation by hand for two states, the gain for four | `sim/.../lqr.py`, `firmware/olivaw-control/src/feedback.rs` | `sim/tests/test_lqr.py`, `firmware/olivaw-control/tests/worked.rs` |
 | [04 Tilt filters](04-tilt-filters.md) | Complementary filter, linear Kalman filter, extended Kalman filter, and how to get ground truth | `sim/.../estimators.py`, `firmware/olivaw-estimation/` | `sim/tests/test_estimators.py`, `firmware/olivaw-estimation/tests/worked.rs` |
-| [05 Steps](05-steps.md) | Step timing without lost steps, the acceleration limit, TMC2209 current and CRC | `sim/.../stepper.py`, `sim/.../tmc.py`, `firmware/pendulo-stepper/`, `firmware/olivaw-tmc2209/` | `sim/tests/test_stepper.py`, `firmware/pendulo-stepper/tests/worked.rs`, `firmware/olivaw-tmc2209/tests/worked.rs` |
-| [Numbers](numbers.md) | The same formulas with this robot's numbers. Generated: `cd sim && uv run pendulo report --write` | | |
+| [05 Steps](05-steps.md) | Step timing without lost steps, the acceleration limit, TMC2209 current and CRC | `sim/.../stepper.py`, `sim/.../tmc.py`, `firmware/estel-stepper/`, `firmware/olivaw-tmc2209/` | `sim/tests/test_stepper.py`, `firmware/estel-stepper/tests/worked.rs`, `firmware/olivaw-tmc2209/tests/worked.rs` |
+| [Numbers](numbers.md) | The same formulas with this robot's numbers. Generated: `cd sim && uv run estel report --write` | | |
 
 ## The example robot
 

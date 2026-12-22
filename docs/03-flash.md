@@ -1,7 +1,7 @@
 # 03 Flash
 
 The firmware is a Rust workspace in [`firmware/`](../firmware/). The libraries are tested on a
-computer; the binary in `firmware/pendulo-fw` is built for the ESP32. **It has been built. It has
+computer; the binary in `firmware/estel-fw` is built for the ESP32. **It has been built. It has
 never been flashed.** The first time it runs will be on your board.
 
 ## Tools, once
@@ -15,7 +15,7 @@ espup install            # the Xtensa Rust toolchain, as ~/export-esp.sh
 
 ```bash
 . ~/export-esp.sh
-cd firmware/pendulo-fw
+cd firmware/estel-fw
 cargo build --release
 ```
 
@@ -32,9 +32,9 @@ If the port is not found, hold the BOOT button while it connects.
 What the log should say on a board with only the IMU connected:
 
 ```text
-pendulo 0.1.0 on ESP32 DevKit V1 (ESP32-WROOM-32D)
+estel 0.1.0 on ESP32 DevKit V1 (ESP32-WROOM-32D)
 imu: WHO_AM_I 0x70 at 0x68
-ble: advertising as PENDULO
+ble: advertising as ESTEL
 disarmed. Type `help`, or press BOOT to arm.
 tmc left (address 0): NoReply. Is the battery switch on?
 ```
@@ -71,7 +71,7 @@ The BOOT button toggles between armed and stopped.
 The firmware's numbers come from `hardware/params.toml` through a generated file:
 
 ```bash
-cd sim && uv run pendulo codegen       # writes firmware/pendulo-params/src/generated.rs
+cd sim && uv run estel codegen         # writes firmware/estel-params/src/generated.rs
 cd ../firmware && cargo test           # the Rust still agrees with the simulator
 ```
 

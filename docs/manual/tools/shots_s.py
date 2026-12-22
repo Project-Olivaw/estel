@@ -1,5 +1,5 @@
 """Pictures for chapter F, the Companion shell. Drawn from the shell's own assembly STEP
-(hardware/cad/pendulo-shell-assembly.step, written by hardware/cad/build.py), which this module turns
+(hardware/cad/estel-shell-assembly.step, written by hardware/cad/build.py), which this module turns
 into meshes itself: the kit's build.sh reads one STEP, the bare robot's."""
 import os
 import subprocess
@@ -10,7 +10,7 @@ import scene
 from PIL import Image
 from shots_a import VIEW, shot
 
-STEP = os.path.join("hardware", "cad", "pendulo-shell-assembly.step")
+STEP = os.path.join("hardware", "cad", "estel-shell-assembly.step")
 BACK = (-1, -1.3, 0.7)                                          # from the back right, a little above
 BARE = ("side_plate_* ref_motor_* scr8_motor_* scr10_tray_* battery_tray_1 ins_tray_* deck_1 ins_deck_* ins_clamp_* "
         "pcb_proto pcb_esp32* pcb_tmc_* pcb_buck* blk_* board_clamp_* scr8_clamp_* top_plate_1 ins_top_* ins_bumper_* "

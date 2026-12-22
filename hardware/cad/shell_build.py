@@ -148,7 +148,7 @@ def report_lines(sh, mp_bare, fitted):
     r = ["", "## The shell (Companion)", "",
          f"`[shell] fitted = {'true' if fitted else 'false'}` in `params.toml`: `mass.toml` describes "
          f"{'the frame with the shell on' if fitted else 'the bare frame'}. The shell's parts are in `step/shell/` and "
-         "`stl/shell/`, the robot with the shell in `pendulo-shell-assembly.step`. Build bare first, bring it up and "
+         "`stl/shell/`, the robot with the shell in `estel-shell-assembly.step`. Build bare first, bring it up and "
          "identify it; then fit the shell, set `fitted = true`, regenerate, and identify again "
          "(`docs/design/2026-12-redesign.md`).", "",
          "| Part | Qty | Size as printed (mm) | Mass each (g) | Spool | Orientation |", "| --- | --- | --- | --- | --- | --- |"]

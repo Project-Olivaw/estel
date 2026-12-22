@@ -4,9 +4,9 @@ import math
 
 import pytest
 
-from pendulo_sim import estimators as est
-from pendulo_sim import simulate
-from pendulo_sim.simulate import Scenario
+from estel_sim import estimators as est
+from estel_sim import simulate
+from estel_sim.simulate import Scenario
 
 START = {"theta": 0.05, "bias": 0.01, "p": [0.04, 0.0, 0.0, 0.0025]}
 

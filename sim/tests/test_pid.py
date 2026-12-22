@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from pendulo_sim import controllers, model, pid
+from estel_sim import controllers, model, pid
 
 CFG = {"inner_natural_hz": 2.0, "inner_damping": 0.9, "outer_ratio": 12.0, "outer_damping": 1.0}
 

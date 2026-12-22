@@ -68,5 +68,5 @@ tests repeat.
   tips onto a bumper. Every fault ends there, and so does `stop`.
 - **Tether it** for every first: a string from the hole in the top plate to your hand, slack.
 - **Clear floor**, nothing fragile within a metre, and never on a table.
-- The firmware's safety rules are tests: `firmware/pendulo-core/tests/safety.rs`. They have passed
+- The firmware's safety rules are tests: `firmware/estel-core/tests/safety.rs`. They have passed
   on a computer. They have not been tried on a robot.

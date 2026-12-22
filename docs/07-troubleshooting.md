@@ -85,4 +85,4 @@ connector. The log's first line after a reset is the boot banner.
 
 ## The phone does not find it
 
-The app looks for a device by name: set it to `PENDULO`. Only one phone at a time can be connected.
+The app looks for a device by name: set it to `ESTEL`. Only one phone at a time can be connected.

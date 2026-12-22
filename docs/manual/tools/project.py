@@ -10,10 +10,10 @@ AUTHOR = "Juan Manuel Young Hoyos"
 HANDLE = "@Youngermaster"
 VERSION = "0.1"
 PLACE_DATE = "Medellín, December 2026"
-REPO = "https://github.com/Project-Olivaw/pendulo"
+REPO = "https://github.com/Project-Olivaw/estel"
 KEYWORDS = "3D printing, self-balancing robot, inverted pendulum, LQR, Kalman filter, ESP32, TMC2209, Rust"
-PDF = "pendulo-assembly-manual.pdf"
-STEP = "hardware/cad/pendulo-assembly.step"          # from the repository root
+PDF = "estel-assembly-manual.pdf"
+STEP = "hardware/cad/estel-assembly.step"            # from the repository root
 
 # (label, link, what is there)
 LINKS = [

@@ -29,7 +29,7 @@ Companion shell (`[shell] fitted` in `params.toml`). Fitting or removing the she
 them again; the CAD's estimate for the other variant is a starting point, not a measurement.
 
 ```bash
-cd sim && uv run pendulo codegen && uv run pendulo report --write
+cd sim && uv run estel codegen && uv run estel report --write
 ```
 
 ## 2. Measure the sensor

@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from pendulo_sim import model
+from estel_sim import model
 
 
 def test_page_constants(example):

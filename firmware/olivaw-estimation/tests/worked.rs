@@ -94,7 +94,7 @@ fn bad_input_does_not_poison_the_ekf() {
     );
     e.update(0.0, f32::NAN, 9.8, 0.0, DT);
     e.update(0.0, 0.0, 9.8, 0.0, DT);
-    // A NaN sample is the caller's job to reject (pendulo-core does); the filter must not panic.
+    // A NaN sample is the caller's job to reject (estel-core does); the filter must not panic.
 }
 
 /// The same IMU samples the Python filters saw, and their answers.

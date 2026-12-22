@@ -2,9 +2,9 @@
 
 **Juan Manuel Young Hoyos** · [@Youngermaster](https://github.com/Youngermaster) · Project Olivaw
 
-[This robot](https://github.com/Project-Olivaw/pendulo) · [Build guide](https://github.com/Project-Olivaw/pendulo/tree/master/docs) · [Project Olivaw](https://github.com/Project-Olivaw)
+[This robot](https://github.com/Project-Olivaw/estel) · [Build guide](https://github.com/Project-Olivaw/estel/tree/master/docs) · [Project Olivaw](https://github.com/Project-Olivaw)
 
-PDF version: [pendulo-assembly-manual.pdf](pendulo-assembly-manual.pdf)
+PDF version: [estel-assembly-manual.pdf](estel-assembly-manual.pdf)
 
 <p align="center"><img src="img/hero.png" width="640"></p>
 
@@ -279,7 +279,7 @@ A head with two OLED eyes on a neck, a white torso, arms that hang outside the w
 
 The shell does a job besides the looks: the arms are the forward parking stand and the backpack the backward one. The firmware cuts the motors at 45 degrees; the CAD says the robot then comes to rest on the hand pads at about 57 degrees forward and on the backpack's skid at about 54 degrees backward, and stays there.
 
-> **Warning.** The shell adds about 260 g and lifts the centre of mass about 15 mm. The gains of the bare robot are not the gains of this one. Set `fitted = true` under `[shell]` in `hardware/params.toml`, run `hardware/cad/cad.sh`, then `uv run pendulo codegen` and `uv run pendulo report --write` in `sim/`, and flash again. Measured `[identified]` values belong to the robot they were measured on: measure them again with the shell on.
+> **Warning.** The shell adds about 260 g and lifts the centre of mass about 15 mm. The gains of the bare robot are not the gains of this one. Set `fitted = true` under `[shell]` in `hardware/params.toml`, run `hardware/cad/cad.sh`, then `uv run estel codegen` and `uv run estel report --write` in `sim/`, and flash again. Measured `[identified]` values belong to the robot they were measured on: measure them again with the shell on.
 
 ## Shell parts
 
@@ -406,4 +406,4 @@ Then regenerate and flash as in the warning at the start of this chapter, and re
 
 ## About this manual
 
-The pictures are drawn from `hardware/cad/pendulo-assembly.step` by the scripts in [`tools/`](tools/); the text lives in `tools/content_a.py` and `tools/content_b.py` and `tools/content_s.py`. To rebuild everything after a CAD change, run `./build.sh` in this folder.
+The pictures are drawn from `hardware/cad/estel-assembly.step` by the scripts in [`tools/`](tools/); the text lives in `tools/content_a.py` and `tools/content_b.py` and `tools/content_s.py`. To rebuild everything after a CAD change, run `./build.sh` in this folder.

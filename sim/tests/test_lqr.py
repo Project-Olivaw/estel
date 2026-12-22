@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from conftest import DT
 
-from pendulo_sim import lqr, model
+from estel_sim import lqr, model
 
 Q, R = np.diag([100.0, 1.0, 100.0, 4.0]), np.array([[0.16]])
 
@@ -62,7 +62,7 @@ def test_c2d_against_series(example):
 def test_robot_gain_is_stable_and_is_what_the_firmware_has(robot):
     assert np.abs(lqr.closed_loop_poles(robot.Ad, robot.Bd, robot.K)).max() < 1.0
     assert lqr.delay_margin_ticks(robot.Ad, robot.Bd, robot.K) >= 3
-    from pendulo_sim import rustgen
+    from estel_sim import rustgen
 
     text = rustgen.OUT.read_text()
-    assert text == rustgen.render(robot), "run `uv run pendulo codegen`"
+    assert text == rustgen.render(robot), "run `uv run estel codegen`"

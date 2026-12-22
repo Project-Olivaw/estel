@@ -74,7 +74,7 @@ Where a library part and this frame disagree, the frame was kept:
 
 ## The shell (Companion)
 
-`[shell] fitted = false` in `params.toml`: `mass.toml` describes the bare frame. The shell's parts are in `step/shell/` and `stl/shell/`, the robot with the shell in `pendulo-shell-assembly.step`. Build bare first, bring it up and identify it; then fit the shell, set `fitted = true`, regenerate, and identify again (`docs/design/2026-12-redesign.md`).
+`[shell] fitted = false` in `params.toml`: `mass.toml` describes the bare frame. The shell's parts are in `step/shell/` and `stl/shell/`, the robot with the shell in `estel-shell-assembly.step`. Build bare first, bring it up and identify it; then fit the shell, set `fitted = true`, regenerate, and identify again (`docs/design/2026-12-redesign.md`).
 
 | Part | Qty | Size as printed (mm) | Mass each (g) | Spool | Orientation |
 | --- | --- | --- | --- | --- | --- |

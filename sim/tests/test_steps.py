@@ -4,8 +4,8 @@ import random
 
 import pytest
 
-from pendulo_sim import stepper, tmc
-from pendulo_sim.stepper import STEP, StepPlanner
+from estel_sim import stepper, tmc
+from estel_sim.stepper import STEP, StepPlanner
 
 
 def test_page_rate():

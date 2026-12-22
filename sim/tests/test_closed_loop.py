@@ -6,8 +6,8 @@ import math
 import numpy as np
 import pytest
 
-from pendulo_sim import simulate
-from pendulo_sim.simulate import Scenario
+from estel_sim import simulate
+from estel_sim.simulate import Scenario
 
 BOTH = pytest.mark.parametrize("ctrl", ["pid", "lqr"])
 

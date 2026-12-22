@@ -82,7 +82,7 @@ model is corrected by measurement, not the gains by feel.
 
 ## 8. The phone
 
-Open `olivaw-pilot`. In its settings, set the device name to `PENDULO`. Connect.
+Open `olivaw-pilot`. In its settings, set the device name to `ESTEL`. Connect.
 
 - The app's **Clear** arms the robot. Its **stop** stops it.
 - The sticks drive: both forward is forward at up to 0.5 m/s, a difference turns.

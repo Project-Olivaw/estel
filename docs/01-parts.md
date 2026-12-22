@@ -30,8 +30,8 @@ Then rebuild everything that depends on them:
 
 ```bash
 hardware/cad/cad.sh                    # STEP, STL, CAD_REPORT.md, mass.toml
-cd sim && uv run pendulo codegen       # gains and constants for the firmware
-uv run pendulo report --write          # docs/derivations/numbers.md
+cd sim && uv run estel codegen         # gains and constants for the firmware
+uv run estel report --write            # docs/derivations/numbers.md
 ```
 
 `cad.sh` stops with a message if two parts now overlap, if a part no longer fits the printer bed, or

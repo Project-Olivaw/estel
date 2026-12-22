@@ -1,11 +1,11 @@
-# pendulo-sim
+# estel-sim
 
-The model Péndulo's control was designed on. Python 3.12 with [uv](https://docs.astral.sh/uv/).
+The model ESTEL's control was designed on. Python 3.12 with [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv run pendulo report      # the numbers: poles, gains, margins, the test scenarios
-uv run pendulo codegen     # firmware/pendulo-params/src/generated.rs and fixtures/*.json
-uv run pendulo plots       # docs/images/*.png
+uv run estel report        # the numbers: poles, gains, margins, the test scenarios
+uv run estel codegen       # firmware/estel-params/src/generated.rs and fixtures/*.json
+uv run estel plots         # docs/images/*.png
 uv run pytest              # the tests
 ```
 

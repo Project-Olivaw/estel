@@ -1,4 +1,4 @@
-"""Draw Péndulo's wiring diagram (SVG and PNG) from hardware/params.toml.
+"""Draw ESTEL's wiring diagram (SVG and PNG) from hardware/params.toml.
 
     cd sim && uv run python ../hardware/schematics/gen_wiring.py
 
@@ -79,7 +79,7 @@ def draw():
     ax.set_xlim(0, 23.2)
     ax.set_ylim(0, 16.5)
     ax.axis("off")
-    ax.text(0.3, 16.15, "Péndulo wiring", fontsize=17, weight="bold", color=INK, va="center")
+    ax.text(0.3, 16.15, "ESTEL wiring", fontsize=17, weight="bold", color=INK, va="center")
     ax.text(0.3, 15.65, "Every GND tag is one net. Every 3V3 tag is one net (from the ESP32's 3V3 pin). "
             "Drawn from the design: not wired, not powered.", fontsize=9, color=MUTED, va="center")
 

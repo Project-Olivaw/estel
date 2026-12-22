@@ -45,6 +45,47 @@ dependencies = [
 ]
 
 [[package]]
+name = "estel-core"
+version = "0.1.0"
+dependencies = [
+ "estel-link",
+ "estel-params",
+ "estel-stepper",
+ "libm",
+ "olivaw-control",
+ "olivaw-estimation",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "estel-imu"
+version = "0.1.0"
+dependencies = [
+ "embassy-futures",
+ "embedded-hal-async",
+ "embedded-hal-mock",
+ "estel-params",
+]
+
+[[package]]
+name = "estel-link"
+version = "0.1.0"
+
+[[package]]
+name = "estel-params"
+version = "0.1.0"
+
+[[package]]
+name = "estel-stepper"
+version = "0.1.0"
+dependencies = [
+ "libm",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -89,47 +130,6 @@ dependencies = [
 name = "olivaw-tmc2209"
 version = "0.1.0"
 dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "pendulo-core"
-version = "0.1.0"
-dependencies = [
- "libm",
- "olivaw-control",
- "olivaw-estimation",
- "pendulo-link",
- "pendulo-params",
- "pendulo-stepper",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "pendulo-imu"
-version = "0.1.0"
-dependencies = [
- "embassy-futures",
- "embedded-hal-async",
- "embedded-hal-mock",
- "pendulo-params",
-]
-
-[[package]]
-name = "pendulo-link"
-version = "0.1.0"
-
-[[package]]
-name = "pendulo-params"
-version = "0.1.0"
-
-[[package]]
-name = "pendulo-stepper"
-version = "0.1.0"
-dependencies = [
- "libm",
  "serde",
  "serde_json",
 ]

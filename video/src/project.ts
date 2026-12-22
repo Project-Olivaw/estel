@@ -2,16 +2,16 @@
 import { Project } from "./kit/types";
 
 export const PROJECT: Project = {
-  slug: "pendulo",
+  slug: "estel",
   name: "Péndulo",
   titleLines: ["Péndulo"],
   kicker: "Full build guide",
   author: "Juan Manuel Young Hoyos",
   handle: "@Youngermaster",
   org: "Project Olivaw",
-  repo: "github.com/Project-Olivaw/pendulo",
+  repo: "github.com/Project-Olivaw/estel",
   links: [
-    { what: "Models, manual, firmware, simulator, the maths", url: "github.com/Project-Olivaw/pendulo" },
+    { what: "Models, manual, firmware, simulator, the maths", url: "github.com/Project-Olivaw/estel" },
     { what: "Phone app", url: "github.com/Project-Olivaw/olivaw-pilot" },
   ],
   hero: "hero",

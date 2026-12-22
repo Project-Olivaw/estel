@@ -1,4 +1,4 @@
-// Péndulo drawn for the figures: the frame of hardware/params.toml in the body frame, tilted about the
+// ESTEL drawn for the figures: the frame of hardware/params.toml in the body frame, tilted about the
 // axle. Every body part is a prism along y (the axle), so it turns with the tilt; the wheels are
 // turned parts on the axle. Sizes in mm from params.toml and the CAD (hardware/cad/dims.py).
 import * as k from "../../kit/vendor/anatomy/kit/iso-kit.mjs";

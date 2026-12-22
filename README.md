@@ -31,7 +31,7 @@ value waiting for a caliper.
 | --- | --- |
 | [`docs/00-overview.md`](docs/00-overview.md) | Start here. The guide: [parts](docs/01-parts.md), [wiring](docs/02-wiring.md), [flash](docs/03-flash.md), [bring-up](docs/04-bring-up.md), [simulate](docs/05-simulate.md), [tune](docs/06-tune.md), [troubleshooting](docs/07-troubleshooting.md) |
 | [`docs/derivations/`](docs/derivations/README.md) | The maths, with worked numbers: [model](docs/derivations/01-model.md), [PID](docs/derivations/02-pid.md), [LQR](docs/derivations/03-lqr.md), [tilt filters](docs/derivations/04-tilt-filters.md), [steps](docs/derivations/05-steps.md), and the [numbers for this robot](docs/derivations/numbers.md) |
-| [`docs/manual/`](docs/manual/README.md) | Assembly manual, every step with a picture ([PDF](docs/manual/pendulo-assembly-manual.pdf)) |
+| [`docs/manual/`](docs/manual/README.md) | Assembly manual, every step with a picture ([PDF](docs/manual/estel-assembly-manual.pdf)) |
 | [`docs/figures/`](docs/figures/figures.mjs) | Three live figures from the model: [the push](docs/manual/img/fig-balance.png), [step pulses](docs/manual/img/fig-steps.png), [the tilt filter](docs/manual/img/fig-tilt.png) |
 | [`docs/papers/`](docs/papers/README.md) | What to read next, grouped by question |
 | [`hardware/params.toml`](hardware/params.toml) | Every dimension, limit and tuning target: one source of truth |

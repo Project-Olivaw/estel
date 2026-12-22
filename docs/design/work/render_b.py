@@ -1,5 +1,5 @@
 """Stage B pictures: the detailed Companion shell, drawn with the manual's renderer from the shell
-assembly STEP (hardware/cad/pendulo-shell-assembly.step), colours from docs/manual/tools/project.py.
+assembly STEP (hardware/cad/estel-shell-assembly.step), colours from docs/manual/tools/project.py.
 
     python render_b.py <mesh dir> <picture dir> <forward rest deg> <backward rest deg>
 """

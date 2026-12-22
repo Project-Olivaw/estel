@@ -1,7 +1,7 @@
 """The repository's simulator on each concept's mass model. Run from sim/ (uv run python <this> <out>).
 
 For every concept folder in <out> (base, a, b, c) it copies hardware/params.toml next to the
-concept's mass.toml, points pendulo_sim at the two copies (the real files are only read), designs
+concept's mass.toml, points estel_sim at the two copies (the real files are only read), designs
 the gains and runs the report's scenarios plus the standard push of docs/images/sim-push.png.
 Writes <out>/sim.json.
 """
@@ -13,8 +13,8 @@ import sys
 
 import numpy as np
 
-from pendulo_sim import design, lqr, params, simulate
-from pendulo_sim.simulate import Scenario
+from estel_sim import design, lqr, params, simulate
+from estel_sim.simulate import Scenario
 
 PUSH_NS, PUSH_H = 0.25, 0.08          # the push of docs/images/sim-push.png: 0.25 N s, 80 mm above the axle
 

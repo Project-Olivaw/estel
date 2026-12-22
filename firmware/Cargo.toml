@@ -1,42 +1,42 @@
-# Péndulo firmware: ESP32 DevKit V1 (classic ESP32), two steppers on TMC2209, MPU-6500.
+# ESTEL firmware: ESP32 DevKit V1 (classic ESP32), two steppers on TMC2209, MPU-6500.
 #
 # Two kinds of crates:
 # - host-tested `no_std` libraries (the members below): every decision the robot makes;
-# - `pendulo-board` and the `pendulo-fw` binary: built only for `xtensa-esp32-none-elf`, from inside
+# - `estel-board` and the `estel-fw` binary: built only for `xtensa-esp32-none-elf`, from inside
 #   their own folders (each has a `rust-toolchain.toml` and a `.cargo/config.toml`).
 #
 # Host checks: cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
-# Device:      . ~/export-esp.sh && cd pendulo-fw && cargo build --release
+# Device:      . ~/export-esp.sh && cd estel-fw && cargo build --release
 [workspace]
 resolver = "2"
 members = [
-    "pendulo-params",
+    "estel-params",
     "olivaw-estimation",
     "olivaw-control",
     "olivaw-tmc2209",
-    "pendulo-stepper",
-    "pendulo-link",
-    "pendulo-imu",
-    "pendulo-core",
+    "estel-stepper",
+    "estel-link",
+    "estel-imu",
+    "estel-core",
 ]
-exclude = ["pendulo-board", "pendulo-fw"]
+exclude = ["estel-board", "estel-fw"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT"
-repository = "https://github.com/Project-Olivaw/pendulo"
+repository = "https://github.com/Project-Olivaw/estel"
 
 [workspace.dependencies]
-pendulo-params = { path = "pendulo-params" }
+estel-params = { path = "estel-params" }
 olivaw-estimation = { path = "olivaw-estimation" }
 olivaw-control = { path = "olivaw-control" }
 olivaw-tmc2209 = { path = "olivaw-tmc2209" }
-pendulo-stepper = { path = "pendulo-stepper" }
-pendulo-link = { path = "pendulo-link" }
-pendulo-imu = { path = "pendulo-imu" }
-pendulo-core = { path = "pendulo-core" }
+estel-stepper = { path = "estel-stepper" }
+estel-link = { path = "estel-link" }
+estel-imu = { path = "estel-imu" }
+estel-core = { path = "estel-core" }
 embedded-hal-async = "1.0"
 libm = "0.2"
 serde = { version = "1", features = ["derive"] }

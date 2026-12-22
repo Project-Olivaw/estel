@@ -7,10 +7,10 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 step() { printf '\n==> %s\n' "$*"; }
 
 step "sim: generated files are current (codegen, fixtures, numbers.md)"
-(cd "$ROOT/sim" && uv run pendulo codegen >/dev/null && uv run pendulo report --write >/dev/null)
-if ! git -C "$ROOT" diff --quiet -- firmware/pendulo-params/src/generated.rs fixtures docs/derivations/numbers.md; then
+(cd "$ROOT/sim" && uv run estel codegen >/dev/null && uv run estel report --write >/dev/null)
+if ! git -C "$ROOT" diff --quiet -- firmware/estel-params/src/generated.rs fixtures docs/derivations/numbers.md; then
   echo "generated files changed: commit them, they are part of the contract"
-  git -C "$ROOT" diff --stat -- firmware/pendulo-params/src/generated.rs fixtures docs/derivations/numbers.md
+  git -C "$ROOT" diff --stat -- firmware/estel-params/src/generated.rs fixtures docs/derivations/numbers.md
   exit 1
 fi
 
@@ -24,11 +24,11 @@ if [ -z "${FAST:-}" ] && [ -f "$HOME/export-esp.sh" ]; then
   step "firmware: ESP32 build + fmt + clippy (built, not flashed)"
   # shellcheck disable=SC1091
   (. "$HOME/export-esp.sh" \
-    && cd "$ROOT/firmware/pendulo-board" && cargo fmt --check \
-    && cd "$ROOT/firmware/pendulo-fw" && cargo fmt --check \
+    && cd "$ROOT/firmware/estel-board" && cargo fmt --check \
+    && cd "$ROOT/firmware/estel-fw" && cargo fmt --check \
     && cargo build --release -q && cargo clippy --release -q -- -D warnings)
   SZ=$(find "$HOME/.rustup/toolchains/esp" -name xtensa-esp32-elf-size 2>/dev/null | head -1)
-  [ -n "$SZ" ] && "$SZ" "$ROOT/firmware/target-xtensa/xtensa-esp32-none-elf/release/pendulo-fw"
+  [ -n "$SZ" ] && "$SZ" "$ROOT/firmware/target-xtensa/xtensa-esp32-none-elf/release/estel-fw"
 else
   echo "(ESP32 build skipped)"
 fi
