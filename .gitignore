@@ -8,6 +8,7 @@ __pycache__/
 # Rust
 firmware/target/
 firmware/target-xtensa/
+firmware/estel-face/target/
 
 # Video (the kit's own .gitignore covers the rest)
 video/node_modules/

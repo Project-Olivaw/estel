@@ -19,7 +19,7 @@ members = [
     "estel-imu",
     "estel-core",
 ]
-exclude = ["estel-board", "estel-fw"]
+exclude = ["estel-board", "estel-fw", "estel-face"]
 
 [workspace.package]
 version = "0.1.0"

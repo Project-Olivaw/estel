@@ -1,0 +1,52 @@
+# The face's decisions, host-tested: robot state in, voice requests and eye cues out.
+#
+# Its own small workspace (excluded from `firmware/Cargo.toml`) so the default host build and its
+# lockfile never fetch the two kits: they are git dependencies, needed only with a feature.
+#
+#   cargo test --all-features && cargo clippy --all-targets --all-features -- -D warnings
+#   cargo test --features eyes && cargo test --features voice && cargo test
+[workspace]
+
+[package]
+name = "estel-face"
+description = "When ESTEL blinks, emotes and chirps: edges in the robot's state become olivaw-voice requests and olivaw-eyes cues that show the same mood. no_std, no hardware"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/Project-Olivaw/estel"
+publish = false
+
+[features]
+default = []
+# The droid voice (github.com/Project-Olivaw/olivaw-voice).
+voice = ["dep:voice-core"]
+# The animated OLED eyes (github.com/Project-Olivaw/olivaw-eyes).
+eyes = ["dep:eyes-core"]
+
+[dependencies]
+estel-core = { path = "../estel-core" }
+estel-link = { path = "../estel-link" }
+estel-params = { path = "../estel-params" }
+# Pinned to a commit so a fresh clone builds the same thing. Bump both kits on purpose.
+voice-core = { git = "https://github.com/Project-Olivaw/olivaw-voice", rev = "3b58efd8b5d7703cdf9d004816e8daa3a11826c8", optional = true }
+eyes-core = { git = "https://github.com/Project-Olivaw/olivaw-eyes", rev = "f3fba9142ace4298a3d89d6744aaea0e778d940e", optional = true }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+module_name_repetitions = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_sign_loss = "allow"
+cast_lossless = "allow"
+cast_precision_loss = "allow"
+doc_markdown = "allow"
+float_cmp = "allow"
+must_use_candidate = "allow"
