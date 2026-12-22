@@ -93,18 +93,18 @@ Where a library part and this frame disagree, the frame was kept:
 | face | 1 | 35.4 x 80.0 x 56.0 | 12 | black PLA+ | face down, chin standing up |
 | eye_frame | 2 | 21.0 x 30.0 x 1.6 | 1 | orange PLA+ | flat |
 | ear | 2 | 18.0 x 18.0 x 6.0 | 1 | ice blue PLA | cap face down, peg up |
-| name_plate | 1 | 71.7 x 17.9 x 2.2 | 3 | black PLA+, orange from 1.6 mm | face up; pause at 1.6 mm, orange for the letters |
+| name_plate | 1 | 71.1 x 15.4 x 2.2 | 2 | black PLA+, orange from 1.6 mm | face up; pause at 1.6 mm, orange for the letters |
 | model_plate | 1 | 111.7 x 13.1 x 2.2 | 3 | black PLA+, orange from 1.6 mm | face up; pause at 1.6 mm, orange for the letters |
 
-Filament: 95 g white PLA+, 27 g black PLA+, 81 g white PETG, 4 g black TPU 95A, 41 g black PETG, 7 g ice blue PLA, 21 g orange PLA+, 6 g black PLA+, orange from 1.6 mm.
+Filament: 95 g white PLA+, 27 g black PLA+, 81 g white PETG, 4 g black TPU 95A, 41 g black PETG, 7 g ice blue PLA, 21 g orange PLA+, 5 g black PLA+, orange from 1.6 mm.
 
 | Quantity | Bare frame | With the shell |
 | --- | --- | --- |
 | Body (everything that tilts) | 1056 g | 1319 g |
 | Wheels with what turns with them | 111 g | 133 g |
 | Centre of mass above the axle, l | 26.8 mm | 41.8 mm |
-| Static lean | -0.33 degrees | 0.15 degrees |
-| Body inertia about the axle, J | 2.381e-03 kg m2 | 6.099e-03 kg m2 |
+| Static lean | -0.33 degrees | 0.16 degrees |
+| Body inertia about the axle, J | 2.381e-03 kg m2 | 6.096e-03 kg m2 |
 | Torque per motor at 5.0 m/s2 | | 0.173 of 0.189 N m (92 %) |
 | Shell hardware in the mass model (screws, inserts, OLEDs, switch, wires) | | 48 g |
 
@@ -130,7 +130,7 @@ All the fall's energy goes into the two arms bending as curved cantilevers from 
 | | White PETG (chosen) | Orange PLA+ |
 | --- | --- | --- |
 | Peak force per hand | 259 N | 279 N |
-| Upper bound, pad rigid too: force, highest stress | 397 N, 25.1 MPa | 486 N, 30.7 MPa |
+| Upper bound, pad rigid too: force, highest stress | 397 N, 25.0 MPa | 486 N, 30.7 MPa |
 | Hand deflection along the force | 0.4 mm | 0.29 mm |
 | Root (hub edge): lever, moment, stress | 29.3 mm, 7.57 N m, 16.3 MPa | 29.3 mm, 8.17 N m, 17.6 MPa |
 | Highest stress (at x, z = (5.3, 136.9), lever 29.3 mm) | 16.3 MPa | 17.6 MPa |

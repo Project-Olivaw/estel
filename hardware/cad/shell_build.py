@@ -7,8 +7,9 @@ import cadquery as cq
 import checks
 import shell
 import shell_checks as sc
+import shell_marks
 from dims import HERE, P, PRINT, V
-from shell_dims import S
+from shell_dims import CH, TY, TZ0, TZ1, S
 
 DENSITY = {m: PRINT[f"density_{m.lower()}_g_cm3"] for m in ("PLA", "PETG", "TPU")}
 
@@ -83,6 +84,7 @@ def run(bare_items, bare_solids, bare_lib):
     problems += hits
     body_new = [(n, s) for n, s in new if n.startswith("sh_") and "wheel_cover" not in n]
     problems += sc.usb_blockers(body_new) + sc.pack_blockers(body_new) + sc.wheel_blockers(body_new)
+    problems += shell_marks.problems(TY - S["torso_r_mm"], (TZ1 - CH - TZ0) / 2)
     mp = checks.mass_properties(items)
     need, have = checks.torque_budget(mp)
     if need > have:
