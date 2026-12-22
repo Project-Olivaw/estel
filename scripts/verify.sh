@@ -20,15 +20,26 @@ step "sim: ruff + pytest"
 step "firmware host crates: fmt + clippy + test"
 (cd "$ROOT/firmware" && cargo fmt --all --check && cargo clippy -q --all-targets -- -D warnings && cargo test -q 2>&1 | grep -E "^test result|FAILED|panicked|error" )
 
+step "estel-face (the shell's face): fmt + clippy + test, each kit alone, both, neither"
+(cd "$ROOT/firmware/estel-face" || exit 1
+  cargo fmt --check || exit 1
+  for f in "" eyes voice "eyes,voice"; do
+    cargo clippy -q --all-targets --features "$f" -- -D warnings || exit 1
+    cargo test -q --features "$f" 2>&1 | grep -E "^test result|FAILED|panicked|error" | sed "s/^/[${f:-none}] /" || exit 1
+  done)
+python3 "$ROOT/scripts/check_face.py"
+
 if [ -z "${FAST:-}" ] && [ -f "$HOME/export-esp.sh" ]; then
   step "firmware: ESP32 build + fmt + clippy (built, not flashed)"
   # shellcheck disable=SC1091
   (. "$HOME/export-esp.sh" \
     && cd "$ROOT/firmware/estel-board" && cargo fmt --check \
     && cd "$ROOT/firmware/estel-fw" && cargo fmt --check \
+    && cargo build --release -q --features eyes,voice && cargo clippy --release -q --features eyes,voice -- -D warnings \
     && cargo build --release -q && cargo clippy --release -q -- -D warnings)
   SZ=$(find "$HOME/.rustup/toolchains/esp" -name xtensa-esp32-elf-size 2>/dev/null | head -1)
   [ -n "$SZ" ] && "$SZ" "$ROOT/firmware/target-xtensa/xtensa-esp32-none-elf/release/estel-fw"
+  echo "(the binary above is the default build; the face build, --features eyes,voice, was built and linted first)"
 else
   echo "(ESP32 build skipped)"
 fi
