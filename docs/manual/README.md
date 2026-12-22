@@ -1,4 +1,4 @@
-# Péndulo: assembly manual
+# E.S.T.E.L.: assembly manual
 
 **Juan Manuel Young Hoyos** · [@Youngermaster](https://github.com/Youngermaster) · Project Olivaw
 
@@ -394,7 +394,7 @@ Feed the eye wires down the neck and out through the switch cut-out to the board
 
 <p align="center"><img src="img/f10.png" width="640"></p>
 
-A cover into each wheel, three countersunk M2 into the pilots in the hub's end. To reach the wheel's set screw later, take the cover off. Glue the PÉNDULO plate into the recess on the chest and the PROJECT OLIVAW plate into the one on the back.
+A cover into each wheel, three countersunk M2 into the pilots in the hub's end. To reach the wheel's set screw later, take the cover off. Glue the E.S.T.E.L. plate into the recess on the chest and the PROJECT OLIVAW plate into the one on the back.
 
 > The M2 countersunk screws are 10 mm in the CAD: 7 mm through the cover and 3 of the hub's 5 mm pilot. Shorter than 9 mm holds too little and 12 mm bottoms out: check the lengths in your kit.
 

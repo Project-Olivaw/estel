@@ -1,5 +1,5 @@
 """What this manual is about. Everything project-specific that the shared tools need lives here."""
-NAME = "Péndulo"
+NAME = "E.S.T.E.L."
 SUBTITLE = "A two-wheel robot that balances on stepper motors"
 SUMMARY = ("Two NEMA 17 steppers, two TMC2209 drivers, an IMU and an ESP32 in a printed frame that stands on two "
            "wheels. 13 printed pieces and one test piece, 30 M3 screws, 22 heat-set inserts; chapter F adds the "
