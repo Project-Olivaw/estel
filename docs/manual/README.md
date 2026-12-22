@@ -426,7 +426,7 @@ A cover into each wheel, three countersunk M2 into the pilots in the hub's end. 
 
 <p align="center"><img src="img/s-back.png" width="50%"></p>
 
-Then regenerate and flash as in the warning at the start of this chapter, and repeat [`docs/04-bring-up.md`](../04-bring-up.md) step 7, the tether through the two holes in the torso's crown. The eyes need firmware that is not written yet: the wiring above leaves them dark.
+Then regenerate and flash as in the warning at the start of this chapter, and repeat [`docs/04-bring-up.md`](../04-bring-up.md) step 7, the tether through the two holes in the torso's crown. The default firmware leaves the eyes dark. To wake them, and to give the robot its buzzer voice, build it with `--features eyes,voice` ([`docs/08-voice-and-eyes.md`](../08-voice-and-eyes.md)): the buzzer's transistor stage is in [`docs/02-wiring.md`](../02-wiring.md).
 
 ## About this manual
 
