@@ -11,6 +11,7 @@ code against a number worked out on that page.
 | [03 LQR](03-lqr.md) | Q and R by Bryson's rule, the Riccati equation by hand for two states, the gain for four | `sim/.../lqr.py`, `firmware/olivaw-control/src/feedback.rs` | `sim/tests/test_lqr.py`, `firmware/olivaw-control/tests/worked.rs` |
 | [04 Tilt filters](04-tilt-filters.md) | Complementary filter, linear Kalman filter, extended Kalman filter, and how to get ground truth | `sim/.../estimators.py`, `firmware/olivaw-estimation/` | `sim/tests/test_estimators.py`, `firmware/olivaw-estimation/tests/worked.rs` |
 | [05 Steps](05-steps.md) | Step timing without lost steps, the acceleration limit, TMC2209 current and CRC | `sim/.../stepper.py`, `sim/.../tmc.py`, `firmware/estel-stepper/`, `firmware/olivaw-tmc2209/` | `sim/tests/test_stepper.py`, `firmware/estel-stepper/tests/worked.rs`, `firmware/olivaw-tmc2209/tests/worked.rs` |
+| [06 Face events](06-face-events.md) | When a push is a push, when it is parked on its arms, speed, turn and tilt as the voice's and eyes' telemetry | `firmware/estel-face/` | `firmware/estel-face/tests/worked.rs` (Rust only: the face does not feed the control loop) |
 | [Numbers](numbers.md) | The same formulas with this robot's numbers. Generated: `cd sim && uv run estel report --write` | | |
 
 ## The example robot
