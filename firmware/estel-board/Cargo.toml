@@ -7,6 +7,12 @@ rust-version = "1.88"
 license = "MIT"
 publish = false
 
+[features]
+default = []
+# The Lantern shell's face (docs/08-voice-and-eyes.md). Off: the board is exactly the bare robot's.
+eyes = []
+voice = ["dep:voice-core", "dep:voice-buzzer", "dep:embassy-time"]
+
 # The esp-* crates are pinned exactly and bumped together as one set (the set olivaw-fw uses: it is the one whose Bluetooth links on the classic ESP32).
 [dependencies]
 esp-hal = { version = "=1.1.2", features = ["esp32", "unstable", "log-04"] }
@@ -18,6 +24,10 @@ nb = "1"
 log = "0.4"
 estel-params = { path = "../estel-params" }
 estel-stepper = { path = "../estel-stepper" }
+# The voice kit's host crates, pinned to a commit (the same as estel-face's).
+voice-core = { git = "https://github.com/Project-Olivaw/olivaw-voice", rev = "3b58efd8b5d7703cdf9d004816e8daa3a11826c8", optional = true }
+voice-buzzer = { git = "https://github.com/Project-Olivaw/olivaw-voice", rev = "3b58efd8b5d7703cdf9d004816e8daa3a11826c8", optional = true }
+embassy-time = { version = "=0.5.1", optional = true }
 
 [lints.rust]
 unsafe_code = "deny"

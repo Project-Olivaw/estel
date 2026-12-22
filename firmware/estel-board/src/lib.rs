@@ -10,7 +10,11 @@
 
 pub mod battery;
 pub mod board;
+#[cfg(any(feature = "eyes", feature = "voice"))]
+pub mod face;
 pub mod i2c;
 pub mod steppers;
+#[cfg(feature = "voice")]
+pub mod voice;
 
 pub use board::{BOARD_NAME, Board, BoardError};

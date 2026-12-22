@@ -7,6 +7,8 @@ use esp_hal::{Async, Blocking};
 use estel_params as params;
 
 use crate::battery::BatteryAdc;
+#[cfg(any(feature = "eyes", feature = "voice"))]
+use crate::face::FaceParts;
 use crate::i2c::I2cBus;
 use crate::steppers::Steppers;
 
@@ -71,6 +73,9 @@ pub struct Board {
     pub button: Input<'static>,
     /// Radio and scheduler.
     pub radio: Radio,
+    /// The shell's eyes and voice, raw: configured on the second core.
+    #[cfg(any(feature = "eyes", feature = "voice"))]
+    pub face: FaceParts,
 }
 
 impl Board {
@@ -105,6 +110,20 @@ impl Board {
                 bt: p.BT,
                 timg0: p.TIMG0,
                 sw_interrupt: p.SW_INTERRUPT,
+            },
+            #[cfg(any(feature = "eyes", feature = "voice"))]
+            face: FaceParts {
+                cpu_ctrl: p.CPU_CTRL,
+                #[cfg(feature = "eyes")]
+                i2c1: p.I2C1,
+                #[cfg(feature = "eyes")]
+                sda: p.GPIO18,
+                #[cfg(feature = "eyes")]
+                scl: p.GPIO19,
+                #[cfg(feature = "voice")]
+                ledc: p.LEDC,
+                #[cfg(feature = "voice")]
+                buzzer: p.GPIO4,
             },
         })
     }
