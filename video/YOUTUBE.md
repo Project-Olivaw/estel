@@ -31,6 +31,7 @@ Chapters
 3:47 Finish
 4:21 First balance
 4:47 PID vs LQR
+5:15 Lantern shell
 
 Juan Manuel Young Hoyos · Project Olivaw
 ```
