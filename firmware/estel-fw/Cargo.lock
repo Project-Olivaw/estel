@@ -987,12 +987,15 @@ dependencies = [
  "embassy-embedded-hal",
  "embassy-futures",
  "embassy-sync 0.8.0",
+ "embassy-time",
  "esp-hal",
  "estel-params",
  "estel-stepper",
  "log",
  "nb 1.1.0",
  "static_cell",
+ "voice-buzzer",
+ "voice-core",
 ]
 
 [[package]]
@@ -1005,6 +1008,17 @@ dependencies = [
  "libm",
  "olivaw-control",
  "olivaw-estimation",
+]
+
+[[package]]
+name = "estel-face"
+version = "0.1.0"
+dependencies = [
+ "estel-core",
+ "estel-link",
+ "estel-params",
+ "eyes-core",
+ "voice-core",
 ]
 
 [[package]]
@@ -1024,13 +1038,17 @@ dependencies = [
  "esp-rtos",
  "estel-board",
  "estel-core",
+ "estel-face",
  "estel-imu",
  "estel-link",
  "estel-params",
+ "eyes-core",
+ "eyes-esp",
  "log",
  "olivaw-tmc2209",
  "static_cell",
  "trouble-host",
+ "voice-buzzer",
 ]
 
 [[package]]
@@ -1055,6 +1073,32 @@ version = "0.1.0"
 dependencies = [
  "libm",
 ]
+
+[[package]]
+name = "eyes-core"
+version = "0.1.0"
+source = "git+https://github.com/Project-Olivaw/olivaw-eyes?rev=f3fba9142ace4298a3d89d6744aaea0e778d940e#f3fba9142ace4298a3d89d6744aaea0e778d940e"
+dependencies = [
+ "libm",
+]
+
+[[package]]
+name = "eyes-esp"
+version = "0.1.0"
+source = "git+https://github.com/Project-Olivaw/olivaw-eyes?rev=f3fba9142ace4298a3d89d6744aaea0e778d940e#f3fba9142ace4298a3d89d6744aaea0e778d940e"
+dependencies = [
+ "embassy-futures",
+ "embassy-sync 0.8.0",
+ "embassy-time",
+ "embedded-hal-async",
+ "eyes-core",
+ "eyes-ssd1306",
+]
+
+[[package]]
+name = "eyes-ssd1306"
+version = "0.1.0"
+source = "git+https://github.com/Project-Olivaw/olivaw-eyes?rev=f3fba9142ace4298a3d89d6744aaea0e778d940e#f3fba9142ace4298a3d89d6744aaea0e778d940e"
 
 [[package]]
 name = "find-msvc-tools"
@@ -2029,6 +2073,23 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+
+[[package]]
+name = "voice-buzzer"
+version = "0.1.0"
+source = "git+https://github.com/Project-Olivaw/olivaw-voice?rev=3b58efd8b5d7703cdf9d004816e8daa3a11826c8#3b58efd8b5d7703cdf9d004816e8daa3a11826c8"
+dependencies = [
+ "libm",
+ "voice-core",
+]
+
+[[package]]
+name = "voice-core"
+version = "0.1.0"
+source = "git+https://github.com/Project-Olivaw/olivaw-voice?rev=3b58efd8b5d7703cdf9d004816e8daa3a11826c8#3b58efd8b5d7703cdf9d004816e8daa3a11826c8"
+dependencies = [
+ "libm",
+]
 
 [[package]]
 name = "void"

@@ -11,6 +11,8 @@
 
 extern crate alloc;
 
+#[cfg(any(feature = "eyes", feature = "voice"))]
+mod face;
 mod heap;
 mod shared;
 mod tasks;
@@ -95,6 +97,9 @@ async fn main(spawner: Spawner) -> ! {
         ),
         Err(e) => log::error!("ble: controller init failed ({e:?}); serial console only"),
     }
+    // The shell's face, last and on the second core: it cannot delay the control loop.
+    #[cfg(any(feature = "eyes", feature = "voice"))]
+    face::start(board.face, sw_int.software_interrupt1);
     log::info!("disarmed. Type `help`, or press BOOT to arm.");
 
     loop {

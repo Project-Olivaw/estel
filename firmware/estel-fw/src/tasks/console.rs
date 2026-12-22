@@ -62,8 +62,14 @@ fn execute(text: &str) {
                 s.battery_mv
             );
         }
-        Some(Command::Help) => esp_println::println!("{}", cli::HELP),
+        Some(Command::Help) => {
+            esp_println::println!("{}", cli::HELP);
+            #[cfg(any(feature = "eyes", feature = "voice"))]
+            esp_println::println!("{}", estel_face::cli::HELP);
+        }
         None if text.trim().is_empty() => {}
+        #[cfg(any(feature = "eyes", feature = "voice"))]
+        None if crate::face::command(text) => {}
         None => esp_println::println!("unknown command. {}", cli::HELP),
     }
 }
