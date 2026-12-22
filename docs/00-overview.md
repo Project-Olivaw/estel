@@ -57,6 +57,7 @@ tests repeat.
 | [05 Simulate](05-simulate.md) | The model, and how to regenerate the gains |
 | [06 Tune](06-tune.md) | Measure the robot, correct the model, compare PID and LQR |
 | [07 Troubleshooting](07-troubleshooting.md) | Symptoms and where to look |
+| [08 Voice and eyes](08-voice-and-eyes.md) | The shell's face: the OLED eyes and the buzzer voice, optional firmware features |
 | [Assembly manual](manual/README.md) | Every mechanical step with a picture |
 | [Derivations](derivations/README.md) | The maths, before the code |
 | [Papers](papers/README.md) | What to read next |

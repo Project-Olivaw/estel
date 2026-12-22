@@ -57,6 +57,9 @@ Type a word and Enter:
 
 The BOOT button toggles between armed and stopped.
 
+Built with the shell's face (`--features eyes,voice`), `help` also lists its commands:
+[08 Voice and eyes](08-voice-and-eyes.md).
+
 ## The LED
 
 | LED | State |

@@ -16,8 +16,9 @@ a computer; the two crates that touch hardware only read sensors, play pulses an
 | `estel-link` | The `olivaw-pilot` wire format: drive, control, telemetry | byte layouts pinned |
 | `estel-imu` | MPU-6500 driver over `embedded-hal-async` I2C, mounting | a mock bus |
 | `estel-core` | The state machine, the safety rules, the control tick | `tests/safety.rs` (the contract), `tests/closed_loop.rs` (the control code around a nonlinear model) |
-| `estel-board` | Pins, I2C, ADC, RMT step outputs. Not in the workspace: Xtensa only | builds |
-| `estel-fw` | The binary: tasks for control, drivers, console, Bluetooth, housekeeping | builds |
+| `estel-face` | The shell's face: edges in the robot's state (a push, a fall, parked on the arms, the phone) to olivaw-voice requests and olivaw-eyes cues. Its own workspace: the kits are git dependencies, behind features | `tests/worked.rs` (derivation 06), `tests/events.rs`, `tests/mapping.rs` |
+| `estel-board` | Pins, I2C, ADC, RMT step outputs; with `eyes` or `voice`, the face's I2C1 and LEDC buzzer. Not in the workspace: Xtensa only | builds |
+| `estel-fw` | The binary: tasks for control, drivers, console, Bluetooth, housekeeping; with `eyes` or `voice`, the face on the second core | builds, with and without the features |
 
 The three `olivaw-*` crates carry nothing specific to this robot and are meant to move to a shared
 repository once a second robot needs them.
@@ -31,6 +32,8 @@ cargo fmt --all --check
 
 . ~/export-esp.sh                             # the esp toolchain, from espup
 cd estel-fw && cargo build --release          # the ESP32 binary
+cargo build --release --features eyes,voice   # with the shell's face (docs/08-voice-and-eyes.md)
+cd ../estel-face && cargo test --all-features # the face's decisions
 cargo run --release                           # flash and monitor (docs/03-flash.md)
 ```
 
@@ -40,6 +43,10 @@ The control task runs every 4 ms. In one period it starts the step bursts decide
 period (RMT, one memory block per motor), reads the IMU while they play, and decides the next
 ones. So the wheels are one period behind the decision; the simulator assumes one period of
 delay on top of that, and the gains keep a margin of seven.
+
+With the features `eyes` or `voice` the face runs on the ESP32's second core, with its own
+executor; the first core runs the same tasks as without it, and `scripts/check_face.py` checks
+that the control task knows nothing of the face ([08 Voice and eyes](../docs/08-voice-and-eyes.md)).
 
 ## The safety contract
 
