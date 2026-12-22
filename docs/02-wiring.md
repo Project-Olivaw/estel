@@ -23,7 +23,7 @@ at compile time. **It was drawn from the design and has not been wired.**
 | TX2 (D17) | 1 kOhm, then PDN_UART of both drivers | One wire for both |
 | RX2 (D16) | PDN_UART of both drivers | Directly |
 | D21, D22 | SDA, SCL of the IMU | The module has its own pull-ups |
-| D18, D19 | SDA, SCL of the two OLED eyes | Companion shell only (manual chapter F). The ESP32's second I2C controller, so the face never delays an IMU read. Right eye at 0x3D, left at 0x3C. No firmware yet; not in the diagram |
+| D18, D19 | SDA, SCL of the two OLED eyes | Lantern shell only (manual chapter F). The ESP32's second I2C controller, so the face never delays an IMU read. Right eye at 0x3D, left at 0x3C. No firmware yet; not in the diagram |
 | Left driver MS1, MS2 | GND, GND | UART address 0 |
 | Right driver MS1, MS2 | 3V3, GND | UART address 1 |
 | Each driver A1, A2 / B1, B2 | One motor coil each | Find the pairs with a multimeter: a coil reads a few ohms |

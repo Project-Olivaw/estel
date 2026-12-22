@@ -20,9 +20,10 @@ a number is a prediction it says so.
 | Frame | Printed: two side plates, three cross members, two wheels with TPU tyres, two bumpers |
 | Phone | The `olivaw-pilot` app over Bluetooth LE, unchanged |
 
-About 195 mm wide, 155 mm tall, 90 mm wheels, 1.1 kg (from the CAD, not weighed). The Companion
+About 195 mm wide, 155 mm tall, 90 mm wheels, 1.1 kg (from the CAD, not weighed). The Lantern
 shell, fitted once the bare robot balances ([manual](manual/README.md) chapter F,
-[design](design/2026-12-redesign.md)), makes it 224 mm wide, 244 mm tall and about 1.45 kg.
+[design](design/2026-12-redesign-d.md)), makes it 229 mm wide, 239 mm tall (303 mm to the antenna's
+tip) and about 1.45 kg, from the CAD.
 
 ## How it stays up
 

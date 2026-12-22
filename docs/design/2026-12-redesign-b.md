@@ -1,5 +1,8 @@
 # Péndulo redesign, stage B: the Companion, detailed
 
+> **Superseded (2026-12-21)** by the Lantern shell, [2026-12-redesign-d.md](2026-12-redesign-d.md): its
+> frame-side parts (shoulder plates, arms, neck, battery door, backpack) carry on; the outside is new.
+
 > **Name.** The robot is now E.S.T.E.L. (ESTEL; see the [README](../../README.md#name)). This page
 > was written when it was called Péndulo and is kept as written: the `pendulo-*` crates, `pendulo_sim`,
 > `uv run pendulo` and `pendulo-*.step` below are today `estel-*`, `estel_sim`, `uv run estel` and

@@ -9,12 +9,13 @@
 > on stepper motors, with the control derived on paper before it was written: a PID cascade and an
 > LQR on the same robot, and three tilt filters compared on one recording.
 
-![ESTEL with its Companion shell, drawn from the CAD](docs/manual/img/hero-shell.png)
+![ESTEL with its Lantern shell, rendered from the CAD (not built yet)](docs/manual/img/hero-shell-color.png)
 
 The robot is built twice: first the bare frame ([picture](docs/manual/img/hero.png)), which is brought
-up, balanced and measured, then the Companion shell bolted on top: a head with two OLED eyes, arms
-that are the forward parking stand, a backpack that is the backward one
-([design](docs/design/2026-12-redesign.md), manual chapter F). One value in `hardware/params.toml`
+up, balanced and measured, then the Lantern shell bolted on top: a faceted white torso with hex-lattice
+panes and an orange band, a visor head with two OLED eyes behind ice-blue lens hoods, arms with
+pauldrons that are the forward parking stand, a backpack that is the backward one
+([design](docs/design/2026-12-redesign-d.md), [print plates](hardware/print/PLATES.md), manual chapter F). One value in `hardware/params.toml`
 (`[shell] fitted`) says which of the two the gains are computed for.
 
 Part of [Project Olivaw](https://github.com/Project-Olivaw) (roadmap project P1). Formerly Péndulo:

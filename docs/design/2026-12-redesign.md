@@ -11,7 +11,9 @@ behaviour a simulator prediction; nothing was printed or weighed.
 **Decision (stage B): A, Companion**, detailed as printable parts in `hardware/cad/shell*.py`, a
 variant switched by `[shell] fitted` in `hardware/params.toml`. Body 1319 g, centre of mass 41.8 mm:
 inside the budget agreed below. What was built and what changed from the concept:
-[2026-12-redesign-b.md](2026-12-redesign-b.md). The rest of this page is stage A as it was written.
+[2026-12-redesign-b.md](2026-12-redesign-b.md). Stages C and D redrew the outside on the same budget; the
+production shell is now the Lantern ([2026-12-redesign-d.md](2026-12-redesign-d.md)). The rest of this
+page is stage A as it was written.
 
 The owner's brief: the current Péndulo looks like every self-balancing tutorial robot, a brick on two
 wheels. Make it more interesting: two wheels and a somewhat taller robot. Two references:

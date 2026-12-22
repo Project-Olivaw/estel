@@ -1,5 +1,8 @@
 # E.S.T.E.L. shell, stage C: three concepts for the owner to choose from
 
+> **Decision (2026-12-21):** A LANTERN's body with C FIELD's head and C's stencils and hazard stripe:
+> the Lantern shell, now the production shell. Stage D, `2026-12-redesign-d.md`.
+
 Stage B (the Companion shell, `2026-12-redesign-b.md`) met the budget and read as a stack of
 boxes. Stage C keeps everything stage B settled underneath (the frame, the arms as parking
 stands, the battery door, the USB path, the neck, the plates) and redraws the outside three

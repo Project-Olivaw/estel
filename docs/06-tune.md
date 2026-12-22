@@ -25,7 +25,7 @@ the drivers disabled.
 The CAD's estimates, for comparison, are in [`derivations/numbers.md`](derivations/numbers.md).
 
 The four numbers belong to the robot they were measured on: the bare frame or the frame with the
-Companion shell (`[shell] fitted` in `params.toml`). Fitting or removing the shell means measuring
+Lantern shell (`[shell] fitted` in `params.toml`). Fitting or removing the shell means measuring
 them again; the CAD's estimate for the other variant is a starting point, not a measurement.
 
 ```bash
