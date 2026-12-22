@@ -1,5 +1,10 @@
 # Péndulo redesign, stage B: the Companion, detailed
 
+> **Name.** The robot is now E.S.T.E.L. (ESTEL; see the [README](../../README.md#name)). This page
+> was written when it was called Péndulo and is kept as written: the `pendulo-*` crates, `pendulo_sim`,
+> `uv run pendulo` and `pendulo-*.step` below are today `estel-*`, `estel_sim`, `uv run estel` and
+> `estel-*.step`.
+
 December 2026. **Designed and simulated, not built.** Every mass is a CAD estimate, every behaviour a
 simulator prediction, every strength figure a simple beam estimate with assumed material numbers.
 Nothing was printed or weighed. Stage A, the three concepts and the choice: [2026-12-redesign.md](2026-12-redesign.md).

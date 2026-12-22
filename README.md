@@ -3,13 +3,13 @@
   <img src="docs/brand/olivaw-lockup-project-light.png" alt="Project Olivaw" width="300">
 </picture></a>
 
-# Péndulo
+# E.S.T.E.L.
 
-> A two-wheel robot that balances on stepper motors, with the control derived on paper before it
-> was written: a PID cascade and an LQR on the same robot, and three tilt filters compared on one
-> recording.
+> **Experimental Self-balancing Two-wheeled Electronic Lifeform.** A two-wheel robot that balances
+> on stepper motors, with the control derived on paper before it was written: a PID cascade and an
+> LQR on the same robot, and three tilt filters compared on one recording.
 
-![Péndulo with its Companion shell, drawn from the CAD](docs/manual/img/hero-shell.png)
+![ESTEL with its Companion shell, drawn from the CAD](docs/manual/img/hero-shell.png)
 
 The robot is built twice: first the bare frame ([picture](docs/manual/img/hero.png)), which is brought
 up, balanced and measured, then the Companion shell bolted on top: a head with two OLED eyes, arms
@@ -17,7 +17,8 @@ that are the forward parking stand, a backpack that is the backward one
 ([design](docs/design/2026-12-redesign.md), manual chapter F). One value in `hardware/params.toml`
 (`[shell] fitted`) says which of the two the gains are computed for.
 
-Part of [Project Olivaw](https://github.com/Project-Olivaw) (roadmap project P1).
+Part of [Project Olivaw](https://github.com/Project-Olivaw) (roadmap project P1). Formerly Péndulo:
+see [Name](#name).
 
 **Status: designed and simulated. Not built yet.** The frame has not been printed, the motors and
 drivers have not been bought, and the firmware has been compiled and tested on a computer but has
@@ -78,6 +79,14 @@ Regenerates the gains and checks they are committed, runs the simulator's tests,
 and tests the firmware, builds the ESP32 binary, rebuilds the CAD with its interference and torque
 checks, checks the links in the docs and type-checks the video. Needs uv, Rust, the esp toolchain
 (`espup`), pnpm.
+
+## Name
+
+E.S.T.E.L. stands for Experimental Self-balancing Two-wheeled Electronic Lifeform; in running text
+it is ESTEL. Estel is Tolkien's Sindarin word for hope or trust, the name Aragorn was given as a
+child, and a real Catalan word for star, which matches the stars on the Olivaw badge. The robot was
+called Péndulo until December 2026 and this repository was `pendulo`: older links, commits and the
+dated design write-ups use that name.
 
 ## Author
 

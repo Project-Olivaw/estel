@@ -1,5 +1,10 @@
 # Péndulo redesign, stage A: three bodies on the same robot
 
+> **Name.** The robot is now E.S.T.E.L. (ESTEL; see the [README](../../README.md#name)). This page
+> was written when it was called Péndulo and is kept as written: the `pendulo-*` crates, `pendulo_sim`,
+> `uv run pendulo` and `pendulo-*.step` below are today `estel-*`, `estel_sim`, `uv run estel` and
+> `estel-*.step`.
+
 December 2026. **Designed and simulated, not built.** Every mass below is a CAD estimate and every
 behaviour a simulator prediction; nothing was printed or weighed.
 

@@ -1,6 +1,6 @@
 # 00 Overview
 
-Péndulo is a two-wheel robot that stands on its wheels by driving them under its own fall. It is
+ESTEL is a two-wheel robot that stands on its wheels by driving them under its own fall. It is
 project P1 of the Olivaw roadmap: the first robot where the control is derived on paper before it
 is written.
 
