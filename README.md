@@ -31,7 +31,7 @@ value waiting for a caliper.
 
 | Path | What |
 | --- | --- |
-| [`docs/00-overview.md`](docs/00-overview.md) | Start here. The guide: [parts](docs/01-parts.md), [wiring](docs/02-wiring.md), [flash](docs/03-flash.md), [bring-up](docs/04-bring-up.md), [simulate](docs/05-simulate.md), [tune](docs/06-tune.md), [troubleshooting](docs/07-troubleshooting.md) |
+| [`docs/00-overview.md`](docs/00-overview.md) | Start here. The guide: [parts](docs/01-parts.md), [wiring](docs/02-wiring.md), [flash](docs/03-flash.md), [bring-up](docs/04-bring-up.md), [simulate](docs/05-simulate.md), [tune](docs/06-tune.md), [troubleshooting](docs/07-troubleshooting.md), [voice and eyes](docs/08-voice-and-eyes.md) |
 | [`docs/derivations/`](docs/derivations/README.md) | The maths, with worked numbers: [model](docs/derivations/01-model.md), [PID](docs/derivations/02-pid.md), [LQR](docs/derivations/03-lqr.md), [tilt filters](docs/derivations/04-tilt-filters.md), [steps](docs/derivations/05-steps.md), and the [numbers for this robot](docs/derivations/numbers.md) |
 | [`docs/manual/`](docs/manual/README.md) | Assembly manual, every step with a picture ([PDF](docs/manual/estel-assembly-manual.pdf)) |
 | [`docs/figures/`](docs/figures/figures.mjs) | Three live figures from the model: [the push](docs/manual/img/fig-balance.png), [step pulses](docs/manual/img/fig-steps.png), [the tilt filter](docs/manual/img/fig-tilt.png) |
@@ -55,6 +55,7 @@ value waiting for a caliper.
 | Sensor | GY-6500 (MPU-6500), under the battery tray |
 | Power | 3S LiPo (in transit), switch and 5 A fuse (**to buy**), MP1584EN buck for 5 V (owned) |
 | Phone | [`olivaw-pilot`](https://github.com/Project-Olivaw/olivaw-pilot) over Bluetooth LE, unchanged |
+| Face (optional) | With the Lantern shell: animated eyes on two OLEDs ([olivaw-eyes](https://github.com/Project-Olivaw/olivaw-eyes)) and a droid voice on a buzzer ([olivaw-voice](https://github.com/Project-Olivaw/olivaw-voice)), on the ESP32's second core; firmware features `eyes` and `voice`, off by default ([08](docs/08-voice-and-eyes.md)). Built, never seen or heard |
 
 ## What the simulator predicts
 
