@@ -286,30 +286,25 @@ outer_damping = 1.0
 name = "ESTEL"                  # set the same name in olivaw-pilot: Settings, Device name
 
 [shell]
-# The Companion shell (docs/design/2026-12-redesign.md): torso, head with two OLED eyes, arms that
-# are the forward parking stand, a backpack that is the backward one. It bolts on the bare frame.
+# The Lantern shell (docs/design/2026-12-redesign-d.md): concept A LANTERN's faceted body with
+# concept C FIELD's visor head. Torso, head with two OLED eyes behind lens hoods, arms that are the
+# forward parking stand, a backpack that is the backward one. It bolts on the bare frame.
 # fitted = false: build.py writes mass.toml for the bare frame (the default, roadmap rule 7: build
 # bare, bring up, identify). true: for the frame with the shell on. Every part is drawn either way.
 # After changing it: hardware/cad/cad.sh && cd sim && uv run estel codegen && uv run estel report --write
 fitted = false
-wall_mm = 1.6                   # torso and head walls (PLA+), printed as solid perimeters
+wall_mm = 1.0                   # torso, head and belly skins (PLA+): two 0.5 mm lines; the facets and ribs stiffen them
 load_wall_mm = 2.4              # backpack and the parts that take a fall (PETG)
-chamfer_mm = 7.0                # 45-degree chamfer round the crown: it prints without support
+chamfer_mm = 7.0                # 45-degree chamfer of the backpack's back edges (the skid sits on the lower one)
 panel_gap_mm = 0.4              # visible seam between two parts that meet
 fill_factor_thick = 0.8         # [measure] printed / solid mass of the arms, the neck and the shoulder plates
-# Torso: a hood over the top of the frame, open at the bottom, printed crown down
+# Torso: a faceted hood over the top of the frame, open at the bottom, printed crown down.
+# torso_x_mm and torso_y_mm are the frame's box (back face x = -41, side walls y = +-79); the prow
+# stands out to x = 46 in shell_torso.py.
 torso_x_mm = 82.0
 torso_y_mm = 158.0
 torso_z0_mm = 110.0
-torso_z1_mm = 178.0
-torso_r_mm = 8.0                # vertical edges
-torso_window_x0_mm = -28.0      # side windows: the USB plug on the left, air for the drivers on both
-torso_window_x1_mm = 18.0
-torso_window_z0_mm = 114.0
-torso_window_z1_mm = 132.0
-vent_slots = 4                  # slots in the crown over each driver
-vent_slot_mm = 3.0
-vent_slot_length_mm = 16.0
+torso_z1_mm = 184.0
 # Shoulders: a black PETG frame on each side plate, round its window, on the deck and top cross-member screws
 shoulder_x_mm = 0.0
 shoulder_z_mm = 152.0
@@ -338,12 +333,11 @@ pad_mm = 2.5                    # TPU ring round the hand, printed this much und
 pad_stretch_mm = 0.6
 counterbore_mm = 6.5
 screw_floor_mm = 4.0
-cap_mm = 2.4                    # ice-blue caps over the shoulder screws and on the elbow
 # Neck pedestal (black PETG) on the four bumper inserts, with the kill switch on top
 pedestal_x0_mm = -28.4
 pedestal_x1_mm = 14.4
 pedestal_y_mm = 26.8
-pedestal_rise_mm = 4.0          # above the torso crown
+pedestal_rise_mm = -2.0         # its roof 2 mm under the crown: the rocker stands 3 mm proud, 14.6 mm free under the chin
 pedestal_wall_mm = 1.6
 pedestal_roof_mm = 2.0          # the switch's clips catch under it (the library switch is made for a 1 to 2 mm panel)
 foot_mm = 2.4
@@ -356,32 +350,25 @@ neck_bore_mm = 12.0             # four OLED wires and their connector go down it
 neck_flange_d_mm = 30.0
 neck_flange_mm = 4.4
 neck_screw_r_mm = 9.5
-# Head: white PLA+ shell on a black chin-and-face part
-head_x0_mm = -30.0
-head_x1_mm = 26.0
-head_y_mm = 80.0
+# Head (concept C FIELD): a white faceted helmet on a black chin-and-visor part. head_x1_mm is the
+# visor's face, recessed 4.4 mm behind the helmet's front (x = 30).
+head_x0_mm = -32.0
+head_x1_mm = 25.6
+head_y_mm = 88.0
 head_z0_mm = 204.0
-head_z1_mm = 244.0
-head_r_mm = 8.0
+head_z1_mm = 238.0
 chin_mm = 2.4
-face_y_mm = 62.0
-face_z1_mm = 237.0
-face_mm = 2.0
-eye_y_mm = 16.0
-eye_z_mm = 223.0
-eye_w_mm = 24.0                 # window over the OLED's 21.7 x 10.9 mm active area
+face_mm = 1.6
+eye_y_mm = 18.0
+eye_z_mm = 221.0
+eye_w_mm = 24.0                 # window over the OLED's 21.7 x 10.9 mm active area (the module's datasheet size)
 eye_h_mm = 13.0
-eye_frame_w_mm = 30.0
-eye_frame_h_mm = 21.0
-eye_frame_mm = 1.6
+oled_hole_pitch_mm = 24.0       # [measure] the module's four M2 holes, square; boards differ (23 to 24 mm)
 oled_standoff_mm = 1.6          # face to the OLED board: the glass sits in between
 oled_addr_left = 0x3C           # the module's default; the right eye moves its address resistor to 0x3D
 oled_addr_right = 0x3D
-ear_d_mm = 18.0
-ear_mm = 3.0
-peg_d_mm = 6.0
-# Battery door (black PLA+) between the wheels at the front
-hip_mm = 1.6
+# Battery door (black PLA+) between the wheels at the front, under the white belly armour
+hip_mm = 1.2                    # the door panel; the belly armour glued on it makes the sandwich
 hip_y_mm = 138.0
 hip_z0_mm = 52.0
 hook_mm = 3.0                   # lip under the deck's edge
@@ -391,13 +378,13 @@ pack_x0_mm = -66.0
 pack_y_mm = 72.0
 pack_z0_mm = 58.0
 pack_z1_mm = 104.0
-pack_r_mm = 10.0
-skid_r_mm = 5.0
 tube_d_mm = 10.0
 # Wheel covers (orange PLA+): turn with the wheel, three M2 into the hub
 cover_mm = 1.6
-# The family mark: raised 0.6 mm on plates printed face up; change to orange at the letters
+# The family mark: raised 0.6 mm on plates printed face up; change colour at the letters
 mark_mm = 0.6
-plate_mm = 1.6
+plate_mm = 1.2                  # under the raised letters; the colour swap is at this height
+recess_mm = 0.4                 # the plates sit this deep in the 1.0 mm skin (0.6 mm stays behind them)
 name_em_mm = 12.0               # E.S.T.E.L., capitals 8.3 mm, 61 mm long
 model_em_mm = 8.7               # PROJECT OLIVAW · P1, capitals 6.1 mm, 102 mm long
+stencil_em_mm = 9.0             # the stencils E-01 (head) and P1 (backpack), concept C's

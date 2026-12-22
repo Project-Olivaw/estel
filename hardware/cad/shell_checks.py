@@ -42,6 +42,37 @@ def pack_blockers(solids):
             if n != "sh_battery_door" and _common(s, path) > 0.5]
 
 
+FINGER_MM, FINGER_W_MM = 12.0, 14.0             # design rule: a fingertip's thickness and width over the rocker
+ROCKER_MM = 5.0                                  # the library switch's rocker above the panel (olivaw_parts)
+
+
+def switch_reach(solids):
+    """The kill switch must be reachable. The rocker (15 mm along x, rocking along y) sits under the chin,
+    just ahead of the neck's cone: a finger presses its front part. Free height over the rocker's front
+    10.5 mm (to the first part above it) at least FINGER_MM, and a corridor FINGER_W_MM wide (over that
+    part and 3.5 mm beyond the rocker's front edge) at that height, clear from the rocker to outside the
+    robot, from the front, the left or the right. Returns (free height mm, {direction: clear}, problems)."""
+    from shell_dims import PED_TOP
+    from shell_head import switch_xy
+    sx, sy = switch_xy()
+    top = PED_TOP + ROCKER_MM
+    column = box(sx - 3.0, sx + 7.5, sy - 10.5, sy + 10.5, top + 0.05, top + 80.0)
+    free = 80.0
+    for _, s in solids:
+        if _common(s, column) > 0.01:
+            free = min(free, s.intersect(column).BoundingBox().zmin - top)
+    z0, z1, hw, xa = top + 0.3, top + FINGER_MM, FINGER_W_MM / 2, sx - 3.0
+    ways = {"front": box(xa, 160.0, sy - hw, sy + hw, z0, z1), "left": box(xa, xa + FINGER_W_MM, sy, 160.0, z0, z1),
+            "right": box(xa, xa + FINGER_W_MM, -160.0, sy, z0, z1)}
+    clear = {k: all(_common(s, b) <= 0.01 for _, s in solids) for k, b in ways.items()}
+    problems = []
+    if free < FINGER_MM:
+        problems.append(f"the kill switch has {free:.1f} mm over its rocker, under the {FINGER_MM} mm a fingertip needs")
+    if not any(clear.values()):
+        problems.append("no finger-wide way to the kill switch from the front or the sides")
+    return round(free, 1), clear, problems
+
+
 def wheel_blockers(solids, clear=3.0):
     r = R_WHEEL + clear
     left = cyl((0, Y_WHEEL - clear, R_WHEEL), (0, 1, 0), 2 * r, WHEEL["width_mm"] + 2 * clear)

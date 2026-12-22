@@ -1,13 +1,18 @@
-"""Neck pedestal, head, the face with the two OLED eyes, eye frames and ears."""
+"""The head's mechanics: the neck pedestal with the kill switch (stage B, unchanged), the screws that
+hold the chin and the head, the two OLED eyes' mounts, and the head-set builder that splits a faceted
+helmet into the white shell and the black chin-and-visor part. The helmet's look is shell_visor.py."""
 import math
 
 import cadquery as cq
 
+import shell_kit as kit
 from dims import BUMPER, BUMPER_SCREW_X, EPS, FAST, FRAME, Z_TOP_TOP, box, cut, cyl, union
-from shell_dims import (CH, CHIN_Z0, FACE_X0, FLANGE_Z1, GAP, HX0, HX1, HY, HZ0, HZ1, NECK_X, PED_TOP, PED_X0,
-                        PED_X1, PED_Y, S, W, insert_hole, rounded_block)
+from shell_dims import (CHIN_Z0, FACE_X0, FLANGE_Z1, GAP, HX1, HZ0, NECK_X, PED_TOP, PED_X0, PED_X1, PED_Y, S,
+                        insert_hole, rounded_block)
 
 Z = (0, 0, 1)
+BOSS_H = FAST["m3_insert_depth_mm"] + 0.6
+HEAD_SCREWS = [(6.0, 34.0), (6.0, -34.0), (-22.0, 32.0), (-22.0, -32.0)]
 
 
 def neck_screws():
@@ -17,9 +22,8 @@ def neck_screws():
 
 
 def head_screws():
-    """(x, y) of the four M3 from under the chin into the head's corner bosses (clear of the OLEDs)."""
-    y = HY - 6.0
-    return [(x, s * y) for x in (8.0, HX0 + 8.0) for s in (1, -1)]
+    """(x, y) of the four M3 from under the chin into the helmet's corner bosses (clear of the OLEDs)."""
+    return list(HEAD_SCREWS)
 
 
 def foot_screws():
@@ -61,34 +65,6 @@ def neck():
     return cut(body, *holes)
 
 
-def head():
-    """White PLA+ shell, open at the bottom and in a U at the front where the face sits. Printed open
-    side down: the crown's 45-degree chamfers need no support and its flat middle bridges. Four corner
-    bosses take inserts from below; two holes take the ears' pegs."""
-    ci = CH - W * (2 - math.sqrt(2))
-    outer = rounded_block(HX0, HX1, -HY, HY, HZ0, HZ1, S["head_r_mm"], ch=CH)
-    inner = rounded_block(HX0 + W, HX1 - W, -HY + W, HY - W, HZ0 - 1, HZ1 - W, S["head_r_mm"] - W, ch=ci)
-    body = outer.cut(inner)
-    bosses = [cyl((x, y, HZ0), Z, FAST["m3_insert_boss_mm"], FAST["m3_insert_depth_mm"] + 0.6) for x, y in head_screws()]
-    zb = HZ0 + FAST["m3_insert_depth_mm"] + 0.6
-    walls = [box(x - 2.5, x + 2.5, min(y, math.copysign(HY - W / 2, y)), max(y, math.copysign(HY - W / 2, y)), HZ0, zb)
-             for x, y in head_screws()]
-    body = union(body, *[b.intersect(outer) for b in bosses + walls])
-    fy, fz = S["face_y_mm"] / 2 + GAP / 2, S["face_z1_mm"] + GAP / 2
-    u = cq.Workplane(obj=box(HX1 - 3 * W, HX1 + 1, -fy, fy, HZ0 - 5, fz)).edges("|X").fillet(4.0).val()
-    holes = [u] + [insert_hole((x, y, HZ0), Z) for x, y in head_screws()]
-    holes += [cyl((ear_x(), s * (HY + 1), S["eye_z_mm"]), (0, -s, 0), S["peg_d_mm"] + 0.2, W + 2) for s in (1, -1)]
-    return cut(body, *holes)
-
-
-def ear_x():
-    return (HX0 + HX1) / 2
-
-
-def _eye_rect(x0, x1, y, z, w, h, r):
-    return cq.Workplane(obj=box(x0, x1, y - w / 2, y + w / 2, z - h / 2, z + h / 2)).edges("|X").fillet(r).val()
-
-
 def oled_centre(sy):
     """Centre of an OLED board (y, z): its active area is 0.4 mm above the board's centre."""
     return sy * S["eye_y_mm"], S["eye_z_mm"] - 0.4
@@ -96,47 +72,54 @@ def oled_centre(sy):
 
 def oled_holes(sy):
     y, z = oled_centre(sy)
-    return [(y + a, z + b) for a in (-12.0, 12.0) for b in (-12.0, 12.0)]
+    h = S["oled_hole_pitch_mm"] / 2
+    return [(y + a, z + b) for a in (-h, h) for b in (-h, h)]
 
 
-def face():
-    """Black PLA+: the face plate with two eye windows and the chin under the head, one part. Each OLED
-    hangs on four standoffs behind its window (M2 x 4 into pilots), glass against the plate. Printed face
-    down; the chin stands up as a wall. Three M3 x 8 hold it on the neck, four M3 x 8 hold the head on it."""
-    fy, fz1, sd = S["face_y_mm"] / 2, S["face_z1_mm"], S["oled_standoff_mm"]
-    plate = cq.Workplane(obj=box(FACE_X0, HX1, -fy, fy, HZ0 - EPS, fz1)).edges("|X and >Z").fillet(4.0).val()
-    chin = rounded_block(HX0, HX1, -HY, HY, CHIN_Z0, HZ0, S["head_r_mm"])
-    posts = [cyl((FACE_X0 + EPS, y, z), (-1, 0, 0), 4.5, sd + EPS) for sy in (1, -1) for y, z in oled_holes(sy)]
-    glass = [box(FACE_X0 - sd - 1, FACE_X0 + EPS, sy * S["eye_y_mm"] - 13.6, sy * S["eye_y_mm"] + 13.6,
-                 oled_centre(sy)[1] - 1.0 - 10.0, oled_centre(sy)[1] - 1.0 + 10.0) for sy in (1, -1)]
-    posts = [p.cut(g) for p in posts for g in glass if p.BoundingBox().ymin * g.BoundingBox().ymin > 0]   # clear of the glass
-    body = union(plate, chin, *posts)
-    ew, eh, fw, fh = S["eye_w_mm"], S["eye_h_mm"], S["eye_frame_w_mm"], S["eye_frame_h_mm"]
-    holes = []
+def head_set(planes, wall, face_cut, bottom_index=0):
+    """The helmet as two parts from one faceted hull: the white shell (open at the bottom, corner bosses
+    with inserts) and the black chin (one print with whatever of the skin lies inside `face_cut`).
+    planes[bottom_index] is the bottom (z = HZ0). Returns (head, chin)."""
+    shell = kit.hull_shell(planes, wall, open_planes=(bottom_index,))
+    head = shell.cut(_grown_box(face_cut, GAP)) if face_cut is not None else shell
+    bosses = [kit.cyl((x, y, HZ0), Z, FAST["m3_insert_boss_mm"], BOSS_H) for x, y in HEAD_SCREWS]
+    hull = kit.hull(planes)
+    head = kit.union(head, *[b.intersect(hull) for b in bosses])
+    head = head.cut(kit.compound([insert_hole((x, y, HZ0), Z) for x, y in HEAD_SCREWS]))
+    chin_planes = [(n, d) if i != bottom_index else (n, -CHIN_Z0) for i, (n, d) in enumerate(planes)]
+    chin = kit.hull(chin_planes).intersect(kit.box(-200, 200, -200, 200, CHIN_Z0, HZ0))
+    face = kit.union(shell.intersect(face_cut), chin) if face_cut is not None else chin
+    holes = [kit.cyl((NECK_X, 0, CHIN_Z0 - 1), Z, S["neck_bore_mm"], 4)]
+    holes += [kit.cyl((x, y, CHIN_Z0 - 1), Z, FAST["m3_clear_mm"], 4) for x, y in neck_screws() + HEAD_SCREWS]
+    face = face.cut(kit.compound(holes + chin_pockets()))
+    return head, face
+
+
+def chin_pockets():
+    """The chin is a honeycomb: hex cells (7 mm, 1.6 mm webs) through it, solid round the neck's bore, the
+    flange's three screws, the head's four screws and the visor's foot."""
+    keep = [(NECK_X, 0.0, S["neck_screw_r_mm"] + 3.5)] + [(x, y, 4.6) for x, y in HEAD_SCREWS]
+    pl = cq.Plane(origin=(0, 0, CHIN_Z0), xDir=(1, 0, 0), normal=(0, 0, 1))
+    x0, x1, hy = S["head_x0_mm"] + 4.0, S["head_x1_mm"] - S["face_mm"] - 3.0, S["head_y_mm"] / 2 - 5.0
+    return [kit.hex_field(pl, (x0 + x1) / 2, 0.0, x1 - x0, 2 * hy, 7.0, 1.6, S["chin_mm"], avoid=keep)]
+
+
+def _grown_box(solid, g):
+    bb = solid.BoundingBox()
+    return kit.box(bb.xmin - g, bb.xmax + g, bb.ymin - g, bb.ymax + g, bb.zmin - g, bb.zmax + g)
+
+
+def eye_windows(face):
+    """Cut the two OLED windows through the visor plate (x = FACE_X0 .. HX1) and add the four standoffs
+    behind each one (M2 pilots); each board hangs on them, glass against the plate."""
+    ew, eh, sd = S["eye_w_mm"], S["eye_h_mm"], S["oled_standoff_mm"]
+    posts, holes = [], []
     for sy in (1, -1):
         y = sy * S["eye_y_mm"]
-        holes.append(_eye_rect(FACE_X0 - 1, HX1 + 1, y, S["eye_z_mm"], ew, eh, 2.5))
-        holes.append(_eye_rect(HX1 - S["mark_mm"], HX1 + 1, y, S["eye_z_mm"], fw + 0.4, fh + 0.4, 6.2))
-        holes += [cyl((FACE_X0 - sd - EPS, y, z), (1, 0, 0), FAST["m2_pilot_mm"], sd + S["face_mm"] - 0.6) for y, z in oled_holes(sy)]
-    holes.append(cyl((NECK_X, 0, CHIN_Z0 - 1), Z, S["neck_bore_mm"], S["chin_mm"] + 2))
-    holes += [cyl((x, y, CHIN_Z0 - 1), Z, FAST["m3_clear_mm"], S["chin_mm"] + 2) for x, y in neck_screws() + head_screws()]
-    holes += [rounded_block(2.0, FACE_X0 - 3.0, -HY + 8.0, HY - 8.0, CHIN_Z0 - 1, HZ0 + 1, 4.0)]
-    holes += [rounded_block(HX0 + 3.0, NECK_X - 12.0, s * 8.0 if s > 0 else -HY + 4.0, HY - 4.0 if s > 0 else -8.0,
-                            CHIN_Z0 - 1, HZ0 + 1, 3.0) for s in (1, -1)]
-    return cut(body, *holes)
-
-
-def eye_frame(sy):
-    """Orange PLA+ ring round an eye window, glued into the face's 0.6 mm recess (stands 1.0 mm proud)."""
-    y, z, x0 = sy * S["eye_y_mm"], S["eye_z_mm"], HX1 - S["mark_mm"]
-    ring = _eye_rect(x0, x0 + S["eye_frame_mm"], y, z, S["eye_frame_w_mm"], S["eye_frame_h_mm"], 6.0)
-    return ring.cut(_eye_rect(x0 - 1, x0 + 3, y, z, S["eye_w_mm"] + 0.4, S["eye_h_mm"] + 0.4, 2.7))
-
-
-def ear(sy):
-    """Ice-blue cap on the side of the head, a peg glued into the head's hole."""
-    y = sy * HY
-    disc = cyl((ear_x(), y, S["eye_z_mm"]), (0, sy, 0), S["ear_d_mm"], S["ear_mm"])
-    disc = cq.Workplane(obj=disc).faces(">Y" if sy > 0 else "<Y").edges().chamfer(1.0).val()
-    peg = cyl((ear_x(), y + sy * EPS, S["eye_z_mm"]), (0, -sy, 0), S["peg_d_mm"], 3.0)
-    return union(disc, peg)
+        holes.append(cq.Workplane(obj=kit.box(FACE_X0 - 1, HX1 + 8, y - ew / 2, y + ew / 2, S["eye_z_mm"] - eh / 2,
+                                              S["eye_z_mm"] + eh / 2)).edges("|X").fillet(2.5).val())
+        glass = kit.box(FACE_X0 - sd - 1, FACE_X0 + 0.02, y - 13.6, y + 13.6, oled_centre(sy)[1] - 11.0, oled_centre(sy)[1] + 9.0)
+        for py, pz in oled_holes(sy):
+            posts.append(kit.cyl((FACE_X0 + 0.01, py, pz), (-1, 0, 0), 4.5, sd + 0.01).cut(glass))
+            holes.append(kit.cyl((FACE_X0 - sd - 0.01, py, pz), (1, 0, 0), FAST["m2_pilot_mm"], sd + S["face_mm"] - 0.6))
+    return kit.union(face, *posts).cut(kit.compound(holes))

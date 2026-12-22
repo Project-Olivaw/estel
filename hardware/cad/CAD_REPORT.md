@@ -57,7 +57,9 @@ Overlaps allowed on purpose:
 - a heat-set insert melted into a shell part.
 - an M2 screw in its pilot hole or through a board.
 - the arm's flange presses the torso wall 0.1 mm on to the shoulder boss.
-- the cap's pegs are a press fit in the arm's counterbores.
+- a self-tapping M2 in its pilot hole in a shell part.
+- the split loom is soft: it is pushed through its grommet hole.
+- the TPU whip is pressed into its socket, the tip glued on.
 
 ## Bought parts
 
@@ -72,41 +74,59 @@ Where a library part and this frame disagree, the frame was kept:
 - ESP32 DevKit V1 and TMC2209: the library draws male headers with a 2.5 mm plastic spacer under the board; the project's 8.5 mm female headers are boxes under the same board, so pins and spacer sit inside them. The real stack is a little taller [measure].
 - M3 heat-set inserts: drawn at their 4.6 mm outer size in the project's 4.0 mm holes, as melted in.
 
-## The shell (Companion)
+## The shell (Lantern: concept A's body, concept C's head)
 
-`[shell] fitted = false` in `params.toml`: `mass.toml` describes the bare frame. The shell's parts are in `step/shell/` and `stl/shell/`, the robot with the shell in `estel-shell-assembly.step`. Build bare first, bring it up and identify it; then fit the shell, set `fitted = true`, regenerate, and identify again (`docs/design/2026-12-redesign.md`).
+`[shell] fitted = false` in `params.toml`: `mass.toml` describes the bare frame. The shell's parts are in `step/shell/` and `stl/shell/`, the robot with the shell in `estel-shell-assembly.step`. Build bare first, bring it up and identify it; then fit the shell, set `fitted = true`, regenerate, and identify again (`docs/design/2026-12-redesign-d.md`). Every STL lies in its print orientation; `hardware/print/` groups them by colour (`hardware/print/make.py`).
 
 | Part | Qty | Size as printed (mm) | Mass each (g) | Spool | Orientation |
 | --- | --- | --- | --- | --- | --- |
-| torso | 1 | 82.0 x 158.0 x 68.0 | 71 | white PLA+ | crown down; the side windows bridge 46 mm, the shoulder holes print as arches; no support |
-| battery_door | 1 | 57.6 x 138.0 x 9.8 | 15 | black PLA+ | outer face down, lips up |
-| backpack | 1 | 46.0 x 72.0 x 27.8 | 26 | white PETG | back face down, open side up |
-| skid | 1 | 9.0 x 52.0 x 8.0 | 2 | black TPU 95A | flat, pegs up |
-| shoulder_plate | 2 | 76.0 x 64.0 x 7.0 | 12 | black PETG | plate face down, bosses up |
-| arm | 2 | 85.0 x 113.0 x 37.1 | 28 | white PETG | outer face down, tenon up; the flange overhangs 3 mm; no support |
-| hand_pad | 2 | 26.1 x 26.3 x 7.6 | 1 | black TPU 95A | on its side; 0.6 mm under size |
-| shoulder_cap | 2 | 27.6 x 26.0 x 5.4 | 2 | ice blue PLA | cap face down, pegs up |
-| elbow_cap | 2 | 14.0 x 14.0 x 2.4 | 0 | ice blue PLA | flat |
-| wheel_cover | 2 | 74.2 x 74.2 x 7.0 | 10 | orange PLA+ | outer face down; turns with the wheel |
-| neck | 1 | 71.0 x 80.0 x 49.6 | 17 | black PETG | foot down; the pedestal's roof bridges 23 mm |
-| head | 1 | 56.0 x 80.0 x 40.0 | 24 | white PLA+ | crown down; 45 degree chamfers, no support |
-| face | 1 | 35.4 x 80.0 x 56.0 | 12 | black PLA+ | face down, chin standing up |
-| eye_frame | 2 | 21.0 x 30.0 x 1.6 | 1 | orange PLA+ | flat |
-| ear | 2 | 18.0 x 18.0 x 6.0 | 1 | ice blue PLA | cap face down, peg up |
-| name_plate | 1 | 71.1 x 15.4 x 2.2 | 2 | black PLA+, orange from 1.6 mm | face up; pause at 1.6 mm, orange for the letters |
-| model_plate | 1 | 111.7 x 13.1 x 2.2 | 3 | black PLA+, orange from 1.6 mm | face up; pause at 1.6 mm, orange for the letters |
+| shoulder_plate | 2 | 76.0 x 64.0 x 7.0 | 11.6 | black PETG | plate face down, bosses up |
+| arm | 2 | 85.0 x 113.0 x 37.1 | 27.5 | white PETG | outer face down, tenon up; the flange overhangs 3 mm; no support |
+| hand_pad | 2 | 26.1 x 26.3 x 7.6 | 1.1 | black TPU 95A | on its side; 0.6 mm under size, stretched on |
+| skid | 1 | 9.0 x 52.0 x 8.0 | 2.0 | black TPU 95A | flat, pegs up |
+| neck | 1 | 71.0 x 80.0 x 49.6 | 17.5 | black PETG | foot down; the pedestal's roof bridges 23 mm |
+| torso | 1 | 87.0 x 158.0 x 74.0 | 43.8 | white PLA+ | crown down; 45-degree facets, the windows bridge; no support |
+| name_plate | 1 | 71.1 x 15.4 x 1.8 | 1.8 | black PLA+, orange from 1.2 mm | face up; pause at 1.2 mm, orange for the letters |
+| model_plate | 1 | 111.7 x 13.1 x 1.8 | 2.4 | black PLA+, orange from 1.2 mm | face up; pause at 1.2 mm, orange for the letters |
+| band_chest | 1 | 75.2 x 16.0 x 27.8 | 1.7 | orange PLA+ | prow leg down; the hood leg rises at 45 degrees |
+| band_crown | 1 | 51.8 x 16.0 x 1.2 | 1.2 | orange PLA+ | flat, crown face down |
+| band_back | 1 | 75.2 x 16.0 x 8.8 | 1.5 | orange PLA+ | back leg down; the crown leg rises at 45 degrees |
+| window_bezel | 2 | 46.5 x 20.0 x 1.4 | 0.5 | ice blue PLA | flat, chamfer up |
+| belly | 1 | 52.4 x 124.0 x 4.7 | 7.2 | white PLA+ | front face down, open side up; 45-degree facets |
+| belly_band | 1 | 52.0 x 16.0 x 4.1 | 0.8 | orange PLA+ | front face down |
+| hazard | 1 | 9.2 x 46.0 x 1.8 | 0.7 | black PLA+, yellow from 1.2 mm | face up; pause at 1.2 mm, yellow for the stripes |
+| battery_door | 1 | 57.6 x 138.0 x 9.8 | 9.3 | black PLA+ | outer face down, lips up; a window behind the belly's grille |
+| backpack | 1 | 46.0 x 72.0 x 27.8 | 23.8 | white PETG | back face down, open side up |
+| stencil_p1 | 1 | 10.2 x 15.4 x 1.8 | 0.3 | white PLA+, black from 1.2 mm | face up; pause at 1.2 mm, black for the letters |
+| fender | 2 | 94.3 x 52.6 x 19.0 | 4.6 | white PLA+ | bracket face down; the arch rises straight |
+| wheel_cover | 2 | 74.2 x 74.2 x 7.0 | 8.0 | orange PLA+ | outer face down; turns with the wheel |
+| pauldron | 2 | 40.0 x 53.0 x 2.0 | 2.7 | orange PLA+ | outer face down, pocket up |
+| elbow_joint | 2 | 26.0 x 26.0 x 2.4 | 1.5 | black PLA+ | outer face down |
+| elbow_cap | 2 | 9.9 x 9.9 x 1.6 | 0.1 | ice blue PLA | flat, chamfer down |
+| forearm | 2 | 26.3 x 26.0 x 2.4 | 0.7 | black PLA+ | base down, ribs up |
+| head | 1 | 62.0 x 88.0 x 34.0 | 16.6 | white PLA+ | crown down; the visor slot is one 69 mm bridge; no support |
+| visor | 1 | 61.6 x 88.0 x 33.2 | 15.8 | black PLA+ | chin down; the tray stands up from it |
+| head_band | 1 | 62.4 x 16.0 x 5.0 | 1.3 | orange PLA+ | crown face down |
+| lens_hood | 2 | 20.0 x 29.6 x 5.0 | 1.5 | ice blue PLA | front face down |
+| voice_box | 1 | 41.0 x 22.0 x 38.9 | 7.8 | black PLA+ | inner face down; the outer face bridges 23 mm; back cavity 17.1 cm3 (optional) (optional, not in the mass model) |
+| lens_pod | 1 | 14.0 x 15.0 x 15.5 | 1.4 | black PLA+ | bracket face down |
+| lens_ring | 1 | 11.0 x 11.0 x 1.4 | 0.1 | ice blue PLA | flat, chamfer up |
+| antenna_socket | 1 | 8.0 x 8.0 x 4.0 | 0.2 | black PLA+ | flat, chamfer up |
+| antenna | 1 | 3.2 x 3.2 x 62.0 | 0.4 | black TPU 95A | standing; flexible, it survives the falls |
+| antenna_tip | 1 | 4.5 x 4.5 x 4.5 | 0.1 | red PETG | flat; glued on the whip |
+| stencil_e01 | 1 | 26.0 x 10.3 x 1.8 | 0.4 | white PLA+, black from 1.2 mm | face up; pause at 1.2 mm, black for the letters |
 
-Filament: 95 g white PLA+, 27 g black PLA+, 81 g white PETG, 4 g black TPU 95A, 41 g black PETG, 7 g ice blue PLA, 21 g orange PLA+, 5 g black PLA+, orange from 1.6 mm.
+45 printed pieces, 270 g. Filament: 41 g black PETG, 79 g white PETG, 4 g black TPU 95A, 77 g white PLA+, 4 g black PLA+, orange from 1.2 mm, 28 g orange PLA+, 4 g ice blue PLA, 1 g black PLA+, yellow from 1.2 mm, 31 g black PLA+, 1 g white PLA+, black from 1.2 mm, 0 g red PETG. The optional voice box (olivaw-voice) adds 8 g printed, outside the mass model.
 
 | Quantity | Bare frame | With the shell |
 | --- | --- | --- |
-| Body (everything that tilts) | 1056 g | 1319 g |
-| Wheels with what turns with them | 111 g | 133 g |
-| Centre of mass above the axle, l | 26.8 mm | 41.8 mm |
-| Static lean | -0.33 degrees | 0.16 degrees |
-| Body inertia about the axle, J | 2.381e-03 kg m2 | 6.096e-03 kg m2 |
+| Body (everything that tilts) | 1056 g | 1320 g |
+| Wheels with what turns with them | 111 g | 129 g |
+| Centre of mass above the axle, l | 26.8 mm | 41.2 mm |
+| Static lean | -0.33 degrees | -0.36 degrees |
+| Body inertia about the axle, J | 2.381e-03 kg m2 | 5.948e-03 kg m2 |
 | Torque per motor at 5.0 m/s2 | | 0.173 of 0.189 N m (92 %) |
-| Shell hardware in the mass model (screws, inserts, OLEDs, switch, wires) | | 48 g |
+| Shell hardware in the mass model (screws, inserts, OLEDs, switch, wires, split loom) | | 56 g |
 
 Budget (`docs/design/2026-12-redesign.md`): body at most 1320 g, centre of mass at most 42 mm above the axle: met.
 
@@ -116,12 +136,12 @@ Budget (`docs/design/2026-12-redesign.md`): body at most 1320 g, centre of mass 
 | --- | --- | --- |
 | Rest angle (motors cut at 45.0 degrees) | 56.8 degrees | 53.7 degrees |
 | The stand's own part (arm, backpack) would touch at | 58.6 degrees | 57.6 degrees |
-| Next other part that would touch | 91.4 degrees | 91.4 degrees |
+| Next other part that would touch | 85.1 degrees | 65.3 degrees |
 | Stand above the floor at 15 degrees of tilt | 41.7 mm | 39.7 mm |
-| Stays parked (ratio, under the limit) | 0.7 of 1.1 | 0.64 of 1.1 |
-| Energy of the fall from upright | 0.245 J | 0.221 J |
+| Stays parked (ratio, under the limit) | 0.69 of 1.1 | 0.63 of 1.1 |
+| Energy of the fall from upright | 0.241 J | 0.217 J |
 
-Standing up again from the stand would need 0.436 N m of gravity moment: not designed.
+Standing up again from the stand would need 0.429 N m of gravity moment: not designed.
 
 ### The arm root under a forward fall (simple beam estimate)
 
@@ -129,22 +149,24 @@ All the fall's energy goes into the two arms bending as curved cantilevers from 
 
 | | White PETG (chosen) | Orange PLA+ |
 | --- | --- | --- |
-| Peak force per hand | 259 N | 279 N |
-| Upper bound, pad rigid too: force, highest stress | 397 N, 25.0 MPa | 486 N, 30.7 MPa |
+| Peak force per hand | 257 N | 277 N |
+| Upper bound, pad rigid too: force, highest stress | 394 N, 24.9 MPa | 482 N, 30.4 MPa |
 | Hand deflection along the force | 0.4 mm | 0.29 mm |
-| Root (hub edge): lever, moment, stress | 29.3 mm, 7.57 N m, 16.3 MPa | 29.3 mm, 8.17 N m, 17.6 MPa |
-| Highest stress (at x, z = (5.3, 136.9), lever 29.3 mm) | 16.3 MPa | 17.6 MPa |
+| Root (hub edge): lever, moment, stress | 29.3 mm, 7.51 N m, 16.2 MPa | 29.3 mm, 8.11 N m, 17.5 MPa |
+| Highest stress (at x, z = (5.3, 136.9), lever 29.3 mm) | 16.2 MPa | 17.5 MPa |
 | Assumed strength of a print, layer plane `[measure]` | 35.0 MPa | 40.0 MPa |
-| Safety factor | 2.1 | 2.3 |
-| Tenon bearing pressure in the shoulder boss | 13.0 MPa | 14.1 MPa |
-| Floor friction 0.6 `[measure]`, worse direction: force, lever, stress | 115 N, 71.9 mm, 17.9 MPa | 137 N, 71.9 mm, 21.3 MPa |
+| Safety factor | 2.2 | 2.3 |
+| Tenon bearing pressure in the shoulder boss | 12.9 MPa | 14.0 MPa |
+| Floor friction 0.6 `[measure]`, worse direction: force, lever, stress | 114 N, 71.9 mm, 17.7 MPa | 136 N, 71.9 mm, 21.1 MPa |
 | Safety factor with that friction | 2.0 | 1.9 |
 
 ### Shell checks
 
-- 84 more components; 185 close pairs with them intersected: none overlaps by more than 0.5 mm3, apart from the allowed overlaps above.
+- 130 more components; 224 close pairs with them intersected: none overlaps by more than 0.5 mm3, apart from the allowed overlaps above.
 - Every shell part fits the bed in its print orientation, at most 220 mm tall.
 - A straight micro-USB plug leaves the ESP32 through the side plate, the shoulder plate, the torso and past the arm.
 - The pack slides out to the front once the battery door is off; nothing else is in its way.
 - No body part comes within 3 mm of the wheels' swept volume.
+- The kill switch: 14.6 mm free over the rocker (a fingertip needs 12); a 14 mm finger reaches it from front, left, right (blocked: none).
+- Lettering: every stroke and full stop of the two plates and the two stencils is 0.8 mm or more; the plates fit their flat faces.
 - The stands stop both falls after the motors are cut and before anything else touches; the robot stays on them.

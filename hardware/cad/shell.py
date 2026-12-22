@@ -1,7 +1,11 @@
-"""The Companion shell as a whole: which parts, where, how they print, the hardware that holds them,
-and what of the bare frame they replace. build.py calls parts(), placed(), hardware() and DROP.
+"""The Lantern shell as a whole (docs/design/2026-12-redesign-d.md): concept A LANTERN's body with
+concept C FIELD's head. Which parts, where, in which colour, how they print, the hardware that holds
+them, and what of the bare frame they replace. shell_build.py calls parts(), instances(), hardware()
+and DROP.
 
-Instance names start with sh_ (printed shell parts); screws and inserts keep the makerkit prefixes.
+A part is a dict (spec()): the solid placed on the robot (left side for a mirrored pair), the solid as
+it lies on the bed, colour, spool, material, quantity, how it prints. Instance names start with sh_;
+screws and inserts keep the makerkit prefixes.
 """
 import math
 
@@ -9,10 +13,16 @@ import cadquery as cq
 
 import bought
 import olivaw_parts as op
+import shell_armour as armour
 import shell_body as body
 import shell_head as hd
+import shell_kit as kit
 import shell_limbs as limbs
+import shell_lower as lower
 import shell_marks as marks
+import shell_torso as torso
+import shell_trim as trim
+import shell_visor as visor
 from dims import ELEC, R_WHEEL, WHEEL, Y_OUT, Y_WHEEL, Z_TOP_TOP, mirror_y
 from frame import door_boss_y, door_boss_z
 from shell_dims import (CHIN_Z0, FACE_X0, FLANGE_Z1, HIP_X1, HZ0, NECK_X, PACK_X1, PED_TOP, S, TX, Y_BOSS, oriented)
@@ -24,8 +34,19 @@ ORIGIN, XA = cq.Vector(0, 0, 0), cq.Vector(1, 0, 0)
 # (M3 x 16 through the shoulder plates instead).
 DROP = ("bumper_", "scr8_bumper", "wsh_bumper", "blk_switch", "ref_switch", "scr10_deck_", "scr10_top_")
 
+SPOOL = {"white": "white PLA+", "orange": "orange PLA+", "black": "black PLA+", "ice": "ice blue PLA",
+         "tpu": "black TPU 95A", "red": "red PETG", "yellow": "yellow PLA"}
 
-TWO_TONE = {}   # instance -> (base, letters): the assembly STEP draws the plates in two colours
+
+def spec(solid, color, how, flat=None, material="PLA", qty=1, fill=1.0, group="body", mirror=False, spool=None,
+         show=None, inst=None, optional=False, bought_=False, swap=None):
+    """One part. flat: the part as it lies on the bed (None: as placed). mirror: a left part whose right
+    twin is its mirror image (instances _L and _R; qty 2). show: [(suffix, solid, colour)] for a part
+    printed in two colours with a layer swap (drawn so; the mass uses `solid`); swap: the height of the
+    swap above the bed, mm. optional: drawn and checked, not in the mass model. bought_: not printed."""
+    return dict(solid=solid, color=color, material=material, how=how, flat=flat if flat is not None else solid,
+                qty=2 if mirror else qty, fill=fill, group=group, mirror=mirror, spool=spool or SPOOL[color],
+                show=show, inst=inst, optional=optional, bought=bought_, swap=swap)
 
 
 def on_axle(local, side):
@@ -41,59 +62,117 @@ def _insert_pic(name, mouth, into):
     return (name, op.get("m3_insert", detail="simple"), op.loc(*mouth, **rot))
 
 
-def parts():
-    """name -> dict(solid placed left/front, flat, material, spool, qty, how, fill, group)."""
-    thick, tpu = S["fill_factor_thick"], 0.9
-    t, arm, sp = body.torso(), limbs.arm(), limbs.shoulder_plate()
-    door, pack, (skid, skid_flat) = body.battery_door(), body.backpack(), body.skid()
-    cover = limbs.wheel_cover_local()
-    nm, nm_flat, _, _, nm_two = marks.plate("name", TX, body.mark_z())
-    md, md_flat, _, _, md_two = marks.plate("model", -TX, body.mark_z())
-    P = {}
-
-    def add(name, solid, flat, material, spool, qty, how, fill=1.0, group="body"):
-        P[name] = dict(solid=solid, flat=flat, material=material, spool=spool, qty=qty, how=how, fill=fill, group=group)
-    add("torso", t, oriented(t, (0, 0, 1)), "PLA", "white PLA+", 1, "crown down; the side windows bridge 46 mm, the shoulder holes print as arches; no support")
-    add("battery_door", door, oriented(door, (1, 0, 0)), "PLA", "black PLA+", 1, "outer face down, lips up")
-    add("backpack", pack, oriented(pack, (-1, 0, 0)), "PETG", "white PETG", 1, "back face down, open side up")
-    add("skid", skid, skid_flat, "TPU", "black TPU 95A", 1, "flat, pegs up", fill=tpu)
-    add("shoulder_plate", sp, oriented(sp, (0, -1, 0)), "PETG", "black PETG", 2, "plate face down, bosses up", fill=thick)
-    add("arm", arm, oriented(arm, (0, 1, 0)), "PETG", "white PETG", 2, "outer face down, tenon up; the flange overhangs 3 mm; no support", fill=thick)
-    pad, pad_flat = limbs.hand_pad(), limbs.hand_pad(printed=True)
-    add("hand_pad", pad, oriented(pad_flat, (0, 1, 0)), "TPU", "black TPU 95A", 2, "on its side; 0.6 mm under size", fill=tpu)
-    sc, ec = limbs.shoulder_cap(), limbs.elbow_cap()
-    add("shoulder_cap", sc, oriented(sc, (0, 1, 0)), "PLA", "ice blue PLA", 2, "cap face down, pegs up")
-    add("elbow_cap", ec, oriented(ec, (0, 1, 0)), "PLA", "ice blue PLA", 2, "flat")
-    add("wheel_cover", on_axle(cover, "L"), oriented(cover, (0, 0, 1)), "PLA", "orange PLA+", 2,
-        "outer face down; turns with the wheel", group="wheel")
+def kept():
+    """Stage B's parts, unchanged: the shoulder plates, the arms (the forward stand), the hand pads, the
+    backpack's skid and the neck with the kill switch."""
+    thick = S["fill_factor_thick"]
+    sp, arm = limbs.shoulder_plate(), limbs.arm()
+    skid, skid_flat = body.skid()
     n = hd.neck()
-    add("neck", n, n, "PETG", "black PETG", 1, "foot down; the pedestal's roof bridges 23 mm", fill=thick)
-    h, f = hd.head(), hd.face()
-    add("head", h, oriented(h, (0, 0, 1)), "PLA", "white PLA+", 1, "crown down; 45 degree chamfers, no support")
-    add("face", f, oriented(f, (1, 0, 0)), "PLA", "black PLA+", 1, "face down, chin standing up")
-    ef = hd.eye_frame(1)
-    add("eye_frame", ef, oriented(ef, (1, 0, 0)), "PLA", "orange PLA+", 2, "flat")
-    e = hd.ear(1)
-    add("ear", e, oriented(e, (0, 1, 0)), "PLA", "ice blue PLA", 2, "cap face down, peg up")
-    TWO_TONE["sh_name_plate"], TWO_TONE["sh_model_plate"] = nm_two, md_two
-    add("name_plate", nm, nm_flat, "PLA", "black PLA+, orange from 1.6 mm", 1, "face up; pause at 1.6 mm, orange for the letters")
-    add("model_plate", md, md_flat, "PLA", "black PLA+, orange from 1.6 mm", 1, "face up; pause at 1.6 mm, orange for the letters")
+    return {
+        "shoulder_plate": spec(sp, "black", "plate face down, bosses up", oriented(sp, (0, -1, 0)), "PETG", fill=thick,
+                               mirror=True, spool="black PETG"),
+        "arm": spec(arm, "white", "outer face down, tenon up; the flange overhangs 3 mm; no support", oriented(arm, (0, 1, 0)),
+                    "PETG", fill=thick, mirror=True, spool="white PETG"),
+        "hand_pad": spec(limbs.hand_pad(), "tpu", "on its side; 0.6 mm under size, stretched on",
+                         oriented(limbs.hand_pad(printed=True), (0, 1, 0)), "TPU", fill=0.9, mirror=True),
+        "skid": spec(skid, "tpu", "flat, pegs up", skid_flat, "TPU", fill=0.9),
+        "neck": spec(n, "black", "foot down; the pedestal's roof bridges 23 mm", n, "PETG", fill=thick, spool="black PETG"),
+    }
+
+
+def parts():
+    """name -> spec, for every part of the shell."""
+    P = kept()
+    recesses = [marks.recess("name", torso.PROW, torso.NAME_Z), marks.recess("model", -TX, torso.MODEL_Z)]
+    t = torso.torso(recesses)
+    P["torso"] = spec(t, "white", "crown down; 45-degree facets, the windows bridge; no support", oriented(t, (0, 0, 1)))
+    for which, xf, z in (("name", torso.PROW, torso.NAME_Z), ("model", -TX, torso.MODEL_Z)):
+        solid, flat, _, _, (base_, letters) = marks.plate(which, xf, z)
+        P[f"{which}_plate"] = spec(solid, "black", "face up; pause at 1.2 mm, orange for the letters", flat,
+                                   spool="black PLA+, orange from 1.2 mm", swap=1.2,
+                                   show=[("", base_, "black"), ("_letters", letters, "orange")])
+    chest, crown, back, belly_band = torso.band(recesses, lower.belly_planes(), lower.belly_holes())
+    P["band_chest"] = spec(chest, "orange", "prow leg down; the hood leg rises at 45 degrees", oriented(chest, (1, 0, 0)))
+    P["band_crown"] = spec(crown, "orange", "flat, crown face down", oriented(crown, (0, 0, 1)))
+    P["band_back"] = spec(back, "orange", "back leg down; the crown leg rises at 45 degrees", oriented(back, (-1, 0, 0)))
+    bz = torso.window_bezel()
+    P["window_bezel"] = spec(bz, "ice", "flat, chamfer up", oriented(bz, (0, -1, 0)), mirror=True)
+    b = lower.belly()
+    P["belly"] = spec(b, "white", "front face down, open side up; 45-degree facets", oriented(b, (1, 0, 0)))
+    P["belly_band"] = spec(belly_band, "orange", "front face down", oriented(belly_band, (1, 0, 0)))
+    hz, hz_base, hz_bars = lower.hazard()
+    P["hazard"] = spec(hz, "black", "face up; pause at 1.2 mm, yellow for the stripes", oriented(hz, (-1, 0, 0)),
+                       spool="black PLA+, yellow from 1.2 mm", swap=1.2,
+                       show=[("", hz_base, "black"), ("_stripes", hz_bars, "yellow")])
+    door = trim.battery_door([kit.box(30, 50, -56, 56, 71, 99)])
+    P["battery_door"] = spec(door, "black", "outer face down, lips up; a window behind the belly's grille", oriented(door, (1, 0, 0)))
+    pack = lower.backpack()
+    P["backpack"] = spec(pack, "white", "back face down, open side up", oriented(pack, (-1, 0, 0)), "PETG", spool="white PETG")
+    st, st_base, st_letters, _ = lower.stencil()
+    P["stencil_p1"] = spec(st, "white", "face up; pause at 1.2 mm, black for the letters", oriented(st, (1, 0, 0)),
+                           spool="white PLA+, black from 1.2 mm", swap=1.2,
+                           show=[("", st_base, "white"), ("_letters", st_letters, "black")])
+    f = lower.fender()
+    P["fender"] = spec(f, "white", "bracket face down; the arch rises straight", oriented(f, (0, -1, 0)), mirror=True)
+    cover = lower.wheel_cover()
+    P["wheel_cover"] = spec(on_axle(cover, "L"), "orange", "outer face down; turns with the wheel", oriented(cover, (0, 0, 1)),
+                            group="wheel", mirror=True)
+    pd, _ = armour.pauldron()
+    P["pauldron"] = spec(pd, "orange", "outer face down, pocket up", oriented(pd, (0, 1, 0)), mirror=True)
+    d, cap, _ = armour.elbow_joint()
+    P["elbow_joint"] = spec(d, "black", "outer face down", oriented(d, (0, 1, 0)), mirror=True)
+    P["elbow_cap"] = spec(cap, "ice", "flat, chamfer down", oriented(cap, (0, 1, 0)), mirror=True)
+    fa = armour.forearm()
+    P["forearm"] = spec(fa, "black", "base down, ribs up", oriented(fa, (0, -1, 0)), mirror=True)
+    P.update(head_parts())
+    sl = kit.sleeve(visor.sleeve_path(torso.GROMMET, S["torso_z1_mm"]), 8.0)
+    P["sleeve"] = spec(sl, "tpu", "bought: 8 mm split loom, 25 cm", material="TPU", fill=0.45, inst="sh_sleeve",
+                       spool="8 mm split loom (bought), 25 cm", bought_=True)
     return P
 
 
-def placed(P):
-    """(part, instance, solid) for every printed shell copy on the robot."""
-    s = {k: v["solid"] for k, v in P.items()}
-    out = [("torso", "sh_torso", s["torso"]), ("battery_door", "sh_battery_door", s["battery_door"]),
-           ("backpack", "sh_backpack", s["backpack"]),
-           ("skid", "sh_skid", s["skid"]), ("neck", "sh_neck", s["neck"]), ("head", "sh_head", s["head"]),
-           ("face", "sh_face", s["face"]), ("name_plate", "sh_name_plate", s["name_plate"]),
-           ("model_plate", "sh_model_plate", s["model_plate"]),
-           ("eye_frame", "sh_eye_frame_L", s["eye_frame"]), ("eye_frame", "sh_eye_frame_R", mirror_y(s["eye_frame"])),
-           ("ear", "sh_ear_L", s["ear"]), ("ear", "sh_ear_R", mirror_y(s["ear"]))]
-    for part in ("shoulder_plate", "arm", "hand_pad", "shoulder_cap", "elbow_cap", "wheel_cover"):
-        out += [(part, f"sh_{part}_L", s[part]), (part, f"sh_{part}_R", mirror_y(s[part]))]
+def head_parts():
+    P = {}
+    h, face, band = visor.head()
+    P["head"] = spec(h, "white", "crown down; the visor slot is one 69 mm bridge; no support", oriented(h, (0, 0, 1)))
+    P["visor"] = spec(face, "black", "chin down; the tray stands up from it")
+    P["head_band"] = spec(band, "orange", "crown face down", oriented(band, (0, 0, 1)))
+    lh = visor.lens_hood()
+    P["lens_hood"] = spec(lh, "ice", "front face down", oriented(lh, (1, 0, 0)), mirror=True)
+    vb, cav = visor.voice_box()
+    P["voice_box"] = spec(vb, "black", f"inner face down; the outer face bridges 23 mm; back cavity {cav} cm3 (optional)",
+                          oriented(vb, (0, 1, 0)), optional=True)
+    pod, ring = visor.sensor_pod()
+    P["lens_pod"] = spec(pod, "black", "bracket face down", oriented(pod, (0, -1, 0)))
+    P["lens_ring"] = spec(ring, "ice", "flat, chamfer up", oriented(ring, (-1, 0, 0)))
+    sock, whip, tip = visor.antenna()
+    upright = trim.antenna((0, 0, 0), (0, 0, 1), 62.0)[1]
+    P["antenna_socket"] = spec(sock, "black", "flat, chamfer up")
+    P["antenna"] = spec(whip, "tpu", "standing; flexible, it survives the falls", upright, "TPU")
+    P["antenna_tip"] = spec(tip, "red", "flat; glued on the whip", material="PETG", spool="red PETG")
+    st, st_base, st_letters, _ = visor.stencil()
+    P["stencil_e01"] = spec(st, "white", "face up; pause at 1.2 mm, black for the letters", oriented(st, (0, -1, 0)),
+                            spool="white PLA+, black from 1.2 mm", swap=1.2,
+                            show=[("", st_base, "white"), ("_letters", st_letters, "black")])
+    return P
+
+
+def instances(P):
+    """(part, instance, placed solid, mirrored) for every copy on the robot."""
+    out = []
+    for name, sp in P.items():
+        inst = sp["inst"] or f"sh_{name}"
+        if sp["mirror"]:
+            out += [(name, inst + "_L", sp["solid"], False), (name, inst + "_R", kit.mirror_y(sp["solid"]), True)]
+        else:
+            out.append((name, inst, sp["solid"], False))
     return out
+
+
+def two_tone(P):
+    """instance -> [(suffix, solid, colour)] for the parts printed in two colours (the assembly draws them so)."""
+    return {(sp["inst"] or f"sh_{n}"): sp["show"] for n, sp in P.items() if sp["show"]}
 
 
 def hardware():
@@ -132,7 +211,7 @@ def hardware():
             items.append(bought.insert(f"ins_door_{end}_{i}", mouth, (-sx, 0, 0)))
             pics.append(_insert_pic(f"ins_door_{end}_{i}", mouth, (-sx, 0, 0)))
     for i, y in enumerate((door_boss_y(), -door_boss_y()), 1):
-        items.append(bought.screw(f"scr8_door_{i}", (HIP_X1, y, door_boss_z()), (1, 0, 0), 8))
+        items.append(bought.screw(f"scr8_door_{i}", (HIP_X1 + body.PAD_MM, y, door_boss_z()), (1, 0, 0), 8))
         items.append(bought.screw(f"scr10_pack_{i}", (PACK_X1 - S["screw_floor_mm"], y, door_boss_z()), (-1, 0, 0), 10))
     for side, sg in (("L", 1), ("R", -1)):
         y, z = hd.oled_centre(sg)
@@ -147,5 +226,8 @@ def hardware():
     items.append(("mass_switch", cq.Solid.makeBox(13, 20, 20, cq.Vector(sx - 6.5, sy - 10, PED_TOP - 20)), ELEC["switch_mass_g"], "body"))
     wz = (PED_TOP + HZ0) / 2
     items.append(("mass_face_wires", cq.Solid.makeBox(4, 4, 4, cq.Vector(NECK_X - 2, -2, wz - 2)), 4.0, "body"))
+    _, scr = armour.pauldron()
+    _, _, escr = armour.elbow_joint()
+    for n, s, g, grp in scr + escr + trim.fender_screws(lower.TABS, S["torso_y_mm"] / 2):
+        items += [(n + "_L", s, g, grp), (n + "_R", kit.mirror_y(s), g, grp)]
     return items, pics
-

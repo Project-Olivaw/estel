@@ -1,5 +1,5 @@
-"""Builds the shell variant: exports its parts (step/shell, stl/shell), writes the shell assembly STEP,
-checks it, and computes its mass model. build.py calls run() after the bare frame."""
+"""Builds the shell variant: exports its parts (step/shell, stl/shell, in print orientation), writes the
+shell assembly STEP, checks it, and computes its mass model. build.py calls run() after the bare frame."""
 import math
 
 import cadquery as cq
@@ -9,7 +9,7 @@ import shell
 import shell_checks as sc
 import shell_marks
 from dims import HERE, P, PRINT, V
-from shell_dims import CH, TY, TZ0, TZ1, S
+from shell_dims import S
 
 DENSITY = {m: PRINT[f"density_{m.lower()}_g_cm3"] for m in ("PLA", "PETG", "TPU")}
 
@@ -23,11 +23,12 @@ def export(P_):
     for d in ("step/shell", "stl/shell"):
         (HERE / d).mkdir(parents=True, exist_ok=True)
     problems = []
+    printed = {n: sp for n, sp in P_.items() if not sp["bought"]}
     for d, ext in (("step/shell", ".step"), ("stl/shell", ".stl")):
         for f in (HERE / d).glob("*" + ext):
-            if f.stem not in P_:
+            if f.stem not in printed:
                 f.unlink()                      # a part that no longer exists
-    for name, sp in P_.items():
+    for name, sp in printed.items():
         flat = sp["flat"]
         problems += checks.bed(name, flat)
         bb = flat.BoundingBox()
@@ -37,8 +38,10 @@ def export(P_):
         sp["solid"].exportStep(str(HERE / "step" / "shell" / f"{name}.step"))
         flat.exportStl(str(HERE / "stl" / "shell" / f"{name}.stl"), 0.02, 0.2)
         g = grams(sp)
-        by_spool[sp["spool"]] = by_spool.get(sp["spool"], 0.0) + g * sp["qty"]
-        rows.append(f"| {name} | {sp['qty']} | {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} | {g:.0f} | {sp['spool']} | {sp['how']} |")
+        if not sp["optional"]:
+            by_spool[sp["spool"]] = by_spool.get(sp["spool"], 0.0) + g * sp["qty"]
+        opt = " (optional, not in the mass model)" if sp["optional"] else ""
+        rows.append(f"| {name} | {sp['qty']} | {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} | {g:.1f} | {sp['spool']} | {sp['how']}{opt} |")
     return rows, by_spool, problems
 
 
@@ -68,10 +71,13 @@ def run(bare_items, bare_solids, bare_lib):
     rows, by_spool, problems = export(P_)
     items = [it for it in bare_items if keep(it[0])]
     solids = [(n, s) for n, s in bare_solids if keep(n)]
-    new = []
-    for part, inst, solid in shell.placed(P_):
+    new, optional_g = [], 0.0
+    for part, inst, solid, _ in shell.instances(P_):
         sp = P_[part]
-        items.append((inst, solid, grams(sp), sp["group"]))
+        if sp["optional"]:
+            optional_g += grams(sp)             # the voice box: drawn and checked, not in the mass model
+        else:
+            items.append((inst, solid, grams(sp), sp["group"]))
         new.append((inst, solid))
     hw, pics = shell.hardware()
     for it in hw:
@@ -83,8 +89,11 @@ def run(bare_items, bare_solids, bare_lib):
     n_pairs, hits = interference_new(new, solids)
     problems += hits
     body_new = [(n, s) for n, s in new if n.startswith("sh_") and "wheel_cover" not in n]
-    problems += sc.usb_blockers(body_new) + sc.pack_blockers(body_new) + sc.wheel_blockers(body_new)
-    problems += shell_marks.problems(TY - S["torso_r_mm"], (TZ1 - CH - TZ0) / 2)
+    door_parts = [(n, s) for n, s in body_new if not n.startswith(("sh_battery_door", "sh_belly", "sh_hazard"))]
+    problems += sc.usb_blockers(body_new) + sc.pack_blockers(door_parts) + sc.wheel_blockers(body_new)
+    problems += shell_marks.problems(FACES)
+    switch = sc.switch_reach([(n, s) for n, s in solids + new if not n.startswith(("ref_switch", "mass_"))])
+    problems += switch[2]
     mp = checks.mass_properties(items)
     need, have = checks.torque_budget(mp)
     if need > have:
@@ -93,19 +102,26 @@ def run(bare_items, bare_solids, bare_lib):
     problems += fall.pop("problems")
     asm = cq.Assembly(name=f"{P['robot']['slug']}_shell")
     libnames = {n for n, _, _ in lib}
+    two = shell.two_tone(P_)
     for n, s in solids + new:
-        if n in shell.TWO_TONE:
-            base, letters = shell.TWO_TONE[n]
-            asm.add(base, name=n)
-            asm.add(letters, name=n + "_letters")
+        if n in two:
+            for suffix, piece, _ in two[n]:
+                asm.add(piece, name=n + suffix)
         elif n not in libnames:
             asm.add(s, name=n)
     for n, p, at in lib:
         asm.add(p.assembly(n, at))
     asm.export(str(HERE / f"{P['robot']['slug']}-shell-assembly.step"))
-    shell_g = sum(grams(sp) * sp["qty"] for sp in P_.values())
+    shell_g = sum(grams(sp) * sp["qty"] for sp in P_.values() if not sp["optional"] and not sp["bought"])
+    n_printed = sum(sp["qty"] for sp in P_.values() if not sp["optional"] and not sp["bought"])
     return dict(mp=mp, need=need, have=have, rows=rows, by_spool=by_spool, problems=problems, n_pairs=n_pairs,
-                n_new=len(new), fall=fall, printed_g=shell_g, hw=hw)
+                n_new=len(new), fall=fall, printed_g=shell_g, n_printed=n_printed, hw=hw, optional_g=optional_g,
+                switch=switch[:2], parts=P_)
+
+
+# The plates' flat faces, half sizes round each plate's centre: the prow's front face (x = 46, y +-38,
+# z 115 to 158 round z 139) and the back face between the lattice panes and the crown facet (x = -41).
+FACES = {"name": (38.0, 19.0), "model": (74.0, 13.0)}
 
 
 def falls(solids, new, mp):
@@ -144,18 +160,26 @@ def budget():
     return S["fitted"]
 
 
+def sh_loom(sh):
+    return sum(grams(sp) for sp in sh["parts"].values() if sp["bought"])
+
+
 def report_lines(sh, mp_bare, fitted):
     mp, f, a, ap = sh["mp"], sh["fall"], sh["fall"]["arm"], sh["fall"]["arm_pla"]
     hw_g = sum(g for n, _, g, _ in sh["hw"])
-    r = ["", "## The shell (Companion)", "",
+    sw_free, sw_ways = sh["switch"]
+    r = ["", "## The shell (Lantern: concept A's body, concept C's head)", "",
          f"`[shell] fitted = {'true' if fitted else 'false'}` in `params.toml`: `mass.toml` describes "
          f"{'the frame with the shell on' if fitted else 'the bare frame'}. The shell's parts are in `step/shell/` and "
          "`stl/shell/`, the robot with the shell in `estel-shell-assembly.step`. Build bare first, bring it up and "
          "identify it; then fit the shell, set `fitted = true`, regenerate, and identify again "
-         "(`docs/design/2026-12-redesign.md`).", "",
+         "(`docs/design/2026-12-redesign-d.md`). Every STL lies in its print orientation; `hardware/print/` "
+         "groups them by colour (`hardware/print/make.py`).", "",
          "| Part | Qty | Size as printed (mm) | Mass each (g) | Spool | Orientation |", "| --- | --- | --- | --- | --- | --- |"]
     r += sh["rows"]
-    r += ["", "Filament: " + ", ".join(f"{g:.0f} g {s}" for s, g in sh["by_spool"].items()) + ".", "",
+    r += ["", f"{sh['n_printed']} printed pieces, {sh['printed_g']:.0f} g. Filament: "
+          + ", ".join(f"{g:.0f} g {s}" for s, g in sh["by_spool"].items())
+          + f". The optional voice box (olivaw-voice) adds {sh['optional_g']:.0f} g printed, outside the mass model.", "",
           "| Quantity | Bare frame | With the shell |", "| --- | --- | --- |",
           f"| Body (everything that tilts) | {mp_bare['body_mass_kg'] * 1000:.0f} g | {mp['body_mass_kg'] * 1000:.0f} g |",
           f"| Wheels with what turns with them | {mp_bare['wheels_mass_kg'] * 1000:.0f} g | {mp['wheels_mass_kg'] * 1000:.0f} g |",
@@ -163,7 +187,7 @@ def report_lines(sh, mp_bare, fitted):
           f"| Static lean | {mp_bare['static_lean_rad'] * 57.2958:.2f} degrees | {mp['static_lean_rad'] * 57.2958:.2f} degrees |",
           f"| Body inertia about the axle, J | {mp_bare['body_inertia_axle_kgm2']:.3e} kg m2 | {mp['body_inertia_axle_kgm2']:.3e} kg m2 |",
           f"| Torque per motor at {P['control']['max_accel_m_s2']} m/s2 | | {sh['need']:.3f} of {sh['have']:.3f} N m ({100 * sh['need'] / sh['have']:.0f} %) |",
-          f"| Shell hardware in the mass model (screws, inserts, OLEDs, switch, wires) | | {hw_g:.0f} g |", "",
+          f"| Shell hardware in the mass model (screws, inserts, OLEDs, switch, wires, split loom) | | {hw_g + sh_loom(sh):.0f} g |", "",
           f"Budget (`docs/design/2026-12-redesign.md`): body at most 1320 g, centre of mass at most 42 mm above the axle: "
           f"{'met' if mp['body_mass_kg'] <= 1.32 and mp['com_height_m'] <= 0.042 else 'NOT MET'}.", "",
           "### Falls and the parking stands", "",
@@ -204,5 +228,11 @@ def report_lines(sh, mp_bare, fitted):
               "- A straight micro-USB plug leaves the ESP32 through the side plate, the shoulder plate, the torso and past the arm.",
               "- The pack slides out to the front once the battery door is off; nothing else is in its way.",
               "- No body part comes within 3 mm of the wheels' swept volume.",
+              f"- The kill switch: {sw_free} mm free over the rocker (a fingertip needs {sc.FINGER_MM:.0f}); a "
+              f"{sc.FINGER_W_MM:.0f} mm finger reaches it from "
+              + ", ".join(k for k, v in sw_ways.items() if v) + " (blocked: "
+              + (", ".join(k for k, v in sw_ways.items() if not v) or "none") + ").",
+              f"- Lettering: every stroke and full stop of the two plates and the two stencils is {shell_marks.MIN_FEATURE_MM} mm or more; "
+              "the plates fit their flat faces.",
               "- The stands stop both falls after the motors are cut and before anything else touches; the robot stays on them."]
     return r

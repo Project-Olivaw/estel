@@ -1,5 +1,6 @@
-"""Shoulders, arms, hands and wheel covers. Left side (+y) parts; the right ones are mirror images
-(build.py mirrors the placed solid; a part that prints flat is the same print turned over)."""
+"""Shoulders, arms, hands and wheel covers (stage B's, unchanged: the arms are the forward parking
+stand). Left side (+y) parts; the right ones are mirror images (shell.py mirrors the placed solid; a
+part that prints flat is the same print turned over). The arm's armour is shell_armour.py."""
 import math
 
 import cadquery as cq
@@ -116,20 +117,6 @@ def arm():
 
 def cap_d():
     return S["hub_d_mm"] - 6.0
-
-
-def shoulder_cap():
-    """Ice-blue cap over the two arm screws: two pegs into the counterbores. Pull it off to reach them."""
-    sx, sz = SHOULDER
-    y1 = ARM_Y1 - 0.8
-    disc = _ycyl(sx, sz, cap_d(), y1, y1 + S["cap_mm"])
-    pegs = [_ycyl(x, z, S["counterbore_mm"] + 0.1, y1 - 3.0, y1 + EPS) for x, z in arm_screws()]
-    return union(disc, *pegs)
-
-
-def elbow_cap():
-    y1 = ARM_Y1 - 0.8
-    return _ycyl(*ELBOW, 14.0, y1, y1 + S["cap_mm"])
 
 
 def hand_pad(printed=False):

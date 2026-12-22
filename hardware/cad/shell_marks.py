@@ -1,9 +1,10 @@
-"""The family mark on the shell: "E.S.T.E.L." on the chest, "PROJECT OLIVAW · P1" on the back.
+"""The family mark on the shell: "E.S.T.E.L." on the chest's prow, "PROJECT OLIVAW · P1" on the back,
+and the lettering checks for them and for the two stencils ("E-01", "P1", shell_trim.badge).
 
-Each is a black PLA+ plate (1.6 mm) with the letters raised 0.6 mm on its top face as printed. Print
-it face up and pause at the first layer above 1.6 mm (layer 9 with 0.2 mm layers, 0.2 mm first
-layer): change to orange PLA+ and the letters come out orange on black. The plate is glued
-(cyanoacrylate gel) into a 0.6 mm recess in the torso. glyphs.py rebuilds Saira's self-crossing R.
+Each is a black PLA+ plate (plate_mm, 1.2 mm) with the letters raised 0.6 mm on its top face as
+printed. Print it face up and pause at the first layer above 1.2 mm (layer 7 with 0.2 mm layers,
+0.2 mm first layer): change to orange PLA+ and the letters come out orange on black. The plate is
+glued (cyanoacrylate gel) into a recess_mm (0.4 mm) recess in the torso's 1.0 mm skin. glyphs.py rebuilds Saira's self-crossing R.
 """
 import cadquery as cq
 from OCP.gp import gp_Trsf
@@ -50,26 +51,49 @@ def plate(which, x_face, z):
     text, em = (NAME, S["name_em_mm"]) if which == "name" else (MODEL, S["model_em_mm"])
     flat, w, h, base, letters = _plate_local(text, em)
     s = 1 if x_face > 0 else -1
-    back = x_face - s * S["mark_mm"]
+    back = x_face - s * S["recess_mm"]
     frame = ((0, s, 0), (0, 0, 1), (s, 0, 0), (back, 0, z))
     return _place(flat, *frame), flat, w, h, (_place(base, *frame), _place(letters, *frame))
 
 
-def problems(face_half_width_mm, face_half_height_mm):
-    """Each plate: no stroke or full stop thinner than MIN_FEATURE_MM (eroding a letter by half of it
-    must leave it whole, not split or gone), and the plate and its 0.2 mm recess margin inside the
-    torso's flat face, given as half sizes round the plate's centre."""
+def recess(which, x_face, z):
+    """The plate's outline, 0.2 mm larger all round, recess_mm into the face at x_face."""
+    from dims import box
+    _, _, w, h, _ = plate(which, x_face, z)
+    d = S["recess_mm"]
+    x0, x1 = (x_face - d, x_face + 3) if x_face > 0 else (x_face - 3, x_face + d)
+    return box(x0, x1, -w / 2 - 0.2, w / 2 + 0.2, z - h / 2 - 0.2, z + h / 2 + 0.2)
+
+
+STENCILS = (("E-01", "stencil_em_mm"), ("P1", "stencil_em_mm"))
+
+
+def strokes(label, text, em):
+    """No stroke or full stop thinner than MIN_FEATURE_MM: eroding a letter by half of it must leave
+    it whole, not split or gone."""
+    out = []
+    geom = glyphs.outline(text, em, FONT)
+    for p in (geom.geoms if hasattr(geom, "geoms") else [geom]):
+        core = p.buffer(-MIN_FEATURE_MM / 2)
+        if core.is_empty or hasattr(core, "geoms"):
+            out.append(f"{label}: a stroke or dot near x = {p.bounds[0]:.1f} mm is under {MIN_FEATURE_MM} mm")
+    return out
+
+
+def problems(faces):
+    """Each plate: strokes() and the plate with its 0.2 mm recess margin inside its flat face, given as
+    half sizes round the plate's centre: faces = {"name": (half w, half h), "model": ...}. Then the
+    stencils' strokes."""
     out = []
     for which, text, em in (("name", NAME, S["name_em_mm"]), ("model", MODEL, S["model_em_mm"])):
+        face_half_width_mm, face_half_height_mm = faces[which]
         geom = glyphs.outline(text, em, FONT)
-        for p in (geom.geoms if hasattr(geom, "geoms") else [geom]):
-            core = p.buffer(-MIN_FEATURE_MM / 2)
-            if core.is_empty or hasattr(core, "geoms"):
-                x = p.bounds[0]
-                out.append(f"{which} plate: a stroke or dot near x = {x:.1f} mm is under {MIN_FEATURE_MM} mm")
+        out += strokes(f"{which} plate", text, em)
         x0, y0, x1, y1 = geom.bounds
         hw, hh = (x1 - x0) / 2 + PAD_X + 0.2, (y1 - y0) / 2 + PAD_Y + 0.2
         if hw > face_half_width_mm or hh > face_half_height_mm:
             out.append(f"{which} plate: {2 * hw:.1f} x {2 * hh:.1f} mm with its recess does not fit the torso's "
                        f"flat face ({2 * face_half_width_mm:.1f} x {2 * face_half_height_mm:.1f} mm)")
+    for text, key in STENCILS:
+        out += strokes(f"stencil {text}", text, S[key])
     return out

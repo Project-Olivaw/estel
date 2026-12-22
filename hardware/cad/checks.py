@@ -18,7 +18,9 @@ ALLOWED = [
     (("ins_",), ("sh_",), "a heat-set insert melted into a shell part"),
     (("m2_",), ("sh_face", "pcb_oled", "wheel_"), "an M2 screw in its pilot hole or through a board"),
     (("sh_arm",), ("sh_torso",), "the arm's flange presses the torso wall 0.1 mm on to the shoulder boss"),
-    (("sh_shoulder_cap",), ("sh_arm",), "the cap's pegs are a press fit in the arm's counterbores"),
+    (("m2_",), ("sh_",), "a self-tapping M2 in its pilot hole in a shell part"),
+    (("sh_sleeve",), ("sh_", "top_plate"), "the split loom is soft: it is pushed through its grommet hole"),
+    (("sh_antenna",), ("sh_head", "sh_antenna"), "the TPU whip is pressed into its socket, the tip glued on"),
 ]
 
 
