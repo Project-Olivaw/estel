@@ -54,6 +54,8 @@ pub struct Face {
     cues: CueQueue<eyes_core::Cue>,
     #[cfg(feature = "eyes")]
     balancing: bool,
+    #[cfg(feature = "eyes")]
+    salt: u32,
 }
 
 impl Face {
@@ -72,6 +74,8 @@ impl Face {
             cues: CueQueue::new(),
             #[cfg(feature = "eyes")]
             balancing: false,
+            #[cfg(feature = "eyes")]
+            salt,
         }
     }
 
@@ -98,6 +102,17 @@ impl Face {
         if let Some(cue) = self.eyes.show(now_ms, e) {
             self.cues.push(cue);
         }
+    }
+
+    /// The eyes task started again (the displays were exchanged): its animator starts dark, so
+    /// tell it the rest state the director is in.
+    #[cfg(feature = "eyes")]
+    pub fn eyes_restarted(&mut self) {
+        self.cues.clear();
+        self.cues.push(eyes_core::Cue {
+            expression: self.eyes.rest(),
+            seed: self.salt,
+        });
     }
 
     /// One reading of the core.

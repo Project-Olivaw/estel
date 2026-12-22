@@ -214,3 +214,14 @@ fn the_bench_test_shows_the_curious_look() {
     r.run(100, |_| {});
     assert_eq!(r.shown, vec![Expression::Curious]);
 }
+
+#[test]
+fn a_restarted_eyes_task_gets_the_rest_state_back_before_the_bench_test() {
+    let mut r = Rig::new();
+    r.run(5_000, |_| {});
+    r.clear();
+    r.face.eyes_restarted();
+    r.face.look(r.s.now_ms, Expression::Curious);
+    r.run(200, |_| {});
+    assert_eq!(r.shown, vec![Expression::Neutral, Expression::Curious]);
+}
