@@ -16,16 +16,19 @@ without the face, and the default build is the bare robot's, unchanged.
 | Part | Where | Note |
 | --- | --- | --- |
 | Two SSD1306 0.96 inch OLED, I2C | The visor, manual step F9 | The right eye's address resistor moved: 0x3D. Left stays 0x3C |
-| A passive buzzer: KY-006 module or a bare 12085 (16 ohm) | Behind the mouth, under the visor | Passive, not active: an active one plays one fixed tone |
+| A passive buzzer: KY-006 module or a bare 12085 (16 ohm) | In the optional `voice_box`, inside the head behind the slot grille on its right side | Passive, not active: an active one plays one fixed tone |
 | NPN transistor (2N2222, S8050 or BC337), 1N4148 diode, 33 ohm, 1 kohm, 10 kohm | On the prototype board, near the ESP32 | The buzzer stage of olivaw-voice ([02 Buzzer](https://github.com/Project-Olivaw/olivaw-voice/blob/master/docs/02-buzzer.md)) |
 
 The connections are in [02 Wiring](02-wiring.md). Measure the bare buzzer before wiring it: 10 to
 50 ohm across its pins is a magnetic element, which needs the diode; open is a piezo, which wants
 1 kohm across it instead.
 
-The shell has no buzzer pocket yet: the kit's `buzzer-pod` (17.2 mm round, 10.1 mm tall) needs a
-4 mm hole high on the front, under the eyes. Until the shell has one, the buzzer can sit loose
-behind the visor.
+The Lantern shell has a place for it: the optional `voice_box` (black PLA+, about 8 g) glues inside
+the head, behind the five-slot grille on its right side. Its rimmed seat takes a KY-006 module of
+about 18.5 x 15 mm `[measure]`, buzzer towards the grille; a bare 12085 has no seat of its own. The
+box also has a pocket for the 1 W 8 ohm speaker, which this firmware does not drive yet. It is
+outside the mass model: weigh it with its parts before fitting it. Details in the
+[bill of materials](../hardware/bom.md).
 
 ## Build and flash
 
