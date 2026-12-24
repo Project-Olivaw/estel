@@ -1,0 +1,329 @@
+# Every printed part of ESTEL: which plastic, with which care. `./print.sh` turns this into ready OrcaSlicer files and PRINT.md.
+# Quantities, spools and colour swaps must be the CAD's: `python3 check.py` compares them.
+# use:   fast (big shells, chassis) | strong (carries load) | fine (small visible detail) | fit (bearings, shafts, test pieces) | flex (TPU)
+# step:  beds are printed in this order. spool: colour, a space, then a plastic that olivaw_print/presets.toml knows
+# Optional per part: qty, optional, supports, infill, walls, brim, turn, swap_mm and swap_to (pause for another colour), note (goes into PRINT.md)
+
+# The bare frame's 3 walls and 25 % infill are what the mass model counts on (params.toml, [print]): the preset's 5 and 35 % weigh more.
+
+max_hours = 7
+status = "**Sliced, not printed yet.** The robot has not been built."
+
+[steps]
+"1 fit test" = "Print this first and try it on the real motor shaft, before the two wheels."
+"2 frame" = "The bare robot. Build it, balance it and weigh it before the shell."
+"3 shell" = "The Lantern shell (manual, chapter F), after the bare robot balances. Measure the eye modules before the visor."
+"4 options" = "Only for the droid voice."
+
+[[part]]
+stl = "cad/stl/fit_hub.stl"
+spool = "black PETG"
+use = "fit"
+step = "1 fit test"
+note = "test piece for the wheel's D-shaped hole; not part of the robot."
+
+[[part]]
+stl = "cad/stl/side_plate.stl"
+qty = 2
+spool = "white Rapid PETG"
+use = "strong"
+step = "2 frame"
+walls = "3"
+infill = "25%"
+
+[[part]]
+stl = "cad/stl/battery_tray.stl"
+spool = "white Rapid PETG"
+use = "strong"
+step = "2 frame"
+walls = "3"
+infill = "25%"
+note = "read the IMU board's hole positions first, or hold the board with double-sided tape."
+
+[[part]]
+stl = "cad/stl/deck.stl"
+spool = "white Rapid PETG"
+use = "strong"
+step = "2 frame"
+walls = "3"
+infill = "25%"
+
+[[part]]
+stl = "cad/stl/top_plate.stl"
+spool = "orange PLA+"
+use = "strong"
+step = "2 frame"
+walls = "3"
+infill = "25%"
+note = "measure the rocker switch first: the cut-out is 13 x 20 mm."
+
+[[part]]
+stl = "cad/stl/board_clamp.stl"
+qty = 2
+spool = "orange PLA+"
+use = "strong"
+step = "2 frame"
+walls = "3"
+infill = "25%"
+
+[[part]]
+stl = "cad/stl/wheel.stl"
+qty = 2
+spool = "black PETG"
+use = "fit"
+step = "2 frame"
+walls = "3"
+infill = "25%"
+
+[[part]]
+stl = "cad/stl/tyre.stl"
+qty = 2
+spool = "black TPU 95A"
+use = "flex"
+step = "2 frame"
+note = "printed 1 mm under size on purpose: it stretches over the rim."
+
+[[part]]
+stl = "cad/stl/bumper.stl"
+qty = 2
+spool = "black TPU 95A"
+use = "flex"
+step = "2 frame"
+
+[[part]]
+stl = "cad/stl/shell/shoulder_plate.stl"
+qty = 2
+spool = "black PETG"
+use = "strong"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/neck.stl"
+spool = "black PETG"
+use = "strong"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/arm.stl"
+qty = 2
+spool = "white Rapid PETG"
+use = "strong"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/backpack.stl"
+spool = "white Rapid PETG"
+use = "strong"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/torso.stl"
+spool = "white PLA+"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/head.stl"
+spool = "white PLA+"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/belly.stl"
+spool = "white PLA+"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/fender.stl"
+qty = 2
+spool = "white PLA+"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/battery_door.stl"
+spool = "black PLA+"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/visor.stl"
+spool = "black PLA+"
+use = "fine"
+step = "3 shell"
+note = "measure the OLED module and its hole spacing first (24 mm assumed)."
+
+[[part]]
+stl = "cad/stl/shell/elbow_joint.stl"
+qty = 2
+spool = "black PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/forearm.stl"
+qty = 2
+spool = "black PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/lens_pod.stl"
+spool = "black PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/antenna_socket.stl"
+spool = "black PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/wheel_cover.stl"
+qty = 2
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/pauldron.stl"
+qty = 2
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/band_chest.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/band_crown.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/band_back.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/belly_band.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/head_band.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/lens_hood.stl"
+qty = 2
+spool = "ice blue Matte PLA"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/window_bezel.stl"
+qty = 2
+spool = "ice blue Matte PLA"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/elbow_cap.stl"
+qty = 2
+spool = "ice blue Matte PLA"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/lens_ring.stl"
+spool = "ice blue Matte PLA"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/antenna_tip.stl"
+brim = "outer_only"
+spool = "red PETG"
+use = "fine"
+step = "3 shell"
+note = "4.5 mm wide: glue it on the antenna."
+
+[[part]]
+stl = "cad/stl/shell/hand_pad.stl"
+qty = 2
+spool = "black TPU 95A"
+use = "flex"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/skid.stl"
+spool = "black TPU 95A"
+use = "flex"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/antenna.stl"
+spool = "black TPU 95A"
+use = "flex"
+step = "3 shell"
+brim = "outer_only"
+note = "3 mm wide and 62 mm tall, printed standing: trim its brim."
+
+[[part]]
+stl = "cad/stl/shell/name_plate.stl"
+spool = "black PLA+"
+use = "fine"
+step = "3 shell"
+swap_mm = 1.2
+swap_to = "orange PLA+"
+
+[[part]]
+stl = "cad/stl/shell/model_plate.stl"
+spool = "black PLA+"
+use = "fine"
+step = "3 shell"
+swap_mm = 1.2
+swap_to = "orange PLA+"
+
+[[part]]
+stl = "cad/stl/shell/hazard.stl"
+spool = "black PLA+"
+use = "fine"
+step = "3 shell"
+swap_mm = 1.2
+swap_to = "yellow Matte PLA"
+
+[[part]]
+stl = "cad/stl/shell/stencil_p1.stl"
+spool = "white PLA+"
+use = "fine"
+step = "3 shell"
+swap_mm = 1.2
+swap_to = "black PLA+"
+
+[[part]]
+stl = "cad/stl/shell/stencil_e01.stl"
+spool = "white PLA+"
+use = "fine"
+step = "3 shell"
+swap_mm = 1.2
+swap_to = "black PLA+"
+
+[[part]]
+stl = "cad/stl/shell/voice_box.stl"
+spool = "black PLA+"
+use = "fast"
+step = "4 options"
+optional = true
+note = "measure the speaker and the buzzer board first. It is outside the mass model."

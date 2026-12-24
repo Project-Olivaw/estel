@@ -9,7 +9,8 @@
 - `hardware/params.toml` is the single source of truth. The CAD reads it and writes
   `hardware/cad/mass.toml`; the simulator reads both, computes the gains and writes
   `firmware/estel-params/src/generated.rs`, `fixtures/*.json` and `docs/derivations/numbers.md`.
-  Never edit a generated file. After a parameter change:
+  Never edit a generated file
+  (the `.3mf` files, `PRINT.md` and `beds.json` in `hardware/print/` too: edit `print.toml` there). After a parameter change:
   `hardware/cad/cad.sh && cd sim && uv run estel codegen && uv run estel report --write`.
 - The maths exists twice: Python (`sim/src/estel_sim/`) and Rust (`firmware/olivaw-*`,
   `estel-stepper`). `fixtures/` pins them together. Change both, regenerate, run both test suites.
@@ -37,7 +38,8 @@
 
 ```sh
 ./scripts/verify.sh                          # everything (FAST=1 skips the CAD and the ESP32 build)
-hardware/cad/cad.sh                          # STEP, STL, CAD_REPORT.md, mass.toml
+hardware/cad/cad.sh                          # STEP, STL, CAD_REPORT.md, mass.toml; says if the print files are out of date
+hardware/print/print.sh                      # the ready OrcaSlicer files and PRINT.md, from print.toml (slices every bed)
 cd sim && uv run estel report                # model, gains, predictions
 cd firmware && cargo test && cargo clippy --all-targets -- -D warnings
 cd firmware/estel-fw && . ~/export-esp.sh && cargo build --release

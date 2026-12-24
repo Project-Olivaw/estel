@@ -211,7 +211,7 @@ def hardware():
             items.append(bought.insert(f"ins_door_{end}_{i}", mouth, (-sx, 0, 0)))
             pics.append(_insert_pic(f"ins_door_{end}_{i}", mouth, (-sx, 0, 0)))
     for i, y in enumerate((door_boss_y(), -door_boss_y()), 1):
-        items.append(bought.screw(f"scr8_door_{i}", (HIP_X1 + body.PAD_MM, y, door_boss_z()), (1, 0, 0), 8))
+        items.append(bought.screw(f"scr8_door_{i}", (HIP_X1 + body.WASHER_MM, y, door_boss_z()), (1, 0, 0), 8))
         items.append(bought.screw(f"scr10_pack_{i}", (PACK_X1 - S["screw_floor_mm"], y, door_boss_z()), (-1, 0, 0), 10))
     for side, sg in (("L", 1), ("R", -1)):
         y, z = hd.oled_centre(sg)

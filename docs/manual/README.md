@@ -283,7 +283,7 @@ The shell does a job besides the looks: the arms are the forward parking stand a
 
 ## Shell parts
 
-White PLA+ for the torso, the helmet, the belly armour and the fenders; white PETG for the arms and the backpack; black PETG for the shoulder plates and the neck; black PLA+ for the visor, the battery door, the elbow joints, the forearm plates and the small black parts; orange PLA+ for the band, the pauldrons and the wheel covers; ice blue PLA for the lens hoods, the window bezels and the caps; black TPU where it meets the floor and for the antenna. Every part by colour, with the build plates: [`hardware/bom.md`](../../hardware/bom.md) and [`hardware/print/`](../../hardware/print/).
+White PLA+ for the torso, the helmet, the belly armour and the fenders; white PETG for the arms and the backpack; black PETG for the shoulder plates and the neck; black PLA+ for the visor, the battery door, the elbow joints, the forearm plates and the small black parts; orange PLA+ for the band, the pauldrons and the wheel covers; ice blue PLA for the lens hoods, the window bezels and the caps; black TPU where it meets the floor and for the antenna. Every part by colour, with the ready print files: [`hardware/bom.md`](../../hardware/bom.md) and [`hardware/print/`](../../hardware/print/PRINT.md).
 
 | <img src="img/part-sh_torso.png" width="150"> | <img src="img/part-sh_band.png" width="150"> | <img src="img/part-sh_window_bezel.png" width="150"> | <img src="img/part-sh_fender.png" width="150"> |
 | :---: | :---: | :---: | :---: |
@@ -318,7 +318,7 @@ White PLA+ for the torso, the helmet, the belly armour and the fenders; white PE
 | **1 x** name plate | **1 x** model plate | **2 x** SSD1306 0.96 inch OLED |
 
 
-> **Five parts are two colours from one nozzle:** the two plates (orange letters on black), the hazard stripe (yellow on black) and the two stencils (black on white). Print them face up and pause after 1.2 mm (with 0.2 mm layers: after layer 6, before layer 7). Change the filament and resume: the raised letters and stripes come out in the second colour.
+> **Five parts are two colours from one nozzle:** the two plates (orange letters on black), the hazard stripe (yellow on black) and the two stencils (black on white). Their ready files pause by themselves after the 1.2 mm base. Change the filament and resume: the raised letters and stripes come out in the second colour.
 
 Hardware for the shell: 8 M3 x 16, 6 M3 x 10, 13 M3 x 8, 15 heat-set inserts, 8 M2 x 4 for the eyes, 6 M2 countersunk for the wheel covers, 24 M2 x 6 for the pauldrons, the elbow joints and the fenders, about 250 mm of 8 mm split loom and of four-wire lead for the eyes, and glue for the inlays.
 

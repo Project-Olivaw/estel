@@ -46,7 +46,7 @@ def export(P_):
         index.append(dict(part=name, qty=sp["qty"], colour=sp["color"], spool=sp["spool"], material=sp["material"],
                           how=sp["how"], grams=round(g, 1), swap_mm=sp["swap"], optional=sp["optional"],
                           size_mm=[round(bb.xlen, 1), round(bb.ylen, 1), round(bb.zlen, 1)]))
-    (HERE / "stl" / "shell" / "print.json").write_text(json.dumps(index, indent=1) + "\n")   # read by ../print/make.py
+    (HERE / "stl" / "shell" / "print.json").write_text(json.dumps(index, indent=1) + "\n")   # read by ../print/check.py
     return rows, by_spool, problems
 
 
@@ -179,7 +179,7 @@ def report_lines(sh, mp_bare, fitted):
          "`stl/shell/`, the robot with the shell in `estel-shell-assembly.step`. Build bare first, bring it up and "
          "identify it; then fit the shell, set `fitted = true`, regenerate, and identify again "
          "(`docs/design/2026-12-redesign-d.md`). Every STL lies in its print orientation; `hardware/print/` "
-         "groups them by colour (`hardware/print/make.py`).", "",
+         "has them ready to print by colour (`hardware/print/PRINT.md`).", "",
          "| Part | Qty | Size as printed (mm) | Mass each (g) | Spool | Orientation |", "| --- | --- | --- | --- | --- | --- |"]
     r += sh["rows"]
     r += ["", f"{sh['n_printed']} printed pieces, {sh['printed_g']:.0f} g. Filament: "

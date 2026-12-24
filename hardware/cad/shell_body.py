@@ -10,22 +10,21 @@ from frame import door_boss_y, door_boss_z
 from shell_dims import CH, HIP_X0, HIP_X1, HIP_Z1, LW, S, TZ0, GAP
 
 
-PAD_MM = 0.4
+WASHER_MM = FAST["m3_washer_thickness_mm"]
 
 
 def battery_door():
     """Black PLA+, between the wheels at the front. A flat panel 0.2 mm off the frame's front, up to just
     under the torso, two lips that hook under the deck's front edge (clear of the cable notch), two M3 x 8
-    into the tray's front door bosses, and vent slots over the pack."""
+    into the tray's front door bosses, each on an M3 washer (so the outer face is flat and lies whole on the bed: an M3 x 8
+    then goes 6.3 mm into the 6.5 mm hole), and vent slots over the pack."""
     hy, z0 = S["hip_y_mm"] / 2, S["hip_z0_mm"]
     panel = cq.Workplane(obj=box(HIP_X0, HIP_X1, -hy, hy, z0, TZ0 - GAP)).edges("|X").fillet(4.0).val()
     notch = FRAME["cable_notch_width_mm"] / 2 + 4.0
     lips = [box(X_H - 8.0, HIP_X0 + EPS, s * notch if s > 0 else -50.0, 50.0 if s > 0 else -notch,
                 HIP_Z1 - S["hook_mm"], HIP_Z1) for s in (1, -1)]
     panel = union(panel, *lips)
-    pads = [cyl((HIP_X1 - EPS, y, door_boss_z()), (1, 0, 0), 7.0, PAD_MM + EPS) for y in (door_boss_y(), -door_boss_y())]
-    panel = union(panel, *pads)                  # the screws' seats: an M3 x 8 reaches the insert as with a 1.6 mm door
-    holes = [cyl((HIP_X0 - EPS, y, door_boss_z()), (1, 0, 0), FAST["m3_clear_mm"], S["hip_mm"] + PAD_MM + 2 * EPS)
+    holes = [cyl((HIP_X0 - EPS, y, door_boss_z()), (1, 0, 0), FAST["m3_clear_mm"], S["hip_mm"] + 2 * EPS)
              for y in (door_boss_y(), -door_boss_y())]
     n, z_a, z_b = S["hip_slots"], 76.0, 98.0
     for i in range(n):

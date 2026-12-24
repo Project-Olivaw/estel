@@ -13,6 +13,9 @@ firmware/estel-face/target/
 # Video (the kit's own .gitignore covers the rest)
 video/node_modules/
 
+# Print files: print.sh's working copy (the .3mf beds are tracked)
+*.tmp.3mf
+
 # OS / editors
 .DS_Store
 *.swp

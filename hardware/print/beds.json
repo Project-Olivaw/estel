@@ -1,0 +1,368 @@
+[
+ {
+  "file": "black-petg/01-fit-test.3mf",
+  "step": "1 fit test",
+  "spool": "black PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "fit_hub"
+  ],
+  "ok": true,
+  "grams": 3.2,
+  "hours": 0.22,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/02-frame.3mf",
+  "step": "2 frame",
+  "spool": "black PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "wheel 1",
+   "wheel 2"
+  ],
+  "ok": true,
+  "grams": 77.0,
+  "hours": 4.33,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-tpu-95a/03-frame.3mf",
+  "step": "2 frame",
+  "spool": "black TPU 95A",
+  "use": "flex",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "tyre 1",
+   "tyre 2",
+   "bumper 1",
+   "bumper 2"
+  ],
+  "ok": true,
+  "grams": 58.2,
+  "hours": 5.62,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/04-frame.3mf",
+  "step": "2 frame",
+  "spool": "orange PLA+",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "top_plate",
+   "board_clamp 1",
+   "board_clamp 2"
+  ],
+  "ok": true,
+  "grams": 46.3,
+  "hours": 1.96,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-rapid-petg/05-frame-1.3mf",
+  "step": "2 frame",
+  "spool": "white Rapid PETG",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "side_plate 1",
+   "side_plate 2"
+  ],
+  "ok": true,
+  "grams": 65.7,
+  "hours": 2.6,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-rapid-petg/06-frame-2.3mf",
+  "step": "2 frame",
+  "spool": "white Rapid PETG",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "battery_tray",
+   "deck"
+  ],
+  "ok": true,
+  "grams": 69.8,
+  "hours": 2.82,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/07-shell.3mf",
+  "step": "3 shell",
+  "spool": "black PETG",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "neck",
+   "shoulder_plate 1",
+   "shoulder_plate 2"
+  ],
+  "ok": true,
+  "grams": 46.0,
+  "hours": 2.5,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/08-shell.3mf",
+  "step": "3 shell",
+  "spool": "black PLA+",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "battery_door"
+  ],
+  "ok": true,
+  "grams": 9.5,
+  "hours": 0.31,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/09-shell.3mf",
+  "step": "3 shell",
+  "spool": "black PLA+",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "visor",
+   "forearm 1",
+   "forearm 2",
+   "elbow_joint 1",
+   "elbow_joint 2",
+   "lens_pod",
+   "antenna_socket"
+  ],
+  "ok": true,
+  "grams": 19.0,
+  "hours": 1.8,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/10-shell-pause-for-orange-pla.3mf",
+  "step": "3 shell",
+  "spool": "black PLA+",
+  "use": "fine",
+  "swap_mm": 1.2,
+  "swap_to": "orange PLA+",
+  "parts": [
+   "name_plate",
+   "model_plate"
+  ],
+  "ok": true,
+  "grams": 4.1,
+  "hours": 0.27,
+  "warnings": [],
+  "pause": [
+   1.28
+  ]
+ },
+ {
+  "file": "black-pla/11-shell-pause-for-yellow-matte-pla.3mf",
+  "step": "3 shell",
+  "spool": "black PLA+",
+  "use": "fine",
+  "swap_mm": 1.2,
+  "swap_to": "yellow Matte PLA",
+  "parts": [
+   "hazard"
+  ],
+  "ok": true,
+  "grams": 0.8,
+  "hours": 0.06,
+  "warnings": [],
+  "pause": [
+   1.28
+  ]
+ },
+ {
+  "file": "black-tpu-95a/12-shell.3mf",
+  "step": "3 shell",
+  "spool": "black TPU 95A",
+  "use": "flex",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hand_pad 1",
+   "hand_pad 2",
+   "skid",
+   "antenna"
+  ],
+  "ok": true,
+  "grams": 4.1,
+  "hours": 0.51,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "ice-blue-matte-pla/13-shell.3mf",
+  "step": "3 shell",
+  "spool": "ice blue Matte PLA",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "window_bezel 1",
+   "window_bezel 2",
+   "lens_hood 1",
+   "lens_hood 2",
+   "lens_ring",
+   "elbow_cap 1",
+   "elbow_cap 2"
+  ],
+  "ok": true,
+  "grams": 4.1,
+  "hours": 0.34,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/14-shell.3mf",
+  "step": "3 shell",
+  "spool": "orange PLA+",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "wheel_cover 1",
+   "wheel_cover 2",
+   "pauldron 1",
+   "pauldron 2",
+   "band_back",
+   "band_chest",
+   "head_band",
+   "belly_band",
+   "band_crown"
+  ],
+  "ok": true,
+  "grams": 25.9,
+  "hours": 2.07,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "red-petg/15-shell.3mf",
+  "step": "3 shell",
+  "spool": "red PETG",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "antenna_tip"
+  ],
+  "ok": true,
+  "grams": 0.1,
+  "hours": 0.04,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/16-shell-1.3mf",
+  "step": "3 shell",
+  "spool": "white PLA+",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "torso",
+   "head",
+   "fender 1"
+  ],
+  "ok": true,
+  "grams": 59.4,
+  "hours": 2.32,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/17-shell-2.3mf",
+  "step": "3 shell",
+  "spool": "white PLA+",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "fender 2",
+   "belly"
+  ],
+  "ok": true,
+  "grams": 11.4,
+  "hours": 0.64,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/18-shell-pause-for-black-pla.3mf",
+  "step": "3 shell",
+  "spool": "white PLA+",
+  "use": "fine",
+  "swap_mm": 1.2,
+  "swap_to": "black PLA+",
+  "parts": [
+   "stencil_e01",
+   "stencil_p1"
+  ],
+  "ok": true,
+  "grams": 0.7,
+  "hours": 0.07,
+  "warnings": [],
+  "pause": [
+   1.28
+  ]
+ },
+ {
+  "file": "white-rapid-petg/19-shell.3mf",
+  "step": "3 shell",
+  "spool": "white Rapid PETG",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "arm 1",
+   "arm 2",
+   "backpack"
+  ],
+  "ok": true,
+  "grams": 81.4,
+  "hours": 4.26,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/20-options.3mf",
+  "step": "4 options",
+  "spool": "black PLA+",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "voice_box (optional)"
+  ],
+  "ok": true,
+  "grams": 7.1,
+  "hours": 0.41,
+  "warnings": [],
+  "pause": []
+ }
+]

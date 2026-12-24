@@ -76,7 +76,7 @@ Where a library part and this frame disagree, the frame was kept:
 
 ## The shell (Lantern: concept A's body, concept C's head)
 
-`[shell] fitted = false` in `params.toml`: `mass.toml` describes the bare frame. The shell's parts are in `step/shell/` and `stl/shell/`, the robot with the shell in `estel-shell-assembly.step`. Build bare first, bring it up and identify it; then fit the shell, set `fitted = true`, regenerate, and identify again (`docs/design/2026-12-redesign-d.md`). Every STL lies in its print orientation; `hardware/print/` groups them by colour (`hardware/print/make.py`).
+`[shell] fitted = false` in `params.toml`: `mass.toml` describes the bare frame. The shell's parts are in `step/shell/` and `stl/shell/`, the robot with the shell in `estel-shell-assembly.step`. Build bare first, bring it up and identify it; then fit the shell, set `fitted = true`, regenerate, and identify again (`docs/design/2026-12-redesign-d.md`). Every STL lies in its print orientation; `hardware/print/` has them ready to print by colour (`hardware/print/PRINT.md`).
 
 | Part | Qty | Size as printed (mm) | Mass each (g) | Spool | Orientation |
 | --- | --- | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ Where a library part and this frame disagree, the frame was kept:
 | belly | 1 | 52.4 x 124.0 x 4.7 | 7.2 | white PLA+ | front face down, open side up; 45-degree facets |
 | belly_band | 1 | 52.0 x 16.0 x 4.1 | 0.8 | orange PLA+ | front face down |
 | hazard | 1 | 9.2 x 46.0 x 1.8 | 0.7 | black PLA+, yellow from 1.2 mm | face up; pause at 1.2 mm, yellow for the stripes |
-| battery_door | 1 | 57.6 x 138.0 x 9.8 | 9.3 | black PLA+ | outer face down, lips up; a window behind the belly's grille |
+| battery_door | 1 | 57.6 x 138.0 x 9.4 | 9.2 | black PLA+ | outer face down, lips up; a window behind the belly's grille |
 | backpack | 1 | 46.0 x 72.0 x 27.8 | 23.8 | white PETG | back face down, open side up |
 | stencil_p1 | 1 | 10.2 x 15.4 x 1.8 | 0.3 | white PLA+, black from 1.2 mm | face up; pause at 1.2 mm, black for the letters |
 | fender | 2 | 94.3 x 52.6 x 19.0 | 4.6 | white PLA+ | bracket face down; the arch rises straight |

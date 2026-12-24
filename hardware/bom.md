@@ -38,8 +38,8 @@ AstroAI multimeter, the HiLetgo USB logic analyser (the step pulse test), the VC
 
 Nine parts, twelve prints. Print the `fit_hub` test piece first: it checks the D-bore on the real
 shaft before two wheels are printed. Orientation and estimated mass are in
-[`cad/CAD_REPORT.md`](cad/CAD_REPORT.md); the parts laid out on build plates, by spool, are in
-[`print/`](print/). The colours follow the Olivaw brand: a white body, orange
+[`cad/CAD_REPORT.md`](cad/CAD_REPORT.md); the ready OrcaSlicer files, settings inside, are in
+[`print/PRINT.md`](print/PRINT.md). The colours follow the Olivaw brand: a white body, orange
 for the parts that show, black for what turns and what touches the ground.
 
 | Part | Qty | Spool | Notes |
@@ -109,10 +109,8 @@ in [`cad/CAD_REPORT.md`](cad/CAD_REPORT.md). Nothing here has been printed.
 ### Print list, by colour
 
 Every STL already lies in its print orientation, without supports, and fits the Ender-3 V3 KE's
-bed. [`print/`](print/) has the same parts laid out on 200 x 200 mm plates, one folder per spool,
-with the plate list in [`print/PLATES.md`](print/PLATES.md) (`print/make.py` writes it after the
-CAD; plates include the bare frame's parts). Grams are the CAD's estimate of one piece; the OrcaSlicer
-check below adds walls and infill.
+bed. The ready OrcaSlicer files, settings inside, are listed in [`print/PRINT.md`](print/PRINT.md),
+with the bare frame's parts. Grams are the CAD's estimate of one piece; `PRINT.md` has the slicer's.
 
 | Colour, spool | Part | Qty | Orientation | Grams each |
 | --- | --- | --- | --- | --- |
@@ -145,18 +143,15 @@ check below adds walls and infill.
 | White PLA+, **black from 1.2 mm** | `stencil_e01`, `stencil_p1` | 1 each | Face up | 0.4, 0.3 |
 
 **Layer swaps.** The plates, the hazard stripe and the two stencils are two colours from one nozzle:
-a 1.2 mm base, then 0.6 mm of raised letters or stripes. With 0.2 mm layers, pause after layer 6
-(the first layer above 1.2 mm), swap the filament, resume. In OrcaSlicer: right-click the layer
-slider at 1.4 mm, "Add pause". Every stroke is 0.8 mm wide or more (`CAD_REPORT.md`, shell checks).
+a 1.2 mm base, then 0.6 mm of raised letters or stripes. The files in `print/` pause by themselves
+between the two: swap the filament, resume. Every stroke is 0.8 mm wide or more (`CAD_REPORT.md`, shell checks).
 
 Filament for the shell, estimated by the CAD: 77 g white PLA+, 79 g white PETG, 28 g orange PLA+,
 31 g black PLA+ (8 g of it the optional voice box), 41 g black PETG, 4 g ice blue, 4 g TPU, under
 1 g red, and about 6 g in the three layer-swap prints: 270 g in 45 pieces.
 
-**Slice check.** OrcaSlicer 2.5.4's command line sliced all 18 plates of `print/` (frame and shell)
-with a minimal generic profile (220 x 220 bed, 0.4 mm nozzle, 0.2 mm layers, two walls, 15 %
-infill, supports off, no brim): every plate sliced, none needed support, about 61 h and 485 g in
-all. That profile is not the printer's tuned one; slice again with the KE profile before printing.
+**Slice check.** Every bed in `print/` was sliced with OrcaSlicer 2.5.4 and the settings for the
+Ender-3 V3 KE, without supports and without a warning. Nothing was printed.
 
 ### Bought parts and fasteners
 
@@ -165,7 +160,7 @@ all. That profile is not the printer's tuned one; slice again with the KE profil
 | SSD1306 0.96 inch I2C OLED | 2 | The two spares of the six owned. Move the right eye's address resistor (0x3D). `[measure]` the module and its hole pitch (24 mm assumed) before printing the visor |
 | M3 x 16 | 8 | Shoulder plates, through the frame into the deck and top-plate inserts. The M3 x 10 they replace are kept |
 | M3 x 10 | 6 | Arms into the shoulder plates (4), backpack (2) |
-| M3 x 8 | 13 | Neck foot (4), visor chin (3), head (4), battery door (2) |
+| M3 x 8 | 13 | Neck foot (4), visor chin (3), head (4), battery door (2, each on a washer left from the bumpers: without it the screw is too long) |
 | M3 heat-set insert | 15 | Arms (4), battery tray door bosses (4), neck flange (3), head (4) |
 | M2 x 4 | 8 | The OLEDs onto the visor's posts. `[measure]` how many the bench has |
 | M2 countersunk, 10 mm | 6 | Wheel covers into the hub pilots. From the Taiss M2 to M5 kit (arrives about 30 December): check its M2 lengths, 9 to 11 mm work |

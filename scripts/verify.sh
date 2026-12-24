@@ -57,12 +57,15 @@ if [ -z "${FAST:-}" ]; then
       git -C "$ROOT" checkout -q -- "$f"
     fi
   done
-  if ! git -C "$ROOT" diff --quiet -- hardware/cad hardware/print; then
-    echo "the CAD outputs changed: commit them"; git -C "$ROOT" diff --stat -- hardware/cad hardware/print; exit 1
+  if ! git -C "$ROOT" diff --quiet -- hardware/cad; then
+    echo "the CAD outputs changed: commit them"; git -C "$ROOT" diff --stat -- hardware/cad; exit 1
   fi
 else
   echo "(CAD rebuild skipped)"
 fi
+
+step "print files: every part of the CAD, today's STLs, the pauses"
+python3 "$ROOT/hardware/print/check.py"
 
 step "docs: links between files resolve"
 python3 "$ROOT/scripts/check_links.py"

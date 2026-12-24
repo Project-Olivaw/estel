@@ -15,7 +15,7 @@ The robot is built twice: first the bare frame ([picture](docs/manual/img/hero.p
 up, balanced and measured, then the Lantern shell bolted on top: a faceted white torso with hex-lattice
 panes and an orange band, a visor head with two OLED eyes behind ice-blue lens hoods, arms with
 pauldrons that are the forward parking stand, a backpack that is the backward one
-([design](docs/design/2026-12-redesign-d.md), [print plates](hardware/print/PLATES.md), manual chapter F). One value in `hardware/params.toml`
+([design](docs/design/2026-12-redesign-d.md), [print files](hardware/print/PRINT.md), manual chapter F). One value in `hardware/params.toml`
 (`[shell] fitted`) says which of the two the gains are computed for.
 
 Part of [Project Olivaw](https://github.com/Project-Olivaw) (roadmap project P1). Formerly Péndulo:
@@ -39,11 +39,17 @@ value waiting for a caliper.
 | [`hardware/params.toml`](hardware/params.toml) | Every dimension, limit and tuning target: one source of truth |
 | [`hardware/bom.md`](hardware/bom.md) | Parts: owned, in transit, to print, to buy |
 | [`hardware/cad/`](hardware/cad/CAD_REPORT.md) | The CAD as code (CadQuery), STEP and STL, the mass report |
+| [`hardware/print/`](hardware/print/PRINT.md) | Ready OrcaSlicer files, one per bed, in the order to print |
 | [`hardware/schematics/`](hardware/schematics/wiring.png) | The wiring diagram, generated |
 | [`sim/`](docs/05-simulate.md) | The model, the gain design and the predictions (Python, uv) |
 | [`firmware/`](firmware/README.md) | Rust, `no_std`, Embassy: host-tested libraries and the ESP32 binary |
 | [`video/`](video/README.md) | The tutorial video as a Remotion project ([storyboard](video/STORYBOARD.md), [shot list](video/SHOTLIST.md)) |
 | [`scripts/verify.sh`](scripts/verify.sh) | Everything that can be checked without a robot |
+
+## Print it
+
+Open a file from [`hardware/print/`](hardware/print/PRINT.md) in OrcaSlicer, slice, upload, print. The settings are inside, for a
+Creality Ender-3 V3 KE. [PRINT.md](hardware/print/PRINT.md) lists the beds in order, the test piece first. Sliced, not printed yet.
 
 ## The robot
 

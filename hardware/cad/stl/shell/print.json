@@ -246,13 +246,13 @@
   "spool": "black PLA+",
   "material": "PLA",
   "how": "outer face down, lips up; a window behind the belly's grille",
-  "grams": 9.3,
+  "grams": 9.2,
   "swap_mm": null,
   "optional": false,
   "size_mm": [
    57.6,
    138.0,
-   9.8
+   9.4
   ]
  },
  {

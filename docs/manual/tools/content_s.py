@@ -46,16 +46,16 @@ BLOCKS = [
           "backpack; black PETG for the shoulder plates and the neck; black PLA+ for the visor, the battery door, "
           "the elbow joints, the forearm plates and the small black parts; orange PLA+ for the band, the pauldrons "
           "and the wheel covers; ice blue PLA for the lens hoods, the window bezels and the caps; black TPU where "
-          "it meets the floor and for the antenna. Every part by colour, with the build plates: "
-          "[`hardware/bom.md`](../../hardware/bom.md) and [`hardware/print/`](../../hardware/print/)."),
+          "it meets the floor and for the antenna. Every part by colour, with the ready print files: "
+          "[`hardware/bom.md`](../../hardware/bom.md) and [`hardware/print/`](../../hardware/print/PRINT.md)."),
     ("parts", [(1, "torso"), (1, "band"), (2, "bezel"), (2, "fender"), (1, "belly"), (1, "hazard"), (1, "door"),
                (1, "pack"), (1, "skid"), (1, "p1"), (2, "shoulder"), (2, "arm"), (2, "pad"), (2, "pauldron"),
                (2, "elbow"), (2, "ecap"), (2, "forearm"), (2, "cover"), (1, "neck"), (1, "visor"), (2, "hood"),
                (1, "head"), (1, "headband"), (1, "pod"), (1, "antenna"), (1, "e01"), (1, "loom"), (1, "voice"),
                (1, "nameplate"), (1, "modelplate"), (2, "oled")]),
     ("note", "**Five parts are two colours from one nozzle:** the two plates (orange letters on black), the hazard "
-             "stripe (yellow on black) and the two stencils (black on white). Print them face up and pause after "
-             "1.2 mm (with 0.2 mm layers: after layer 6, before layer 7). Change the filament and resume: the "
+             "stripe (yellow on black) and the two stencils (black on white). Their ready files pause by "
+             "themselves after the 1.2 mm base. Change the filament and resume: the "
              "raised letters and stripes come out in the second colour."),
     ("p", "Hardware for the shell: 8 M3 x 16, 6 M3 x 10, 13 M3 x 8, 15 heat-set inserts, 8 M2 x 4 for the eyes, "
           "6 M2 countersunk for the wheel covers, 24 M2 x 6 for the pauldrons, the elbow joints and the fenders, "
@@ -97,11 +97,11 @@ BLOCKS = [
      "boss's inserts. The pauldron goes over them with six M2 x 6 into the hub; the elbow joint disc with four "
      "M2 x 6, and the ice-blue cap glued in its middle.", 11.0),
     ("note", "The pauldron covers the two arm screws: to take an arm off, the six M2 come out first."),
-    ("step", "F8", "Battery door and backpack", "", [(1, "door"), (1, "belly"), (1, "hazard"), (2, "M3x8"),
+    ("step", "F8", "Battery door and backpack", "", [(1, "door"), (1, "belly"), (1, "hazard"), (2, "M3x8"), (2, "washer"),
                                                      (1, "pack"), (1, "skid"), (1, "p1"), (2, "M3x10")], "f8",
      "Glue the belly armour on the battery door, its orange band piece over the slots and the hazard stripe "
      "above the grille. Put the battery back. The door goes on the front: its two lips hook under the deck's "
-     "front edge, two M3 x 8 through the armour's two holes into the front bosses. Push the skid's pegs into "
+     "front edge, two M3 x 8, each with one of the washers left from the bumpers, through the armour's two holes into the front bosses. Push the skid's pegs into "
      "the backpack, glue the P1 stencil on its back face, then screw the backpack to the back bosses with two "
      "M3 x 10 down its two tubes.", 10.0),
     ("note", "The battery comes out to the front as before: two screws and the door, armour and all."),

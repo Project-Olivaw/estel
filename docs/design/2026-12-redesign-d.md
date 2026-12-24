@@ -107,9 +107,8 @@ degrees and on the skid at 53.7 and stays there (ratios 0.69 and 0.63 of 1.1). N
 - **The kill switch:** 14.6 mm free over the rocker (a fingertip needs 12), and a 14 mm finger
   reaches it from the front, the left and the right.
 - **Lettering:** every stroke and full stop of the two plates and the two stencils is 0.8 mm or more.
-- **The print plates:** `hardware/print/make.py` lays every STL on 200 x 200 plates by spool; the
-  OrcaSlicer 2.5.4 command line sliced all 18 plates with a generic profile, no supports, about
-  61 h and 485 g for the frame and the shell together.
+- **The print files:** every part is on a ready OrcaSlicer bed for the Ender-3 V3 KE, sliced without
+  supports; beds, grams and hours are in [`PRINT.md`](../../hardware/print/PRINT.md).
 
 ## The droid voice (optional)
 
@@ -129,7 +128,6 @@ plus the parts (the 4.5 m/s2 trade then applies).
   factors behind every gram above. Measure before printing the visor and the voice box.
 - The budget margin is 0.2 g. Weigh every printed part; if the body is over 1320 g, set
   `max_accel_m_s2 = 4.5` (numbers above) before the first run with the shell.
-- The slice check used a generic profile, not the Ender-3 V3 KE's tuned one.
 - The eyes need firmware that is not written yet.
 - From stage C, still true: a Fusion 360 pass would soften the facets; the CAD here is exact for fit,
   mass and print, not for looks.
