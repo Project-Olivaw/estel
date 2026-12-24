@@ -384,11 +384,11 @@ Stretch a hand pad over the hand, its open side towards the elbow, and glue the 
 
 ### F8  Battery door and backpack
 
-**You need:** 1 x battery door, 1 x belly armour, band, 1 x hazard stripe, 2 x M3 x 8 (blue), 1 x backpack, 1 x skid, 1 x stencil P1, 2 x M3 x 10 (purple)
+**You need:** 1 x battery door, 1 x belly armour, band, 1 x hazard stripe, 2 x M3 x 8 (blue), 2 x M3 washer, 1 x backpack, 1 x skid, 1 x stencil P1, 2 x M3 x 10 (purple)
 
 <p align="center"><img src="img/f8.png" width="640"></p>
 
-Glue the belly armour on the battery door, its orange band piece over the slots and the hazard stripe above the grille. Put the battery back. The door goes on the front: its two lips hook under the deck's front edge, two M3 x 8 through the armour's two holes into the front bosses. Push the skid's pegs into the backpack, glue the P1 stencil on its back face, then screw the backpack to the back bosses with two M3 x 10 down its two tubes.
+Glue the belly armour on the battery door, its orange band piece over the slots and the hazard stripe above the grille. Put the battery back. The door goes on the front: its two lips hook under the deck's front edge, two M3 x 8, each with one of the washers left from the bumpers, through the armour's two holes into the front bosses. Push the skid's pegs into the backpack, glue the P1 stencil on its back face, then screw the backpack to the back bosses with two M3 x 10 down its two tubes.
 
 > The battery comes out to the front as before: two screws and the door, armour and all.
 
