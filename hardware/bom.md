@@ -32,7 +32,7 @@ AstroAI multimeter, the HiLetgo USB logic analyser (the step pulse test), the VC
 | Part | Qty | Notes |
 | --- | --- | --- |
 | LiPo 3S 2200 mAh 95C, XT60 (OVONIC, LiHV) | 1 of the 2 ordered | 13.05 V full, 11.4 V nominal. The tray is sized for 106 x 35 x 26 mm `[measure]`; the makerkit's model of this pack is 105 x 33 x 21 mm and 168 g. The car's 3S 3300 mAh (137 mm long) does not fit the tray |
-| White ELEGOO Rapid PETG, 2 x 2 kg | 116 g | The body: side plates, tray, deck. Arrives about 29 December |
+| White ELEGOO Rapid PETG, 2 x 2 kg | 116 g | The body: side plates, tray, deck. Delivered 24 December |
 
 ## To print
 
@@ -45,9 +45,9 @@ for the parts that show, black for what turns and what touches the ground.
 | Part | Qty | Spool | Notes |
 | --- | --- | --- | --- |
 | `fit_hub` | 1 | Black PETG (owned) | Test piece for the shaft fit. Not part of the robot |
-| `side_plate` | 2 | White ELEGOO Rapid PETG (in transit) | Motor mount and frame side |
-| `battery_tray` | 1 | White ELEGOO Rapid PETG (in transit) | Lower cross member, flat on top so the pack slides out; the IMU screws under it |
-| `deck` | 1 | White ELEGOO Rapid PETG (in transit) | Middle cross member; carries the board |
+| `side_plate` | 2 | White ELEGOO Rapid PETG | Motor mount and frame side |
+| `battery_tray` | 1 | White ELEGOO Rapid PETG | Lower cross member, flat on top so the pack slides out; the IMU screws under it |
+| `deck` | 1 | White ELEGOO Rapid PETG | Middle cross member; carries the board |
 | `top_plate` | 1 | Orange ELEGOO PLA+ (owned) | Top cross member, with the switch cut-out |
 | `board_clamp` | 2 | Orange ELEGOO PLA+ (owned) | Hold the prototype board on the deck |
 | `bumper` | 2 | Black TPU 95A (owned) | On the top plate, front and back: what the robot lands on |
@@ -118,7 +118,7 @@ with the bare frame's parts. Grams are the CAD's estimate of one piece; `PRINT.m
 | | `head` | 1 | Crown down; the visor slot is one 69 mm bridge | 16.6 |
 | | `belly` | 1 | Front face down | 7.2 |
 | | `fender` | 2 | Bracket face down | 4.6 |
-| White ELEGOO Rapid PETG (in transit) | `arm` | 2 | Outer face down, tenon up | 27.5 |
+| White ELEGOO Rapid PETG | `arm` | 2 | Outer face down, tenon up | 27.5 |
 | | `backpack` | 1 | Back face down | 23.8 |
 | Orange ELEGOO PLA+ (owned) | `wheel_cover` | 2 | Outer face down | 8.0 |
 | | `pauldron` | 2 | Outer face down, pocket up | 2.7 |
