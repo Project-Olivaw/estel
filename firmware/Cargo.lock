@@ -77,6 +77,18 @@ name = "estel-params"
 version = "0.1.0"
 
 [[package]]
+name = "estel-sitl"
+version = "0.1.0"
+dependencies = [
+ "estel-core",
+ "estel-imu",
+ "estel-link",
+ "estel-params",
+ "estel-stepper",
+ "serde_json",
+]
+
+[[package]]
 name = "estel-stepper"
 version = "0.1.0"
 dependencies = [

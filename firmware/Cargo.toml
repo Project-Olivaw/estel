@@ -1,7 +1,8 @@
 # ESTEL firmware: ESP32 DevKit V1 (classic ESP32), two steppers on TMC2209, MPU-6500.
 #
 # Two kinds of crates:
-# - host-tested `no_std` libraries (the members below): every decision the robot makes;
+# - host-tested `no_std` libraries (the members below): every decision the robot makes; and
+#   `estel-sitl`, host only: the same control tick behind stdin and stdout, for a simulator;
 # - `estel-board` and the `estel-fw` binary: built only for `xtensa-esp32-none-elf`, from inside
 #   their own folders (each has a `rust-toolchain.toml` and a `.cargo/config.toml`).
 #
@@ -18,6 +19,7 @@ members = [
     "estel-link",
     "estel-imu",
     "estel-core",
+    "estel-sitl",
 ]
 exclude = ["estel-board", "estel-fw", "estel-face"]
 

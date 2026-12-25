@@ -16,6 +16,7 @@ a computer; the two crates that touch hardware only read sensors, play pulses an
 | `estel-link` | The `olivaw-pilot` wire format: drive, control, telemetry | byte layouts pinned |
 | `estel-imu` | MPU-6500 driver over `embedded-hal-async` I2C, mounting | a mock bus |
 | `estel-core` | The state machine, the safety rules, the control tick | `tests/safety.rs` (the contract), `tests/closed_loop.rs` (the control code around a nonlinear model) |
+| `estel-sitl` | Host only: the control tick behind stdin and stdout, one JSON line each way, for the simulation in `olivaw-twin` | the simulation's own tests |
 | `estel-face` | The shell's face: edges in the robot's state (a push, a fall, parked on the arms, the phone) to olivaw-voice requests and olivaw-eyes cues. Its own workspace: the kits are git dependencies, behind features | `tests/worked.rs` (derivation 06), `tests/events.rs`, `tests/mapping.rs` |
 | `estel-board` | Pins, I2C, ADC, RMT step outputs; with `eyes` or `voice`, the face's I2C1 and LEDC buzzer. Not in the workspace: Xtensa only | builds |
 | `estel-fw` | The binary: tasks for control, drivers, console, Bluetooth, housekeeping; with `eyes` or `voice`, the face on the second core | builds, with and without the features |
