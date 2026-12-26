@@ -96,8 +96,19 @@ child, and a real Catalan word for star, which matches the stars on the Olivaw b
 called Péndulo until December 2026 and this repository was `pendulo`: older links, commits and the
 dated design write-ups use that name.
 
+## Licence and credit
+
+You may build it, change it, share it and sell it, under the [CERN Open Hardware Licence v2, permissive](LICENSE). In short, the licence itself decides:
+
+- **Keep the credit.** The [`NOTICE`](NOTICE) stays with copies and with changed versions, and you add a line that says what you changed and when.
+- **Products too.** Whoever gets a product made from this must be able to find that notice: on the product's page, in its manual or on the box.
+
+The line to copy:
+
+> Based on E.S.T.E.L. by Juan Manuel Young Hoyos, Project Olivaw: https://github.com/Project-Olivaw/estel
+
+If you post a video or a remix, please put the line where people see it.
+
 ## Author
 
 Juan Manuel Young Hoyos · [@Youngermaster](https://github.com/Youngermaster)
-
-Code under the [MIT licence](LICENSE).

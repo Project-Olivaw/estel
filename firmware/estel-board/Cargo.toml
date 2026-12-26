@@ -4,7 +4,7 @@ description = "Board support for ESTEL on the ESP32 DevKit V1: the pin map, step
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
-license = "MIT"
+license = "CERN-OHL-P-2.0"
 publish = false
 
 [features]

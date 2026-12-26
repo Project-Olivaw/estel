@@ -4,7 +4,7 @@ description = "ESTEL firmware for the ESP32 DevKit V1: a thin Embassy shell arou
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
-license = "MIT"
+license = "CERN-OHL-P-2.0"
 publish = false
 
 # The Lantern shell's face (docs/08-voice-and-eyes.md), both off by default: without them the

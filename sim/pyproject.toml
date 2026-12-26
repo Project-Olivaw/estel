@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "The model ESTEL's control was designed on: wheeled inverted pendulum, LQR and PID gains, tilt filters, and the code that exports them to the firmware"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-license = "MIT"
+license = "CERN-OHL-P-2.0"
 dependencies = [
     "numpy>=2.0",
     "scipy>=1.14",
